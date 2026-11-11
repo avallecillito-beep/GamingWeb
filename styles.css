@@ -1,9 +1,56 @@
-*{
-    background-color: violet;
+:root 
+{
+    --color-block-1: #4c76b6;
+    --color-block-2: #1541c4;
+    --color-block-3: #640076e8;
+    --color-block-4: #060b27;
+
+
+    --color-text-light: #F5F7FA;
+    --color-text-dark: #3E4C59;
+
+    --color-back: #F5F7FA;
 }
 
-img{
+*{
+    background-color: var(--color-back);
+}
+
+.logo
+{
     width: 100px;
     height: 100px;
 }
 
+#header 
+{
+    /*background-image: url(./images/);   PONERLE UN BANNER COMO FONDO*/
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: var(--color-block-1);
+    text-align: center;
+    align-items: center;
+}
+
+#footer 
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    background-color: var(--color-block-1);
+}
+
+
+#EB
+{
+    display: flex;
+    justify-content: space-around;
+
+}
+#EB img 
+{
+    width: 200px;
+    height: 200px;
+}
