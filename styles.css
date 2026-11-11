@@ -1,19 +1,37 @@
 :root 
 {
-    --color-block-1: #4c76b6;
-    --color-block-2: #1541c4;
-    --color-block-3: #640076e8;
-    --color-block-4: #060b27;
+    --color-backg:         #070912;  /* fondo principal, casi negro azulado */
+    --color-backg-alt:     #0D1330;  /* secciones alternas */
+    --color-surface:       #111A3F;  /* tarjetas (cards de EB, tabla, form) */
+    --color-surface-hover: #1A2557;
 
+    --color-navy:          #0A1F4D;  /* círculo exterior del logo */
+    --color-primary:       #1450A3;  /* azul royal principal (header/footer) */
+    --color-primary-light: #1E88E5;  /* azul brillante (banda "CLUB") */
+    --color-cyan:          #29B6F6;  /* flechas del logo */
 
-    --color-text-light: #F5F7FA;
-    --color-text-dark: #3E4C59;
+    --color-neon-cyan:     #22E3F0;  /* luz LED cian */
+    --color-neon-purple:   #8B3DFF;  /* luz LED morada */
+    --color-neon-magenta:  #D63CF0;  /* luz rosada/magenta */
 
-    --color-back: #F5F7FA;
-}
+    --color-black:         #0A0A0F;
+    --color-silver:        #C9CED6;
+    --color-text-light:    #F5F7FA;  /* texto sobre fondo oscuro */
+    --color-text-muted:    #9AA5C4;  /* texto secundario */
+    --color-text-dark:     #0A1F4D;  /* texto sobre fondo claro */
+
+    /*  Degradados y efectos  */
+    --gradient-neon:  linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-purple), var(--color-neon-magenta));
+    --gradient-brand: linear-gradient(135deg, var(--color-navy), var(--color-primary));
+    --glow-cyan:      0 0 12px rgba(34, 227, 240, 0.6);
+    --glow-purple:    0 0 12px rgba(139, 61, 255, 0.6);
+    --border-neon:    2px solid var(--color-neon-purple);
+
+} /*Le pedi a claude que me diera la paleta a partir de las fotos para mayor facilidad de template*/
 
 *{
-    background-color: var(--color-back);
+    background-color: var(--color-backg);
+    color: var(--color-silver);
 }
 
 .logo
@@ -28,7 +46,7 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    background-color: var(--color-block-1);
+    background-color: var(--color-backg-alt);
     text-align: center;
     align-items: center;
 }
@@ -39,7 +57,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-end;
-    background-color: var(--color-block-1);
+    background-color: var(--color-backg-alt);
 }
 
 
