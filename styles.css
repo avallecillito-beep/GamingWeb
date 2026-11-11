@@ -1,74 +1,480 @@
-:root 
-{
-    --color-backg:         #070912;  /* fondo principal, casi negro azulado */
-    --color-backg-alt:     #0D1330;  /* secciones alternas */
-    --color-surface:       #111A3F;  /* tarjetas (cards de EB, tabla, form) */
+
+    /* =========================================
+    GAMING CLUB'S PORTAL - CSS
+    ========================================= */
+
+    /* COLOR PALETTE */
+
+:root {
+    --color-backg: #070912;
+    --color-backg-alt: #0D1330;
+    --color-surface: #111A3F;
     --color-surface-hover: #1A2557;
 
-    --color-navy:          #0A1F4D;  /* círculo exterior del logo */
-    --color-primary:       #1450A3;  /* azul royal principal (header/footer) */
-    --color-primary-light: #1E88E5;  /* azul brillante (banda "CLUB") */
-    --color-cyan:          #29B6F6;  /* flechas del logo */
+    --color-navy: #0A1F4D;
+    --color-primary: #1450A3;
+    --color-primary-light: #1E88E5;
+    --color-cyan: #29B6F6;
 
-    --color-neon-cyan:     #22E3F0;  /* luz LED cian */
-    --color-neon-purple:   #8B3DFF;  /* luz LED morada */
-    --color-neon-magenta:  #D63CF0;  /* luz rosada/magenta */
+    --color-neon-cyan: #22E3F0;
+    --color-neon-purple: #8B3DFF;
+    --color-neon-magenta: #D63CF0;
 
-    --color-black:         #0A0A0F;
-    --color-silver:        #C9CED6;
-    --color-text-light:    #F5F7FA;  /* texto sobre fondo oscuro */
-    --color-text-muted:    #9AA5C4;  /* texto secundario */
-    --color-text-dark:     #0A1F4D;  /* texto sobre fondo claro */
+    --color-black: #0A0A0F;
+    --color-silver: #C9CED6;
+    --color-text-light: #F5F7FA;
+    --color-text-muted: #9AA5C4;
+    --color-text-dark: #0A1F4D;
 
-    /*  Degradados y efectos  */
-    --gradient-neon:  linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-purple), var(--color-neon-magenta));
-    --gradient-brand: linear-gradient(135deg, var(--color-navy), var(--color-primary));
-    --glow-cyan:      0 0 12px rgba(34, 227, 240, 0.6);
-    --glow-purple:    0 0 12px rgba(139, 61, 255, 0.6);
-    --border-neon:    2px solid var(--color-neon-purple);
+    /* GRADIENTS AND EFFECTS */
 
-} /*Le pedi a claude que me diera la paleta a partir de las fotos para mayor facilidad de template*/
+    --gradient-neon: linear-gradient(
+        90deg,
+        var(--color-neon-cyan),
+        var(--color-neon-purple),
+        var(--color-neon-magenta)
+    );
 
-*{
+    --gradient-brand: linear-gradient(
+        135deg,
+        var(--color-navy),
+        var(--color-primary)
+    );
+
+    --glow-cyan: 0 0 12px rgba(34, 227, 240, 0.6);
+    --glow-purple: 0 0 12px rgba(139, 61, 255, 0.6);
+
+    --border-neon: 2px solid var(--color-neon-purple);
+}
+
+
+/* =========================================
+   GENERAL STYLING
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
     background-color: var(--color-backg);
     color: var(--color-silver);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.logo
-{
-    width: 100px;
-    height: 100px;
+img {
+    max-width: 100%;
 }
 
-#header 
-{
-    /*background-image: url(./images/);   PONERLE UN BANNER COMO FONDO*/
+a {
+    color: inherit;
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+header {
+    position: relative;
+    min-height: 650px;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--color-backg);
+}
+
+/* BLURRED GAMING BACKGROUND */
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url("./images/esports.jpeg");
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(5px);
+    transform: scale(1.05);
+}
+
+/* DARK OVERLAY */
+
+header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(7, 9, 18, 0.85),
+        rgba(13, 19, 48, 0.55),
+        rgba(7, 9, 18, 0.75)
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+
+.header-content {
+    position: relative;
+    z-index: 2;
+
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
-    background-color: var(--color-backg-alt);
-    text-align: center;
     align-items: center;
+    gap: 30px;
+
+    padding: 15px 45px;
+
+    background: rgba(7, 9, 18, 0.85);
+    border-bottom: 2px solid var(--color-neon-cyan);
 }
 
-#footer 
-{
+/* GAMING CLUB LOGO */
+
+.brand {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-    background-color: var(--color-backg-alt);
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand .logo {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+}
+
+.brand .logo:hover {
+    transform: scale(1.7);
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-neon-cyan);
+    text-shadow: var(--glow-cyan);
 }
 
 
-#EB
-{
+/* =========================================
+   HERO / WELCOME MESSAGE
+   ========================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto;
+
+    padding: 100px 20px 140px;
+}
+
+.hero-content h1 {
+    color: var(--color-text-light);
+    font-size: clamp(36px, 5vw, 70px);
+    font-style: italic;
+    line-height: 1.2;
+    margin: 0;
+
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* NEON GRADIENT TEXT */
+
+.hero-content h1 span {
+    display: block;
+
+    background: var(--gradient-neon);
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    font-size: 1.25em;
+}
+
+/* SUBTITLE */
+
+.hero-content p {
+    color: var(--color-silver);
+    font-size: 25px;
+    font-style: italic;
+    margin: 25px 0;
+}
+
+
+/* =========================================
+   FLOATING GAMING CONTROLLER
+   ========================================= */
+
+.gaming-controller {
+    position: absolute;
+    right: 70%;
+    bottom: 50px;
+    z-index: 2;
+
+    width: 300px;
+    height: auto;
+
+    transform: rotate(25deg);
+
+    filter: drop-shadow(
+        0 0 20px rgba(34, 227, 240, 0.7)
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   EXECUTIVE BOARD
+   ========================================= */
+
+#EB {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-around;
+    gap: 20px;
 
+    padding: 40px 20px;
 }
-#EB img 
-{
+
+.card {
+    background-color: var(--color-surface);
+    border-radius: 15px;
+    padding: 20px;
+
+    text-align: center;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--glow-purple);
+}
+
+.card figure {
+    margin: 0;
+}
+
+.ebsimg {
     width: 200px;
     height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.ebsname {
+    color: var(--color-text-light);
+}
+
+.ebsgames {
+    list-style: none;
+    padding: 0;
+    line-height: 1.8;
+}
+
+.insta {
+    color: var(--color-neon-cyan);
+    text-decoration: none;
+}
+
+.insta:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   PHOTOS / CAROUSEL
+   ========================================= */
+
+#Photos {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+
+    scroll-snap-type: x proximity;
+
+    width: 80%;
+    margin: 40px auto;
+    padding: 20px 0;
+}
+
+.carousel {
+    flex: 0 0 40%;
+    scroll-snap-align: start;
+}
+
+.carousel img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+#footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 30px 40px;
+    background-color: var(--color-backg-alt);
+}
+
+#footer .logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+#footer a {
+    color: var(--color-neon-cyan);
+    text-decoration: none;
+}
+
+#footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLETS
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .header-content {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero-content {
+        padding: 80px 20px 130px;
+    }
+
+    .gaming-controller {
+        width: 180px;
+        opacity: 0.65;
+    }
+
+    #Photos {
+        width: 90%;
+    }
+
+    .carousel {
+        flex-basis: 60%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - PHONES
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        min-height: 550px;
+    }
+
+    .brand .logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero-content {
+        padding: 65px 15px 100px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    .gaming-controller {
+        display: none;
+    }
+
+    #EB {
+        padding: 25px 15px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    #Photos {
+        width: 95%;
+    }
+
+    .carousel {
+        flex-basis: 85%;
+    }
+
+    #footer {
+        flex-direction: column;
+        text-align: center;
+    }
 }
