@@ -266,58 +266,216 @@ header::after {
    EXECUTIVE BOARD
    ========================================= */
 
+/* Cards have a FIXED size, so the section keeps the same height
+   when a card is hovered: nothing below gets pushed down. */
+
 #EB {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    gap: 20px;
-
+    align-items: flex-start;
+    gap: 30px 20px;
     padding: 40px 20px;
 }
 
 .card {
+    position: relative;
+    width: 300px;
+    height: 370px;
+
     background-color: var(--color-surface);
+    border: 1px solid transparent;
     border-radius: 15px;
     padding: 20px;
 
     text-align: center;
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
 }
 
-.card:hover {
-    transform: translateY(-8px);
+/* HOVER: CARD GROWS (SCALE) - it overlaps, it does not push */
+
+.card:hover,
+.card:focus-within {
+    transform: scale(1.08);
     box-shadow: var(--glow-purple);
+    border-color: var(--color-neon-purple);
+    z-index: 1;
 }
+
+/* STATS CARD LAYOUT (GRID)
+   Preview:  [      image      ]     Hover:  [ img ][ games ]
+             [      name       ]             [     name     ]
+             [                 ]             [  instagram   ] */
 
 .card figure {
+    display: grid;
+    grid-template-columns: 258px 0px;
+    grid-template-rows: 200px auto 1fr;
+    grid-template-areas:
+        "img   games"
+        "name  name"
+        "insta insta";
+    column-gap: 0;
+
+    height: 100%;
     margin: 0;
+
+    transition: grid-template-columns 0.4s ease,
+                column-gap 0.4s ease;
 }
+
+/* figcaption children become grid items too */
+.card figcaption {
+    display: contents;
+}
+
+.card:hover figure,
+.card:focus-within figure {
+    grid-template-columns: 110px 136px;
+    column-gap: 12px;
+}
+
+/* IMAGE: DIMMED IN PREVIEW, NORMAL OPACITY + SHADOW ON HOVER */
 
 .ebsimg {
-    width: 200px;
-    height: 200px;
+    grid-area: img;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 10px;
+
+    opacity: 0.45;
+    transition: opacity 0.4s ease, box-shadow 0.4s ease;
 }
+
+.card:hover .ebsimg,
+.card:focus-within .ebsimg {
+    opacity: 1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7),
+                var(--glow-cyan);
+}
+
+/* ROLE / NAME: VISIBLE IN PREVIEW, SLIDES DOWN ON HOVER */
 
 .ebsname {
+    grid-area: name;
     color: var(--color-text-light);
+    font-size: 20px;
+    margin: 15px 0 0;
+    transition: transform 0.4s ease, color 0.4s ease;
 }
+
+.card:hover .ebsname,
+.card:focus-within .ebsname {
+    transform: translateY(10px);
+    color: var(--color-neon-cyan);
+}
+
+/* GAMES: STATS PANEL NEXT TO THE IMAGE */
 
 .ebsgames {
+    grid-area: games;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+    overflow: hidden;
     list-style: none;
-    padding: 0;
-    line-height: 1.8;
+    margin: 0;
+    padding: 10px;
+
+    background: rgba(7, 9, 18, 0.6);
+    border-left: 2px solid var(--color-neon-cyan);
+    border-radius: 8px;
+
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(20px);
+    transition: opacity 0.4s ease,
+                transform 0.4s ease,
+                visibility 0.4s ease;
 }
 
-.insta {
+.ebsgames::before {
+    content: "Main Games";
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--color-neon-purple);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-neon-purple);
+}
+
+.ebsgames li {
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(154, 165, 196, 0.3);
+}
+
+.ebsgames li::before {
+    content: "\25B8  ";
     color: var(--color-neon-cyan);
+}
+
+.card:hover .ebsgames,
+.card:focus-within .ebsgames {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* INSTAGRAM: BOTTOM OF THE CARD, SAME HOVER AS NAV BAR / FOOTER */
+
+.insta {
+    grid-area: insta;
+    align-self: end;
+    justify-self: center;
+
+    color: var(--color-cyan);
+    font-weight: bold;
     text-decoration: none;
+
+    opacity: 0;
+    transition: opacity 0.4s ease,
+                color 0.3s ease,
+                text-shadow 0.3s ease;
+}
+
+.card:hover .insta,
+.card:focus-within .insta {
+    opacity: 1;
 }
 
 .insta:hover {
-    text-decoration: underline;
+    color: var(--color-neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+/* TOUCH DEVICES (NO HOVER): ALWAYS SHOW THE STATS LAYOUT */
+
+@media (hover: none) {
+    .card figure {
+        grid-template-columns: 110px 136px;
+        column-gap: 12px;
+    }
+
+    .ebsimg,
+    .insta {
+        opacity: 1;
+    }
+
+    .ebsgames {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
 }
 
 
@@ -451,11 +609,6 @@ header::after {
 
     #EB {
         padding: 25px 15px;
-    }
-
-    .card {
-        width: 100%;
-        max-width: 350px;
     }
 
     #Photos {
