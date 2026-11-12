@@ -151,7 +151,7 @@ header::after {
     flex-shrink: 0;
 }
 
-.brand .logo {
+.logo {
     width: 115px;
     height: 115px;
     object-fit: contain;
@@ -159,7 +159,7 @@ header::after {
     transition: transform 0.3s ease;
 }
 
-.brand .logo:hover {
+.logo:hover {
     transform: scale(1.7);
 }
 
@@ -260,6 +260,8 @@ header::after {
     filter: drop-shadow(0 0 30px rgba(34, 227, 240, 0.9));
     cursor: pointer;
 }
+
+
 /* =========================================
    EXECUTIVE BOARD
    ========================================= */
@@ -334,6 +336,45 @@ header::after {
     margin: 40px auto;
     padding: 20px 0;
 }
+
+
+
+
+/* =========================================
+   F O O T E R
+   ========================================= */
+
+
+#footer 
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1%;
+    background-color: var(--color-backg);
+    background: linear-gradient(
+        90deg,
+        rgba(7, 9, 18, 0.85),
+        rgba(13, 19, 48, 0.55),
+        rgba(7, 9, 18, 0.75)
+    );
+    border-top: 2px solid var(--color-cyan);
+
+}
+
+#footer a
+{
+    color: var(--color-cyan);
+    font-size: larger;
+}
+
+#footer a:hover
+{
+    color: var(--color-neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
 
 
 
