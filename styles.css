@@ -26,6 +26,8 @@
     --color-text-muted: #9AA5C4;
     --color-text-dark: #0A1F4D;
 
+    --color-closed: #FF4D6D;
+
     /* GRADIENTS AND EFFECTS */
 
     --gradient-neon: linear-gradient(
@@ -43,6 +45,7 @@
 
     --glow-cyan: 0 0 12px rgba(34, 227, 240, 0.6);
     --glow-purple: 0 0 12px rgba(139, 61, 255, 0.6);
+    --glow-closed: 0 0 12px rgba(255, 77, 109, 0.6);
 
     --border-neon: 2px solid var(--color-neon-purple);
 }
@@ -81,7 +84,7 @@ a {
    HEADER
    ========================================= */
 
-header {
+body > header {
     position: relative;
     min-height: 650px;
     overflow: hidden;
@@ -91,7 +94,7 @@ header {
 
 /* BLURRED GAMING BACKGROUND */
 
-header::before {
+body > header::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -107,7 +110,7 @@ header::before {
 
 /* DARK OVERLAY */
 
-header::after {
+body > header::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -263,30 +266,77 @@ header::after {
 
 
 /* =========================================
+   SECTION TITLES (all sections)
+   Same style as the hero title
+   ========================================= */
+
+.section-title {
+    margin: 50px 0 10px;
+    text-align: center;
+
+    color: var(--color-text-light);
+    font-size: clamp(32px, 4.5vw, 60px);
+    font-style: italic;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1.2;
+
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Words inside <span> get the neon gradient, like "Gaming Club!!" */
+.section-title span {
+    background: var(--gradient-neon);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+/* Neon line under the title */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 4px;
+    margin: 15px auto 0;
+
+    background: var(--gradient-neon);
+    border-radius: 2px;
+    box-shadow: var(--glow-purple);
+}
+
+
+/* =========================================
    EXECUTIVE BOARD
    ========================================= */
 
-/* Cards have a FIXED size, so the section keeps the same height
-   when a card is hovered: nothing below gets pushed down. */
+/* Laptop/desktop: the 6 cards in ONE row (nowrap).
+   The section has a fixed height, so when a card expands
+   on hover it does not push the rest of the page down. */
 
 #EB {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+    flex-wrap: nowrap;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 30px 20px;
-    padding: 40px 20px;
+    gap: 16px;
+
+    height: 460px;
+    padding: 10px 20px;
 }
 
 .card {
     position: relative;
-    width: 300px;
-    height: 370px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 230px;
 
     background-color: var(--color-surface);
     border: 1px solid transparent;
     border-radius: 15px;
-    padding: 20px;
+    padding: 15px;
 
     text-align: center;
     transition: transform 0.4s ease,
@@ -294,7 +344,7 @@ header::after {
                 border-color 0.4s ease;
 }
 
-/* HOVER: CARD GROWS (SCALE) - it overlaps, it does not push */
+/* HOVER: CARD GROWS (SCALE) */
 
 .card:hover,
 .card:focus-within {
@@ -304,49 +354,59 @@ header::after {
     z-index: 1;
 }
 
-/* STATS CARD LAYOUT (GRID)
-   Preview:  [      image      ]     Hover:  [ img ][ games ]
-             [      name       ]             [     name     ]
-             [                 ]             [  instagram   ] */
+/* CARD LAYOUT (FLEX COLUMN)
+   Preview:  [ ROLE  ]        Hover:  [ name  ]
+             [ image ]                [ image ]
+                                      [ ROLE  ]
+                                      [ games ]
+                                      [ insta ] */
 
 .card figure {
-    display: grid;
-    grid-template-columns: 258px 0px;
-    grid-template-rows: 200px auto 1fr;
-    grid-template-areas:
-        "img   games"
-        "name  name"
-        "insta insta";
-    column-gap: 0;
-
-    height: 100%;
+    display: flex;
+    flex-direction: column;
     margin: 0;
-
-    transition: grid-template-columns 0.4s ease,
-                column-gap 0.4s ease;
 }
 
-/* figcaption children become grid items too */
+/* figcaption children become flex items too */
 .card figcaption {
     display: contents;
 }
 
-.card:hover figure,
-.card:focus-within figure {
-    grid-template-columns: 110px 136px;
-    column-gap: 12px;
+/* PERSON'S NAME: HIDDEN IN PREVIEW, APPEARS ABOVE THE PHOTO ON HOVER */
+
+.ebsname {
+    order: -1;
+    height: 28px;
+    margin: 0;
+
+    color: var(--color-text-light);
+    font-size: 20px;
+    line-height: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card:hover .ebsname,
+.card:focus-within .ebsname {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* IMAGE: DIMMED IN PREVIEW, NORMAL OPACITY + SHADOW ON HOVER */
 
 .ebsimg {
-    grid-area: img;
     width: 100%;
-    height: 100%;
+    height: 180px;
+    margin-top: 10px;
     object-fit: cover;
     border-radius: 10px;
 
-    opacity: 0.45;
+    opacity: 0.12;
     transition: opacity 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -357,66 +417,80 @@ header::after {
                 var(--glow-cyan);
 }
 
-/* ROLE / NAME: VISIBLE IN PREVIEW, SLIDES DOWN ON HOVER */
+/* ROLE: ABOVE THE PHOTO IN PREVIEW, SLIDES DOWN BELOW IT ON HOVER
+   -228px = image margin (10) + image (180) + role margin (10) + name slot (28) */
 
-.ebsname {
-    grid-area: name;
+.ebsrole {
+    height: 28px;
+    margin: 10px 0 0;
+
     color: var(--color-text-light);
-    font-size: 20px;
-    margin: 15px 0 0;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    transform: translateY(-228px);
     transition: transform 0.4s ease, color 0.4s ease;
 }
 
-.card:hover .ebsname,
-.card:focus-within .ebsname {
-    transform: translateY(10px);
+.card:hover .ebsrole,
+.card:focus-within .ebsrole {
+    transform: translateY(0);
     color: var(--color-neon-cyan);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* GAMES: STATS PANEL NEXT TO THE IMAGE */
+/* GAMES: STATS TABLE BELOW THE PHOTO, LEFT ALIGNED */
 
 .ebsgames {
-    grid-area: games;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
 
-    min-width: 0;
-    overflow: hidden;
     list-style: none;
     margin: 0;
-    padding: 10px;
+    padding: 0 10px;
 
     background: rgba(7, 9, 18, 0.6);
     border-left: 2px solid var(--color-neon-cyan);
     border-radius: 8px;
 
     text-align: left;
-    font-size: 13px;
+    font-size: 12px;
     text-transform: uppercase;
     color: var(--color-text-light);
 
+    max-height: 0;
+    overflow: hidden;
     opacity: 0;
-    visibility: hidden;
-    transform: translateX(20px);
-    transition: opacity 0.4s ease,
-                transform 0.4s ease,
-                visibility 0.4s ease;
+    transition: max-height 0.4s ease,
+                opacity 0.4s ease,
+                margin 0.4s ease,
+                padding 0.4s ease;
 }
 
 .ebsgames::before {
     content: "Main Games";
-    font-size: 11px;
+    font-size: 10px;
     font-weight: bold;
     letter-spacing: 2px;
     color: var(--color-neon-purple);
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     border-bottom: 1px solid var(--color-neon-purple);
 }
 
 .ebsgames li {
-    padding: 4px 0;
+    padding: 3px 0;
     border-bottom: 1px dashed rgba(154, 165, 196, 0.3);
+}
+
+.ebsgames li:last-child {
+    border-bottom: none;
 }
 
 .ebsgames li::before {
@@ -426,31 +500,36 @@ header::after {
 
 .card:hover .ebsgames,
 .card:focus-within .ebsgames {
+    max-height: 200px;
     opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
+    margin-top: 12px;
+    padding: 8px 10px;
 }
 
 /* INSTAGRAM: BOTTOM OF THE CARD, SAME HOVER AS NAV BAR / FOOTER */
 
 .insta {
-    grid-area: insta;
-    align-self: end;
-    justify-self: center;
+    align-self: center;
 
     color: var(--color-cyan);
     font-weight: bold;
     text-decoration: none;
 
+    max-height: 0;
+    overflow: hidden;
     opacity: 0;
-    transition: opacity 0.4s ease,
+    transition: max-height 0.4s ease,
+                opacity 0.4s ease,
+                margin 0.4s ease,
                 color 0.3s ease,
                 text-shadow 0.3s ease;
 }
 
 .card:hover .insta,
 .card:focus-within .insta {
+    max-height: 40px;
     opacity: 1;
+    margin-top: 12px;
 }
 
 .insta:hover {
@@ -458,24 +537,328 @@ header::after {
     text-shadow: var(--glow-cyan);
 }
 
-/* TOUCH DEVICES (NO HOVER): ALWAYS SHOW THE STATS LAYOUT */
+/* TOUCH DEVICES (NO HOVER): SHOW EVERYTHING */
 
 @media (hover: none) {
-    .card figure {
-        grid-template-columns: 110px 136px;
-        column-gap: 12px;
-    }
-
+    .ebsname,
     .ebsimg,
+    .ebsgames,
     .insta {
         opacity: 1;
     }
 
-    .ebsgames {
-        opacity: 1;
-        visibility: visible;
+    .ebsname,
+    .ebsrole {
         transform: none;
     }
+
+    .ebsgames {
+        max-height: none;
+        margin-top: 12px;
+        padding: 8px 10px;
+    }
+
+    .insta {
+        max-height: none;
+        margin-top: 12px;
+    }
+}
+
+
+/* =========================================
+   CALENDAR + RULES (side by side with flex)
+   ========================================= */
+
+.info-row {
+    display: flex;
+    align-items: stretch;
+    gap: 30px;
+
+    width: 90%;
+    margin: 40px auto;
+}
+
+.info-panel {
+    flex: 1 1 0;
+    min-width: 0;
+
+    background-color: var(--color-surface);
+    border: 1px solid rgba(139, 61, 255, 0.4);
+    border-radius: 15px;
+    padding: 10px 30px 30px;
+}
+
+.info-panel .section-title {
+    margin-top: 20px;
+    font-size: clamp(28px, 3vw, 44px);
+}
+
+#Rules ul {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0 0;
+}
+
+#Rules li {
+    position: relative;
+    padding: 12px 0 12px 28px;
+    border-bottom: 1px dashed rgba(154, 165, 196, 0.3);
+    line-height: 1.5;
+}
+
+#Rules li:last-child {
+    border-bottom: none;
+}
+
+#Rules li::before {
+    content: "\25B8";
+    position: absolute;
+    left: 6px;
+    color: var(--color-neon-cyan);
+}
+
+/* CALENDAR (days are created in web1.js) */
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 15px;
+}
+
+/* Remove default list styles from the calendar lists */
+.cal-weekdays,
+.cal-grid,
+.cal-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cal-header h3 {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: 22px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.cal-nav {
+    width: 36px;
+    height: 36px;
+
+    background: transparent;
+    border: 1px solid var(--color-neon-purple);
+    border-radius: 8px;
+
+    color: var(--color-text-light);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.cal-nav:hover {
+    color: var(--color-neon-cyan);
+    border-color: var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.cal-weekdays,
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.cal-weekdays abbr {
+    text-decoration: none;
+}
+
+.cal-weekdays li {
+    padding-bottom: 8px;
+    text-align: center;
+    color: var(--color-neon-purple);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cal-day {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+
+    background: rgba(7, 9, 18, 0.5);
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 14px;
+}
+
+.cal-day.empty {
+    background: transparent;
+}
+
+/* Clickable days (activity / closed) have a <button> inside the <li> */
+.cal-day button {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+
+    background: none;
+    border: none;
+    border-radius: inherit;
+
+    color: inherit;
+    font: inherit;
+    text-decoration: inherit;
+    cursor: pointer;
+}
+
+.cal-day.clickable {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cal-day.clickable:hover,
+.cal-day.clickable.selected {
+    transform: scale(1.12);
+}
+
+.cal-day.clickable.selected {
+    outline: 2px solid var(--color-text-light);
+    outline-offset: 2px;
+}
+
+/* Days with club activities: highlighted */
+.cal-day.activity {
+    background: var(--gradient-neon);
+    color: var(--color-black);
+    font-weight: bold;
+}
+
+.cal-day.activity:hover,
+.cal-day.activity.selected {
+    box-shadow: var(--glow-purple);
+}
+
+/* Days the Gaming Room is closed: red stripes + crossed number */
+.cal-day.closed {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 77, 109, 0.25) 0 6px,
+        rgba(7, 9, 18, 0.6) 6px 12px
+    );
+    border: 1px solid var(--color-closed);
+    color: var(--color-closed);
+    font-weight: bold;
+    text-decoration: line-through;
+}
+
+.cal-day.closed:hover,
+.cal-day.closed.selected {
+    box-shadow: var(--glow-closed);
+}
+
+/* Current day */
+.cal-day.today {
+    border: 2px solid var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan);
+    color: var(--color-neon-cyan);
+    font-weight: bold;
+}
+
+/* Today AND activity: keep the gradient, white border */
+.cal-day.activity.today {
+    border-color: var(--color-text-light);
+    color: var(--color-black);
+}
+
+/* Today AND closed: keep the red, cyan border */
+.cal-day.closed.today {
+    color: var(--color-closed);
+}
+
+/* Legend */
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 25px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.cal-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.dot-today {
+    border: 2px solid var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.dot-activity {
+    background: var(--gradient-neon);
+}
+
+.dot-closed {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 77, 109, 0.5) 0 3px,
+        transparent 3px 6px
+    );
+    border: 1px solid var(--color-closed);
+}
+
+/* Info box of the selected day */
+.cal-info {
+    margin-top: 18px;
+    padding: 12px 15px;
+
+    background: rgba(7, 9, 18, 0.6);
+    border-left: 2px solid var(--color-neon-cyan);
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.cal-info strong {
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cal-info p {
+    margin: 8px 0 0;
+}
+
+.cal-info p:first-child {
+    margin-top: 0;
+}
+
+.cal-info-title {
+    color: var(--color-neon-cyan);
+    font-weight: bold;
+}
+
+.cal-info-closed {
+    color: var(--color-closed);
+    font-weight: bold;
 }
 
 
@@ -542,6 +925,11 @@ header::after {
 
 @media (max-width: 1000px) {
 
+    /* Calendar and Rules stack one on top of the other */
+    .info-row {
+        flex-direction: column;
+    }
+
     .header-content {
         flex-direction: column;
         gap: 10px;
@@ -562,6 +950,18 @@ header::after {
         opacity: 0.65;
     }
 
+    /* EB: cards wrap into rows; fixed card height so hover does not push */
+    #EB {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .card {
+        flex: 0 0 220px;
+        max-width: none;
+        height: 470px;
+    }
+
     #Photos {
         width: 90%;
     }
@@ -578,7 +978,7 @@ header::after {
 
 @media (max-width: 600px) {
 
-    header {
+    body > header {
         min-height: 550px;
     }
 

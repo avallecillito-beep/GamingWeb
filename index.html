@@ -9,40 +9,40 @@
 <body>
     <header id="Home">
 
-    <div class="header-content">
+    <nav class="header-content">
 
         <a href="#Home" class="brand"><img src="./images/Logo.png" alt="Gaming Club Logo" class="logo"></a>
 
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="#EB">EB</a></li>
-                <li><a href="#Calendar">Calendar</a></li>
-                <li><a href="#Photos">Carrousel</a></li>
-                <li><a href="#Rules">Rules</a></li>
-                <li><a href="#Players">Players</a></li>
-                <li><a href="#Outreach">Outreach</a></li>
-                <li><a href="#ESports">ESports</a></li>
-            </ul>
-        </nav>
+        <ul class="nav-links">
+            <li><a href="#EB">EB</a></li>
+            <li><a href="#Calendar">Calendar</a></li>
+            <li><a href="#Photos">Carrousel</a></li>
+            <li><a href="#Rules">Rules</a></li>
+            <li><a href="#Players">Players</a></li>
+            <li><a href="#Outreach">Outreach</a></li>
+            <li><a href="#ESports">ESports</a></li>
+        </ul>
 
-    </div>
+    </nav>
 
-    <div class="hero-content">
+    <hgroup class="hero-content">
         <h1> Welcome to the <span>Gaming Club!!</span></h1>
         <p>Play. Compete. Connect.</p>
-    </div>
+    </hgroup>
 
     <img src="./images/gamingcontroller.png" alt="gaming controller" class="gaming-controller">
 
     </header>
     <main>
 
+        <h2 class="section-title">Executive <span>Board</span></h2>
         <section id="EB">
             <article class="card">
                 <figure id="Alexa">
                     <img  class="ebsimg" src="./images/Alexa.jpeg" alt="Alexa, President">
                 <figcaption>
-                    <h2 class="ebsname">Alexa, President</h2>
+                    <h2 class="ebsname">Alexa Hawkings</h2>
+                    <p class="ebsrole">President</p>
                     <ul class="ebsgames">
                         <li>League of Legends</li>
                         <li>Valorant</li>
@@ -56,7 +56,8 @@
                     <figure id="Nicolas">
                         <img class="ebsimg" src="./images/Nicolas.jpeg" alt="Nicolas, Vicepresident">
                     <figcaption>
-                        <h2 class="ebsname">Nicolas, Vicepresident</h2>
+                        <h2 class="ebsname">Nicolas Vargas</h2>
+                        <p class="ebsrole">Vice-president</p>
                         <ul class="ebsgames">
                             <li>League of Legends</li>
                             <li>Detroit Become Human</li>
@@ -70,7 +71,8 @@
                 <figure id="Alexis">
                     <img class="ebsimg" src="./images/Alexis.jpeg" alt="Alexis, Treasurer">
                 <figcaption>
-                    <h2 class="ebsname">Alexis, Treasurer</h2>
+                    <h2 class="ebsname">Alexis Vallecillo</h2>
+                    <p class="ebsrole">Treasurer</p>
                     <ul class="ebsgames">
                         <li>Valorant</li>
                         <li>Hollow Knight</li>
@@ -84,7 +86,8 @@
             <figure id="Fernando">
                 <img class="ebsimg" src="./images/Fernando.jpeg" alt="Fernando, ICC">
             <figcaption>
-                <h2 class="ebsname">Fernando, ICC</h2>
+                <h2 class="ebsname">Fernando Arguello</h2>
+                <p class="ebsrole">ICC</p>
                 <ul class="ebsgames">
                     <li>Valorant</li>
                     <li>Minecraft</li>
@@ -98,7 +101,8 @@
             <figure id="Miguel">
                 <img class="ebsimg" src="./images/Miguel.jpeg" alt="Migui, The PR">
             <figcaption>
-                <h2 class="ebsname">Miguel, The PR</h2>
+                <h2 class="ebsname">Miguel Guido</h2>
+                <p class="ebsrole">PR</p>
                 <ul class="ebsgames">
                     <li>League of Legends</li>
                     <li>Valorant</li>
@@ -112,7 +116,8 @@
             <figure id="Enrique">
                 <img class="ebsimg" src="./images/Enrique.jpeg" alt="Enrique, ESports">
             <figcaption>
-                <h2 class="ebsname">Enrique, ESports</h2>
+                <h2 class="ebsname">Enrique Garcia</h2>
+                <p class="ebsrole">ESports C.</p>
                 <ul class="ebsgames">
                     <li>Smash Bros</li>
                     <li>Pokemon</li>
@@ -123,10 +128,54 @@
             </article>
 
         </section>
+
         <hr>
-        <section id="Calendar">
-            <!-- Calendario va aqui pero tenemos que usar JavaScript -->
+        <section class="info-row" aria-label="Calendar and club rules">
+        <section id="Calendar" class="info-panel">
+            <h2 class="section-title"><span>Calendar</span></h2>
+
+            <header class="cal-header">
+                <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&#8249;</button>
+                <h3 id="cal-title">Month</h3>
+                <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&#8250;</button>
+            </header>
+
+            <ul class="cal-weekdays">
+                <li><abbr title="Sunday">Sun</abbr></li>
+                <li><abbr title="Monday">Mon</abbr></li>
+                <li><abbr title="Tuesday">Tue</abbr></li>
+                <li><abbr title="Wednesday">Wed</abbr></li>
+                <li><abbr title="Thursday">Thu</abbr></li>
+                <li><abbr title="Friday">Fri</abbr></li>
+                <li><abbr title="Saturday">Sat</abbr></li>
+            </ul>
+
+            <!-- The days (<li>) are generated with JavaScript (web1.js) -->
+            <ol class="cal-grid" id="cal-grid"></ol>
+
+            <ul class="cal-legend">
+                <li><span class="dot dot-today" aria-hidden="true"></span>Today</li>
+                <li><span class="dot dot-activity" aria-hidden="true"></span>Club activity</li>
+                <li><span class="dot dot-closed" aria-hidden="true"></span>Room closed</li>
+            </ul>
+
+            <aside class="cal-info" id="cal-info" aria-live="polite">
+                <p>Click a highlighted day to see the details.</p>
+            </aside>
         </section>
+        <section id="Rules" class="info-panel">
+            <h2 class="section-title"><span>Rules</span></h2>
+            <ul>
+                <li>No cursing, insulting language, disrespectful attitude, or anything that may disturb the stream.</li>
+                <li>No spamming or flooding the chat.</li>
+                <li>Do not leave food and cafeteria trays inside the room.</li>
+                <li>Using the devices of the Gaming Room for other things that are not gaming-relatedis prohibited.</li>
+                <li>Have fun and enjoy your time in the club!</li>
+            </ul>
+        </section>
+        </section>
+
+        
         <hr>
         <section id="Photos">
             <article class="carousel"><img src="./images/esports.jpeg" alt="esports"></article>
@@ -139,21 +188,11 @@
             <article class="carousel"><img src="./images/outreach.jpeg" alt="outreach"></article>
             
         </section>
-        <hr>
-        <section id="Rules">
-            <h1>Rules</h1>
-            <ul>
-                <li>No cursing, insulting language, disrespectful attitude, or anything that may disturb the stream.</li>
-                <li>No spamming or flooding the chat.</li>
-                <li>Do not leave food and cafeteria trays inside the room.</li>
-                <li>Using the devices of the Gaming Room for other things that are not gaming-relatedis prohibited.</li>
-                <li>Have fun and enjoy your time in the club!</li>
-            </ul>
-        </section>
+
         <hr>
         <section id="Players">
             <table>
-                <caption><h2>Monthly Payment Rank</h2></caption>
+                <caption><h2 class="section-title">Monthly Payment <span>Rank</span></h2></caption>
                 <thead>
                     <tr>
                         <th>Place</th>
@@ -172,7 +211,7 @@
         </section>
         <hr>
         <section id="ESports">
-            <h1>ESports</h1>
+            <h2 class="section-title"><span>ESports</span></h2>
             <h3>Register Now!! Spots Available</h3>
             <form action="https://www.randyconnolly.com/tests/process.php" method="post">
                 <fieldset>
@@ -200,7 +239,7 @@
             <p>Gaming Club's Portal &copy; 2026<br>All rights reserved.<br>
             <i>Designed and developed by:<br>Fernando Arguello & Alexis Vallecillo</i> </p>
             <img class="logo" src="./images/Logo.png" alt="Gaming Club's Logo">
-            <a href="https://www.instagram.com/gamingclub_lac/">Follow us on Instagram!</a>
+            <a href="https://www.instagram.com/gamingclub_lac/" target="_blank">Follow us on Instagram!</a>
         </section>
     </footer>
     <script src="web1.js"></script>
