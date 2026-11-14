@@ -632,12 +632,14 @@ body > header::after {
 
 #Rules ul {
     margin-top: 25px;
+    
 }
 
 #Rules li {
     position: relative;
     padding: 12px 0 12px 28px;
     line-height: 1.5;
+    font-style: italic;
 }
 
 #Rules li::before {
@@ -880,25 +882,88 @@ body > header::after {
 
 
 /* =========================================
-   PHOTOS / CAROUSEL
+   EVENTS CAROUSEL
    ========================================= */
 
 #Photos {
-    display: flex;
-    overflow-x: auto;
-    gap: 16px;
-
-    scroll-snap-type: x proximity;
-
-    width: 80%;
-    margin: 40px auto;
-    padding: 20px 0;
+    width: 85%;
+    margin: 50px auto;
 }
 
-.carousel
-{
-    flex: 0 0 80%;
+.carousel-container {
+    position: relative;
+    margin-top: 30px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 0;
+
+    scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel {
+    flex: 0 0 calc((100% - 30px) / 3);
     scroll-snap-align: start;
+    scroll-margin-top: 20px;
+}
+
+.carousel img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.carousel img:hover {
+    filter: brightness(1.2);
+    box-shadow: var(--glow-cyan);
+}
+
+/* ARROWS */
+
+.carousel-arrows {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.carousel-arrows a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-neon-cyan);
+    border-radius: 50%;
+
+    color: var(--color-neon-cyan);
+    font-size: 22px;
+
+    transition: 0.3s ease;
+}
+
+.carousel-arrows a:hover {
+    background: var(--color-primary);
+    box-shadow: var(--glow-cyan);
+    transform: scale(1.1);
+}
+.carousel {
+    scroll-margin-top: 250px;
 }
 
 
@@ -1014,6 +1079,7 @@ body > header::after {
 #footer a {
     color: var(--color-cyan);
     font-size: larger;
+    font-weight: bold;
 }
 
 
@@ -1021,12 +1087,16 @@ body > header::after {
    RESPONSIVE DESIGN - TABLETS
    ========================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
 
     /* Info rows: panels stack one on top of the other */
     .info-row {
         flex-direction: column;
 
+    }
+
+    .carousel {
+        flex-basis: calc((100% - 15px) / 2);
     }
 
     .header-content {
@@ -1124,5 +1194,12 @@ body > header::after {
     #footer {
         flex-direction: column;
         text-align: center;
+    }
+    .carousel {
+        flex-basis: 100%;
+    }
+
+    .carousel img {
+        height: 200px;
     }
 }
