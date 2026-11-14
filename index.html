@@ -11,14 +11,14 @@
 
     <nav class="header-content">
 
-        <a href="#Home" class="brand"><img src="./images/Logo.png" alt="Gaming Club Logo" class="logo"></a>
+        <img src="./images/Logo.png" alt="Gaming Club Logo" class="logo">
 
         <ul class="nav-links">
             <li><a href="#EB">EB</a></li>
-            <li><a href="#Calendar">Calendar</a></li>
-            <li><a href="#Photos">Carrousel</a></li>
+            <li><a href="#Calendar">Activities</a></li>
+            <li><a href="#Photos">Events</a></li>
             <li><a href="#Rules">Rules</a></li>
-            <li><a href="#Players">Players</a></li>
+            <li><a href="#Players">Gamers</a></li>     
             <li><a href="#Outreach">Outreach</a></li>
             <li><a href="#ESports">ESports</a></li>
         </ul>
@@ -34,7 +34,6 @@
 
     </header>
     <main>
-
         <h2 class="section-title">Executive <span>Board</span></h2>
         <section id="EB">
             <article class="card">
@@ -57,15 +56,15 @@
             <article class="card">
                     <figure id="Nicolas">
                         <img class="ebsimg" src="./images/Nicolas.jpeg" alt="Nicolas, Vicepresident">
-                    <figcaption>
-                        <h2 class="ebsname">Nicolas Vargas</h2>
-                        <p class="ebsrole">Vice-president</p>
-                        <ul class="ebsgames">
-                            <li>League of Legends</li>
-                            <li>Detroit Become Human</li>
-                        </ul>
-                        <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/nicolasv__p/">Instagram</a>
-                    </figcaption>
+                        <figcaption>
+                            <h2 class="ebsname">Nicolas Vargas</h2>
+                            <p class="ebsrole">Vice-president</p>
+                            <ul class="ebsgames">
+                                <li>League of Legends</li>
+                                <li>Detroit Become Human</li>
+                            </ul>
+                            <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/nicolasv__p/">Instagram</a>
+                        </figcaption>
                     </figure>
             </article>
 
@@ -108,6 +107,7 @@
                 <ul class="ebsgames">
                     <li>League of Legends</li>
                     <li>Valorant</li>
+                    <li>Payday 2</li>
                 </ul>
                 <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/usulysiumig/">Instagram</a>
             </figcaption>
@@ -130,8 +130,8 @@
             </article>
 
         </section>
+        <hr> 
 
-        <hr>
         <section class="info-row" aria-label="Calendar and club rules">
         <section id="Calendar" class="info-panel">
             <h2 class="section-title"><span>Calendar</span></h2>
@@ -168,17 +168,22 @@
         <section id="Rules" class="info-panel">
             <h2 class="section-title"><span>Rules</span></h2>
             <ul>
-                <li>No cursing, insulting language, disrespectful attitude, or anything that may disturb the stream.</li>
-                <li>No spamming or flooding the chat.</li>
-                <li>Do not leave food and cafeteria trays inside the room.</li>
-                <li>Using the devices of the Gaming Room for other things that are not gaming-relatedis prohibited.</li>
-                <li>Have fun and enjoy your time in the club!</li>
+                <li>You shall pay membership on time to any EB member.</li>
+                <li>Gaming's Room internet shall be for PCs and consoles only, Wi-Fi password will be updated to ensure fee payment.</li>
+                <li>No accessories shall be removed without permission.</li>
+                <li>Take care of the equipment of the club. Turn off a device if you are not using it.</li>
+                <li>Respect Gaming Room Quite Hours (8am - 5pm).</li>
+                <li>Be responsible over the Gaming Room's clealiness.</li>
+                <li>Any kind of downloads/uploads are prohibited during online gaming experience.</li>
+                <li>Personal desktop and game controles are strictly llimited to their respective owners.</li>
+                <li>It is strictly forbidden to put your shoes on the couches, chairs, walls, or desk.</li>
+                <li>A fine will be applied for the violation of these rules.</li>
+                <li><span>The process is written on the contract you signed.</span></li>
             </ul>
         </section>
         </section>
-
-        
         <hr>
+
         <section id="Photos">
             <article class="carousel"><img src="./images/esports.jpeg" alt="esports"></article>
             <article class="carousel"><img src="./images/escaperoom.jpeg" alt="escaperoom"></article>
@@ -190,15 +195,17 @@
             <article class="carousel"><img src="./images/outreach.jpeg" alt="outreach"></article>
             
         </section>
-
         <hr>
+
         <section id="Players">
-            <table>
-                <caption><h2 class="section-title">Monthly Payment <span>Rank</span></h2></caption>
+            <table class="Payments">
+                <caption><h2 class="section-title">Monthly Payment</h2>
+                    <h2 class="section-title"><span>Calendar</span></h2>
+                </caption>
                 <thead>
                     <tr>
-                        <th>Place</th>
-                        <th>Player Name</th>
+                        <th>Rank</th>
+                        <th>Name</th>
                         <th>Date</th>
                     </tr>
                 </thead>
@@ -208,23 +215,24 @@
             </table>
         </section>
         <hr>
-        <section id="Outreach">
+
+        <section class="info-row" aria-label="Outreach and ESports registration">
+        <section id="Outreach" class="info-panel">
+            <h2 class="section-title"><span>Outreach</span></h2>
             <!-- Igual con JavaScript porque es un contador el que haremos -->
         </section>
-        <hr>
-        <section id="ESports">
+        <section id="ESports" class="info-panel">
             <h2 class="section-title"><span>ESports</span></h2>
             <h3>Register Now!! Spots Available</h3>
             <form action="https://www.randyconnolly.com/tests/process.php" method="post">
                 <fieldset>
-                    <legend>Registration Form</legend>
                     <label for="username">Name:</label>
                     <input type="text" id="username" name="username" required>
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" required>
-                    <p>Game</p>
+                    <label for="game">Game:</label>
                     <select name="game" id="game" required>
-                        <option value="0" disabled selected>Select a game</option>
+                        <option value="" disabled selected>Select a game</option>
                         <option value="1">Valorant</option>
                         <option value="2">League of Legends</option>
                         <option value="3">Smash Bros</option>
@@ -233,6 +241,7 @@
                     <input class="btn" type="submit" value="Register">
                 </fieldset>
             </form>
+        </section>
         </section>
         <hr>
     </main>

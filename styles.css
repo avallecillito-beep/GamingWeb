@@ -1,32 +1,66 @@
+/* =========================================
+   GAMING CLUB'S PORTAL - CSS
+   ========================================= */
 
-    /* =========================================
-    GAMING CLUB'S PORTAL - CSS
-    ========================================= */
 
-    /* COLOR PALETTE */
+/* =========================================
+   COLOR TEMPLATE
+   Every color used in this file lives here.
+   ========================================= */
+
 
 :root {
+    --egyptian-blue: #03203D;
+    --stone-blue: #639CC5;
+    --scarlet-red: #EB2F33;
+
+    /* BACKGROUNDS */
     --color-backg: #070912;
     --color-backg-alt: #0D1330;
     --color-surface: #111A3F;
     --color-surface-hover: #1A2557;
 
+    /* BRAND BLUES */
     --color-navy: #0A1F4D;
     --color-primary: #1450A3;
     --color-primary-light: #1E88E5;
     --color-cyan: #29B6F6;
 
+    /* NEON */
     --color-neon-cyan: #22E3F0;
     --color-neon-purple: #8B3DFF;
     --color-neon-magenta: #D63CF0;
 
+    /* TEXT */
     --color-black: #0A0A0F;
     --color-silver: #C9CED6;
     --color-text-light: #F5F7FA;
     --color-text-muted: #9AA5C4;
     --color-text-dark: #0A1F4D;
 
+    /* STATUS */
     --color-closed: #FF4D6D;
+
+    /* TRANSPARENT COLORS (overlays, dividers, shadows) */
+    --color-overlay-strong: rgba(7, 9, 18, 0.85);
+    --color-overlay: rgba(7, 9, 18, 0.75);
+    --color-overlay-panel: rgba(7, 9, 18, 0.6);
+    --color-overlay-light: rgba(7, 9, 18, 0.5);
+    --color-overlay-blue: rgba(13, 19, 48, 0.55);
+
+    --color-shadow: rgba(0, 0, 0, 0.8);
+    --color-shadow-soft: rgba(0, 0, 0, 0.7);
+
+    --color-divider: rgba(154, 165, 196, 0.3);
+    --color-border-purple: rgba(139, 61, 255, 0.4);
+
+    --color-cyan-glow: rgba(34, 227, 240, 0.6);
+    --color-cyan-glow-mid: rgba(34, 227, 240, 0.7);
+    --color-cyan-glow-strong: rgba(34, 227, 240, 0.9);
+    --color-purple-glow: rgba(139, 61, 255, 0.6);
+    --color-closed-glow: rgba(255, 77, 109, 0.6);
+    --color-closed-stripe: rgba(255, 77, 109, 0.25);
+    --color-closed-stripe-strong: rgba(255, 77, 109, 0.5);
 
     /* GRADIENTS AND EFFECTS */
 
@@ -43,9 +77,17 @@
         var(--color-primary)
     );
 
-    --glow-cyan: 0 0 12px rgba(34, 227, 240, 0.6);
-    --glow-purple: 0 0 12px rgba(139, 61, 255, 0.6);
-    --glow-closed: 0 0 12px rgba(255, 77, 109, 0.6);
+    /* Used by the header overlay and the footer */
+    --gradient-overlay: linear-gradient(
+        90deg,
+        var(--color-overlay-strong),
+        var(--color-overlay-blue),
+        var(--color-overlay)
+    );
+
+    --glow-cyan: 0 0 12px var(--color-cyan-glow);
+    --glow-purple: 0 0 12px var(--color-purple-glow);
+    --glow-closed: 0 0 12px var(--color-closed-glow);
 
     --border-neon: 2px solid var(--color-neon-purple);
 }
@@ -76,9 +118,65 @@ img {
 }
 
 a {
+    text-decoration: none;
     color: inherit;
+    transition: color 0.3s ease-in,
+                text-shadow 0.3s ease-in;
 }
 
+/* Lists without bullets (nav, games, rules, calendar) */
+.nav-links,
+.ebsgames,
+#Rules ul,
+.cal-weekdays,
+.cal-grid,
+.cal-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Neon text gradient ("Gaming Club!!" and the section titles) */
+.hero-content h1 span,
+.section-title span {
+    background: var(--gradient-neon);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Same hover for nav bar and footer links */
+.nav-links a:hover,
+#footer a:hover {
+    color: var(--color-neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+/* Same hover for the links inside the EB cards */
+.ebsgames li a:hover,
+.insta:hover {
+    color: var(--color-neon-cyan);
+    text-shadow: 0 0 2px;
+}
+
+/* Dark boxes with a cyan line on the left */
+.ebsgames,
+.cal-info {
+    background: var(--color-overlay-panel);
+    border-left: 2px solid var(--color-neon-cyan);
+    border-radius: 8px;
+}
+
+/* List items separated by a dashed line */
+.ebsgames li,
+#Rules li {
+    border-bottom: 1px dashed var(--color-divider);
+}
+
+.ebsgames li:last-child,
+#Rules li:last-child {
+    border-bottom: none;
+}
 
 /* =========================================
    HEADER
@@ -88,6 +186,8 @@ body > header {
     position: relative;
     min-height: 650px;
     overflow: hidden;
+    /* Creates its own layer so the ::before / ::after with
+       negative z-index stay inside the header */
     isolation: isolate;
     background-color: var(--color-backg);
 }
@@ -116,43 +216,15 @@ body > header::after {
     inset: 0;
     z-index: -1;
 
-    background: linear-gradient(
-        90deg,
-        rgba(7, 9, 18, 0.85),
-        rgba(13, 19, 48, 0.55),
-        rgba(7, 9, 18, 0.75)
-    );
+    background: var(--gradient-overlay);
 
     pointer-events: none;
 }
 
 
 /* =========================================
-   NAVIGATION BAR
+   GAMING CLUB LOGO
    ========================================= */
-
-.header-content {
-    position: relative;
-    z-index: 2;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-
-    padding: 15px 45px;
-
-    background: rgba(7, 9, 18, 0.85);
-    border-bottom: 2px solid var(--color-neon-cyan);
-}
-
-/* GAMING CLUB LOGO */
-
-.brand {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
 
 .logo {
     width: 115px;
@@ -167,39 +239,48 @@ body > header::after {
 }
 
 
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+
+.header-content,
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+
+    padding: 15px 45px;
+
+    background: var(--color-overlay-strong);
+    border-bottom: 2px solid var(--color-neon-cyan);
+}
+
 .nav-links {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 28px;
-
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    gap: 5%;
 }
 
 .nav-links a {
     color: var(--color-text-light);
-    text-decoration: none;
     font-size: 16px;
     font-weight: bold;
-
-    padding: 10px 0;
-    border-bottom: 2px solid transparent;
-
-    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-.nav-links a:hover {
-    color: var(--color-neon-cyan);
-    text-shadow: var(--glow-cyan);
-}
+
+/* =========================================
+   HERO
+   ========================================= */
 
 .hero-content {
-    position: relative;
-    z-index: 2;
-
     text-align: center;
     max-width: 950px;
     margin: 0 auto;
@@ -207,28 +288,24 @@ body > header::after {
     padding: 100px 20px 140px;
 }
 
-.hero-content h1 {
+/* Hero title and section titles share the same look */
+.hero-content h1,
+.section-title {
     color: var(--color-text-light);
-    font-size: clamp(36px, 5vw, 70px);
     font-style: italic;
     line-height: 1.2;
-    margin: 0;
-
-    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    text-shadow: 0 0 20px var(--color-shadow);
 }
 
+.hero-content h1 {
+    font-size: clamp(36px, 5vw, 70px);
+    margin: 0;
+}
 
 .hero-content h1 span {
     display: block;
-
-    background: var(--gradient-neon);
-    background-clip: text;
-    -webkit-background-clip: text;
-
-    color: transparent;
     font-size: 1.25em;
 }
-
 
 .hero-content p {
     color: var(--color-silver);
@@ -247,50 +324,33 @@ body > header::after {
     height: auto;
 
     transform: rotate(25deg);
-
-    filter: drop-shadow(
-        0 0 20px rgba(34, 227, 240, 0.7)
-    );
-
-    pointer-events: none;
+    filter: drop-shadow(0 0 20px var(--color-cyan-glow-mid));
 
     transition: transform 0.3s ease, filter 0.3s ease;
-    pointer-events: auto;
 }
 
 .gaming-controller:hover {
     transform: rotate(-15deg) scale(1.1);
-    filter: drop-shadow(0 0 30px rgba(34, 227, 240, 0.9));
+    filter: drop-shadow(0 0 30px var(--color-cyan-glow-strong));
     cursor: pointer;
 }
 
 
 /* =========================================
    SECTION TITLES (all sections)
-   Same style as the hero title
    ========================================= */
 
 .section-title {
     margin: 50px 0 10px;
     text-align: center;
 
-    color: var(--color-text-light);
     font-size: clamp(32px, 4.5vw, 60px);
-    font-style: italic;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 3px;
-    line-height: 1.2;
-
-    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
-/* Words inside <span> get the neon gradient, like "Gaming Club!!" */
 .section-title span {
-    background: var(--gradient-neon);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
     text-shadow: none;
 }
 
@@ -312,10 +372,6 @@ body > header::after {
    EXECUTIVE BOARD
    ========================================= */
 
-/* Laptop/desktop: the 6 cards in ONE row (nowrap).
-   The section has a fixed height, so when a card expands
-   on hover it does not push the rest of the page down. */
-
 #EB {
     display: flex;
     flex-wrap: nowrap;
@@ -334,9 +390,8 @@ body > header::after {
     max-width: 230px;
 
     background-color: var(--color-surface);
-    border: 1px solid transparent;
-    border-radius: 15px;
-    padding: 15px;
+    border-radius: 10px;
+    padding: 10px;
 
     text-align: center;
     transition: transform 0.4s ease,
@@ -354,13 +409,6 @@ body > header::after {
     z-index: 1;
 }
 
-/* CARD LAYOUT (FLEX COLUMN)
-   Preview:  [ ROLE  ]        Hover:  [ name  ]
-             [ image ]                [ image ]
-                                      [ ROLE  ]
-                                      [ games ]
-                                      [ insta ] */
-
 .card figure {
     display: flex;
     flex-direction: column;
@@ -372,19 +420,24 @@ body > header::after {
     display: contents;
 }
 
+/* NAME AND ROLE: SAME ONE-LINE SLOT */
+
+.ebsname,
+.ebsrole {
+    height: 28px;
+    line-height: 28px;
+    color: var(--color-text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* PERSON'S NAME: HIDDEN IN PREVIEW, APPEARS ABOVE THE PHOTO ON HOVER */
 
 .ebsname {
     order: -1;
-    height: 28px;
     margin: 0;
-
-    color: var(--color-text-light);
     font-size: 20px;
-    line-height: 28px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 
     opacity: 0;
     transform: translateY(-10px);
@@ -413,7 +466,7 @@ body > header::after {
 .card:hover .ebsimg,
 .card:focus-within .ebsimg {
     opacity: 1;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7),
+    box-shadow: 0 8px 20px var(--color-shadow-soft),
                 var(--glow-cyan);
 }
 
@@ -421,18 +474,12 @@ body > header::after {
    -228px = image margin (10) + image (180) + role margin (10) + name slot (28) */
 
 .ebsrole {
-    height: 28px;
     margin: 10px 0 0;
 
-    color: var(--color-text-light);
     font-size: 16px;
     font-weight: bold;
-    line-height: 28px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 
     transform: translateY(-228px);
     transition: transform 0.4s ease, color 0.4s ease;
@@ -442,28 +489,19 @@ body > header::after {
 .card:focus-within .ebsrole {
     transform: translateY(0);
     color: var(--color-neon-cyan);
-    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* GAMES: STATS TABLE BELOW THE PHOTO, LEFT ALIGNED */
 
 .ebsgames {
-    
     display: flex;
     flex-direction: column;
     gap: 4px;
 
-    list-style: none;
-    margin: 0;
     padding: 0 10px;
-
-    background: rgba(7, 9, 18, 0.6);
-    border-left: 2px solid var(--color-neon-cyan);
-    border-radius: 8px;
 
     text-align: left;
     font-size: 12px;
-    
     text-transform: uppercase;
     color: var(--color-text-light);
 
@@ -474,22 +512,6 @@ body > header::after {
                 opacity 0.4s ease,
                 margin 0.4s ease,
                 padding 0.4s ease;
-}
-
-.ebsgames li:nth-child(even){
-    
-    font-weight: bold;
-    color: var(--color-neon-cyan);
-}
-
-
-.ebsgames li a:hover {
-    color: var(--color-neon-cyan);
-    text-shadow: 0 0 2px;
-}
-
-a{
-    text-decoration: none;
 }
 
 .ebsgames::before {
@@ -504,16 +526,15 @@ a{
 
 .ebsgames li {
     padding: 3px 0;
-    border-bottom: 1px dashed rgba(154, 165, 196, 0.3);
 }
 
-.ebsgames li:last-child {
-    border-bottom: none;
+.ebsgames li:nth-child(even) {
+    font-weight: bold;
+    color: var(--color-neon-cyan);
 }
 
 .ebsgames li::before {
     content: "\25B8  ";
-    color: var(--color-neon-cyan);
 }
 
 .card:hover .ebsgames,
@@ -524,13 +545,12 @@ a{
     padding: 8px 10px;
 }
 
-/* INSTAGRAM: BOTTOM OF THE CARD, SAME HOVER AS NAV BAR / FOOTER */
+/* INSTAGRAM: BOTTOM OF THE CARD */
 
 .insta {
     align-self: center;
     color: var(--color-cyan);
     font-weight: bold;
-    text-decoration: none;
 
     max-height: 0;
     overflow: hidden;
@@ -549,11 +569,6 @@ a{
     margin-top: 12px;
 }
 
-.insta:hover {
-    color: var(--color-neon-cyan);
-    text-shadow: 0 0 2px;
-}
-
 /* TOUCH DEVICES (NO HOVER): SHOW EVERYTHING */
 
 @media (hover: none) {
@@ -569,27 +584,27 @@ a{
         transform: none;
     }
 
-    .ebsgames {
-        max-height: none;
-        margin-top: 12px;
-        padding: 8px 10px;
-    }
-
+    .ebsgames,
     .insta {
         max-height: none;
         margin-top: 12px;
+    }
+
+    .ebsgames {
+        padding: 8px 10px;
     }
 }
 
 
 /* =========================================
-   CALENDAR + RULES (side by side with flex)
+   INFO ROWS (side by side with flex)
+   Calendar + Rules  |  Outreach + ESports
    ========================================= */
 
 .info-row {
     display: flex;
     align-items: stretch;
-    gap: 30px;
+    gap: 5%;
 
     width: 90%;
     margin: 40px auto;
@@ -600,7 +615,7 @@ a{
     min-width: 0;
 
     background-color: var(--color-surface);
-    border: 1px solid rgba(139, 61, 255, 0.4);
+    border: 1px solid var(--color-border-purple);
     border-radius: 15px;
     padding: 10px 30px 30px;
 }
@@ -610,46 +625,37 @@ a{
     font-size: clamp(28px, 3vw, 44px);
 }
 
+
+/* =========================================
+   RULES
+   ========================================= */
+
 #Rules ul {
-    list-style: none;
-    padding: 0;
-    margin: 25px 0 0;
+    margin-top: 25px;
 }
 
 #Rules li {
     position: relative;
     padding: 12px 0 12px 28px;
-    border-bottom: 1px dashed rgba(154, 165, 196, 0.3);
     line-height: 1.5;
-}
-
-#Rules li:last-child {
-    border-bottom: none;
 }
 
 #Rules li::before {
     content: "\25B8";
     position: absolute;
     left: 6px;
-    color: var(--color-neon-cyan);
 }
 
-/* CALENDAR (days are created in web1.js) */
+
+/* =========================================
+   CALENDAR (days will be created with JavaScript)
+   ========================================= */
 
 .cal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin: 25px 0 15px;
-}
-
-/* Remove default list styles from the calendar lists */
-.cal-weekdays,
-.cal-grid,
-.cal-legend {
-    list-style: none;
-    padding: 0;
-    margin: 0;
 }
 
 .cal-header h3 {
@@ -710,7 +716,7 @@ a{
     align-items: center;
     aspect-ratio: 1;
 
-    background: rgba(7, 9, 18, 0.5);
+    background: var(--color-overlay-light);
     border: 1px solid transparent;
     border-radius: 8px;
 
@@ -753,9 +759,13 @@ a{
     outline-offset: 2px;
 }
 
-/* Days with club activities: highlighted */
-.cal-day.activity {
+/* Days with club activities (and their legend dot): neon gradient */
+.cal-day.activity,
+.dot-activity {
     background: var(--gradient-neon);
+}
+
+.cal-day.activity {
     color: var(--color-black);
     font-weight: bold;
 }
@@ -769,8 +779,8 @@ a{
 .cal-day.closed {
     background: repeating-linear-gradient(
         45deg,
-        rgba(255, 77, 109, 0.25) 0 6px,
-        rgba(7, 9, 18, 0.6) 6px 12px
+        var(--color-closed-stripe) 0 6px,
+        var(--color-overlay-panel) 6px 12px
     );
     border: 1px solid var(--color-closed);
     color: var(--color-closed);
@@ -783,10 +793,14 @@ a{
     box-shadow: var(--glow-closed);
 }
 
-/* Current day */
-.cal-day.today {
+/* Current day (and its legend dot): cyan border + glow */
+.cal-day.today,
+.dot-today {
     border: 2px solid var(--color-neon-cyan);
     box-shadow: var(--glow-cyan);
+}
+
+.cal-day.today {
     color: var(--color-neon-cyan);
     font-weight: bold;
 }
@@ -824,19 +838,10 @@ a{
     border-radius: 4px;
 }
 
-.dot-today {
-    border: 2px solid var(--color-neon-cyan);
-    box-shadow: var(--glow-cyan);
-}
-
-.dot-activity {
-    background: var(--gradient-neon);
-}
-
 .dot-closed {
     background: repeating-linear-gradient(
         45deg,
-        rgba(255, 77, 109, 0.5) 0 3px,
+        var(--color-closed-stripe-strong) 0 3px,
         transparent 3px 6px
     );
     border: 1px solid var(--color-closed);
@@ -846,11 +851,6 @@ a{
 .cal-info {
     margin-top: 18px;
     padding: 12px 15px;
-
-    background: rgba(7, 9, 18, 0.6);
-    border-left: 2px solid var(--color-neon-cyan);
-    border-radius: 8px;
-
     font-size: 14px;
 }
 
@@ -895,45 +895,126 @@ a{
     padding: 20px 0;
 }
 
-
+.carousel
+{
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+}
 
 
 /* =========================================
-   F O O T E R
+   MONTHLY PAYMENTS
    ========================================= */
 
+   #Players
+   {
+    display: flex;
+    justify-content: center;
+    width: 90%;
+    margin: 3% 5%;
+   }
 
-#footer 
-{
+   #Payments
+   {
+    border-collapse: collapse;
+   }
+
+   .section-title
+   {
+    margin: 0;
+
+   }
+
+/* =========================================
+   ESPORTS REGISTRATION FORM
+   ========================================= */
+
+#ESports h3 {
+    margin: 25px 0 15px;
+    text-align: center;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#ESports fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 0;
+    padding: 15px 20px 20px;
+    border: 0;
+    border-radius: 10px;
+}
+
+#ESports label {
+    margin-top: 6px;
+    color: var(--color-text-light);
+    font-weight: bold;
+}
+
+#ESports input,
+#ESports select {
+    padding: 10px;
+
+    background: var(--color-overlay-panel);
+    border: 1px solid var(--color-divider);
+    border-radius: 8px;
+
+    color: var(--color-text-light);
+    font: inherit;
+
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#ESports input:focus,
+#ESports select:focus {
+    outline: none;
+    border-color: var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+#ESports select option {
+    background: var(--color-surface);
+}
+
+#ESports .btn {
+    margin-top: 15px;
+
+    background: var(--gradient-neon);
+    border: none;
+
+    color: var(--color-black);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#ESports .btn:hover {
+    box-shadow: var(--glow-purple);
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+#footer {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     padding: 0 1%;
-    background-color: var(--color-backg);
-    background: linear-gradient(
-        90deg,
-        rgba(7, 9, 18, 0.85),
-        rgba(13, 19, 48, 0.55),
-        rgba(7, 9, 18, 0.75)
-    );
+    background: var(--gradient-overlay);
     border-top: 2px solid var(--color-cyan);
-
 }
 
-#footer a
-{
+#footer a {
     color: var(--color-cyan);
     font-size: larger;
 }
-
-#footer a:hover
-{
-    color: var(--color-neon-cyan);
-    text-shadow: var(--glow-cyan);
-}
-
-
 
 
 /* =========================================
@@ -942,9 +1023,10 @@ a{
 
 @media (max-width: 1000px) {
 
-    /* Calendar and Rules stack one on top of the other */
+    /* Info rows: panels stack one on top of the other */
     .info-row {
         flex-direction: column;
+
     }
 
     .header-content {
@@ -993,13 +1075,16 @@ a{
    RESPONSIVE DESIGN - PHONES
    ========================================= */
 
+/*
+    Collapse Rules (Either font size or do a dropdown)
+*/
 @media (max-width: 600px) {
 
     body > header {
         min-height: 550px;
     }
 
-    .brand .logo {
+    .logo {
         width: 85px;
         height: 85px;
     }
