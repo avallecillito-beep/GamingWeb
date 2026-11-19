@@ -1077,7 +1077,6 @@ body > header::after {
 
 #footer a {
     color: var(--color-cyan);
-s: 8px;
 
     color: var(--color-text-light);
     font: inherit;
