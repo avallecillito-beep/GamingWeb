@@ -3,6 +3,7 @@ const ebMembers =
     {
        "name":"Alexa Hawkins",
        "position":"President",
+       "photo": "images/Alexa.jpeg",
        "instagram":"http://www.instagram.com/lex.hawkmar/",
        "games":[
           "Celeste",
@@ -14,6 +15,7 @@ const ebMembers =
     {
         "name":"Nicolas Vargas",
         "position":"Vice-President",
+        "photo": "./images/Nicolas.jpeg",
         "instagram":"http://www.instagram.com/lex.hawkmar/",
         "games":[
            "League of Legends",
@@ -22,6 +24,7 @@ const ebMembers =
      {
         "name":"Alexis Vallecillo",
         "position":"Treasurer",
+        "photo": "images/Alexis.jpeg",
         "instagram":"http://www.instagram.com/lex.hawkmar/",
         "games":[
            "Valorant",
@@ -30,6 +33,7 @@ const ebMembers =
      {
         "name":"Fernando Arguello",
         "position":"ICC",
+        "photo": "images/Fernando.jpeg",
         "instagram":"http://www.instagram.com/lex.hawkmar/",
         "games":[
            "Valorant",
@@ -38,6 +42,7 @@ const ebMembers =
      {
         "name":"Miguel Guido",
         "position":"PR",
+        "photo": "images/Miguel.jpeg",
         "instagram":"http://www.instagram.com/lex.hawkmar/",
         "games":[
            "Celeste",
@@ -46,6 +51,7 @@ const ebMembers =
      {
         "name":"Enrique Garcia",
         "position":"Esport Co.",
+        "photo": "images/Enrique.jpeg"
         "instagram":"http://www.instagram.com/lex.hawkmar/",
         "games":[
            "Pokemon",
@@ -54,13 +60,13 @@ const ebMembers =
 ]`
 
 
-const activities 
+const activities =
 `[
    {
-      "name":,
-      "place":,
-      "date":,
-      "time":,
+      "name": "24 Hour Challenge",
+      "place": "Gaming Room",
+      "date": 04-12-2026,
+      "time": 7:00pm,
    },
    
 ]`
