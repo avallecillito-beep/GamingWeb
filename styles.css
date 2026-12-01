@@ -941,18 +941,11 @@ body > header::after {
                 box-shadow 0.3s ease;
 }
 
-/* IMAGE HOVER */
 
 .carousel-track img:hover {
     filter: brightness(1.2);
     box-shadow: var(--glow-cyan);
 }
-
-/* PAUSE ON HOVER */
-
-
-
-/* INFINITE ANIMATION */
 
 @keyframes scroll {
     from {
