@@ -1,97 +1,7 @@
 /* =========================================
    GAMING CLUB'S PORTAL - CSS
    ========================================= */
-
-
-/* =========================================
-   COLOR TEMPLATE
-   Every color used in this file lives here.
-   ========================================= */
-
-
-:root {
-    --egyptian-blue: #03203D;
-    --stone-blue: #639CC5;
-    --scarlet-red: #EB2F33;
-
-    /* BACKGROUNDS */
-    --color-backg: #070912;
-    --color-backg-alt: #0D1330;
-    --color-surface: #111A3F;
-    --color-surface-hover: #1A2557;
-
-    /* BRAND BLUES */
-    --color-navy: #0A1F4D;
-    --color-primary: #1450A3;
-    --color-cyan: #29B6F6;
-
-    /* NEON */
-    --color-neon-cyan: #22E3F0;
-    --color-neon-purple: #8B3DFF;
-    --color-neon-magenta: #D63CF0;
-
-    /* TEXT */
-    --color-black: #0A0A0F;
-    --color-silver: #C9CED6;
-    --color-text-light: #F5F7FA;
-    --color-text-muted: #9AA5C4;
-    --color-text-dark: #0A1F4D;
-
-    /* STATUS */
-    --color-closed: #FF4D6D;
-
-    /* TRANSPARENT COLORS (overlays, dividers, shadows) */
-    --color-overlay-strong: rgba(7, 9, 18, 0.85);
-    --color-overlay: rgba(7, 9, 18, 0.75);
-    --color-overlay-panel: rgba(7, 9, 18, 0.6);
-    --color-overlay-light: rgba(7, 9, 18, 0.5);
-    --color-overlay-blue: rgba(13, 19, 48, 0.55);
-
-    --color-shadow: rgba(0, 0, 0, 0.8);
-    --color-shadow-soft: rgba(0, 0, 0, 0.7);
-
-    --color-divider: rgba(154, 165, 196, 0.3);
-    --color-border-purple: rgba(139, 61, 255, 0.4);
-
-    --color-cyan-glow: rgba(34, 227, 240, 0.6);
-    --color-cyan-glow-mid: rgba(34, 227, 240, 0.7);
-    --color-cyan-glow-strong: rgba(34, 227, 240, 0.9);
-    --color-purple-glow: rgba(139, 61, 255, 0.6);
-    --color-closed-glow: rgba(255, 77, 109, 0.6);
-    --color-closed-stripe: rgba(255, 77, 109, 0.25);
-    --color-closed-stripe-strong: rgba(255, 77, 109, 0.5);
-
-    /* GRADIENTS AND EFFECTS */
-
-    --gradient-neon: linear-gradient(
-        90deg,
-        var(--color-neon-cyan),
-        var(--color-neon-purple),
-        var(--color-neon-magenta)
-    );
-
-    --gradient-brand: linear-gradient(
-        135deg,
-        var(--color-navy),
-        var(--color-primary)
-    );
-
-    /* Used by the header overlay and the footer */
-    --gradient-overlay: linear-gradient(
-        90deg,
-        var(--color-overlay-strong),
-        var(--color-overlay-blue),
-        var(--color-overlay)
-    );
-
-    --glow-cyan: 0 0 12px var(--color-cyan-glow);
-    --glow-purple: 0 0 12px var(--color-purple-glow);
-    --glow-closed: 0 0 12px var(--color-closed-glow);
-
-    --border-neon: 2px solid var(--color-neon-purple);
-}
-
-
+   
 /* =========================================
    GENERAL STYLING
    ========================================= */
@@ -199,7 +109,7 @@ body > header::before {
     inset: 0;
     z-index: -2;
 
-    background-image: url("./images/esports.jpeg");
+    background-image: url("../images/esports.jpeg");
     background-size: cover;
     background-position: center;
 
