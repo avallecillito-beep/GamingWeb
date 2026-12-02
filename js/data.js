@@ -83,3 +83,4 @@ function renderMembers(members)
     const container = document.querySelector('#EB');
     container.replaceChildren(... members.map(buildMemberCard));
 }
+
