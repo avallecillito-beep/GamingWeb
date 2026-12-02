@@ -1,6 +1,6 @@
 # Front-End System Constitution (CLAUDE.md)
 
-Project: Keiser University Club Site Template (Gaming Club is the first instance).
+Project: Keiser University Gaming Club website (single club; no multi-club template).
 Course: COP2830 Web Development I, Fall 2026. Zero-framework, accessible client architecture.
 
 These rules bind any AI coding assistant working in this repository. They override default behavior.
@@ -27,12 +27,15 @@ These rules bind any AI coding assistant working in this repository. They overri
 - Logical heading order: one `<h1>`, sections use `<h2>`, cards inside a section use `<h3>`.
 - Must work at small (≈375px), medium (≈768px) and desktop (≈1440px) widths without horizontal scrolling.
 
-## Template architecture
-- HTML = skeleton, JS = engine, `club/*.json` = content, `theme.css` = club colors (tokens only).
-- A club must be able to change its site by editing only `club/`, `theme.css` and `images/`. Never hard-code club-specific content in HTML or JS.
-- JSON must be valid: no trailing commas, no comments, ISO dates (`YYYY-MM-DDTHH:MM:SS`).
+## Architecture (Gaming Club only, keep it simple)
+- Scope is the Gaming Club website only. Don't add generic or multi-club abstractions (`club.json`, section toggles, generic class renames).
+- `css/themes.css` = `:root` design tokens; `css/styles.css` = everything else.
+- Data that changes lives outside the code: `JSON/members.json` and `JSON/activities.json` (loaded with `fetch`); payments come from a published Google Sheet CSV; the ESports form posts to a Google Form.
+- JSON must be valid: no trailing commas, no comments, ISO dates (`YYYY-MM-DDTHH:MM:SS`). File names are lowercase (Vercel is case-sensitive).
+- Prefer readable, simple code over clever abstractions. Preserve existing markup, classes and visuals.
 
-## Working agreement with the team
-- The team writes and refactors the code themselves. They must defend it live without AI.
-- Explain concepts and give small patterns. Don't rewrite project files unless explicitly asked.
-- See `GUIDE.md` for the full architecture and patterns.
+## Working agreement (mentor mode)
+- Claude acts as a senior developer and mentor. For each feature: explain the concept, break it into small steps, give a hands-on exercise, explain testing/debugging, and summarize progress.
+- Explain problems in existing code before changing it. One feature at a time.
+- The team must be able to defend the code live without AI.
+- See `GUIDE.md` for the audit, the roadmap and lesson plan.

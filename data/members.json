@@ -1,0 +1,64 @@
+[
+    {
+        "name": "Alexa Hawkins",
+        "position": "President",
+        "photo": "./images/Alexa.jpeg",
+        "games": [
+            { "gname": "Celeste", "source": "https://store.steampowered.com/app/504230/Celeste/" },
+            { "gname": "Stardew Valley", "source": "https://store.steampowered.com/app/413150/Stardew_Valley/" },
+            { "gname": "Nine Sols", "source": "https://store.steampowered.com/app/1809540/Nine_Sols/" },
+            { "gname": "COD", "source": "https://store.steampowered.com/agecheck/app/4435490/?snr=1_7_15__13_1" }
+        ],
+        "instagram": "https://www.instagram.com/lex.hawkmar/"
+    },
+    {
+        "name": "Nicolas",
+        "position": "Vice President",
+        "photo": "./images/Nicolas.jpeg",
+        "games": [
+            { "gname": "League of Legends" },
+            { "gname": "Detroit Become Human" }
+        ],
+        "instagram": "https://www.instagram.com/nicolasv__p/"
+    },
+    {
+        "name": "Alexis",
+        "position": "Treasurer",
+        "photo": "./images/Alexis.jpeg",
+        "games": [
+            { "gname": "Valorant" },
+            { "gname": "Hollow Knight" }
+        ],
+        "instagram": "https://www.instagram.com/alexis_bvh/"
+    },
+    {
+        "name": "Fernando",
+        "position": "ICC",
+        "photo": "./images/Fernando.jpeg",
+        "games": [
+            { "gname": "Valorant" },
+            { "gname": "Minecraft" }
+        ],
+        "instagram": "https://www.instagram.com/fer_al14/"
+    },
+    {
+        "name": "Miguel",
+        "position": "PR",
+        "photo": "./images/Miguel.jpeg",
+        "games": [
+            { "gname": "League of Legends" },
+            { "gname": "Valorant" }
+        ],
+        "instagram": "https://www.instagram.com/usulysiumig/"
+    },
+    {
+        "name": "Enrique",
+        "position": "ESports",
+        "photo": "./images/Enrique.jpeg",
+        "games": [
+            { "gname": "Smash Bros" },
+            { "gname": "Pokemon" }
+        ],
+        "instagram": "https://www.instagram.com/enriquemartin05/"
+    }
+]
