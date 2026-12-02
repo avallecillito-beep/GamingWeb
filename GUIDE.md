@@ -1,309 +1,148 @@
-# Keiser Club Site Template (Gaming Club = first instance): answers + refactor guide
+# Gaming Club Website: Audit + Implementation Roadmap (mentor mode)
 
 ## Context
-**Community need:** every Keiser University club or foundation should be able to have its own website showing its mission, vision, board, activities and what membership really means. The Gaming Club's site is the **first instance of a reusable template**: another club with beginner web skills copies the repo, edits **data files and color tokens, never the HTML/JS**, and deploys its own copy on Vercel.
+Scope changed on 2026-12-01: we deliver **only the Keiser Gaming Club website**. The multi-club template idea is dropped. Fernando wants Claude as a **senior dev and mentor**. Each feature is taught as: concept → small steps → hands-on exercise → testing/debugging → progress summary. After the concept is taught, Claude makes the file changes and Fernando reproduces or extends them in the exercise. Problems in existing code are explained before anything is modified. One lesson per turn; no lesson starts until the previous one is tested.
 
-What prompted this: the current site hard-codes Gaming Club content in `index.html`, the JS data is invalid, and the team needs to build DOM without `innerHTML`. Decisions so far: **data that changes lives in JSON or Google Sheets**, **registrations go to a Google Form behind the club's own styled form**, and **the team writes the code** (this file is concepts plus patterns, not finished files).
-
-> Status: `CLAUDE.md` and the CSP `<meta>` tag (section 1) are already added. Everything else is the team's to implement.
-
----
-
-## 0. Template architecture (the big idea)
-**Rule:** HTML = empty skeleton, JS = engine, JSON = club content, `theme.css` = club look. A new club only touches the `club/` folder plus `images/`.
-
-```
-index.html          skeleton: <header>, <main> with empty <section id="about|board|calendar|countdown|leaderboard|join|gallery">, <footer>
-styles.css          layout & components; uses ONLY var(--…) tokens; generic class names
-theme.css           ONLY :root { --color-…; --font-… }   ← each club edits this
-js/dom.js           el() helper
-js/data.js          loadJSON(), loadCSV()
-js/render-*.js      renderAbout, renderBoard, renderCalendar, renderCountdown, renderLeaderboard, renderGallery
-js/form.js          join/registration form → Google Form
-js/main.js          reads club.json, calls only the renderers whose section is enabled
-club/club.json      identity + settings + which sections are on
-club/members.json   board members
-club/activities.json  calendar + countdown events
-images/             logo, photos
-README.md           "Make your club's site in 10 steps" (for beginners)
-CLAUDE.md           constitution from the spec
-vercel.json         security headers
-```
-
-**`club/club.json`** (example for Gaming Club):
-```json
-{
-  "name": "Gaming Club",
-  "tagline": "Play. Compete. Connect.",
-  "logo": "images/Logo.png",
-  "heroImage": "images/esports.jpeg",
-  "mission": "…", "vision": "…",
-  "about": ["What being a member means…", "What being on the EB means…"],
-  "rules": ["You shall pay membership on time…", "…"],
-  "instagram": "https://www.instagram.com/gamingclub_lac/",
-  "memberTagsLabel": "Main Games",
-  "countdownType": "outreach",
-  "sections": { "about": true, "board": true, "calendar": true, "rules": true,
-                "countdown": true, "gallery": true, "leaderboard": true, "join": true },
-  "gallery": [ { "src": "images/vr.jpeg", "alt": "Members trying VR headsets at the fall event" } ],
-  "leaderboardCsv": "https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&output=csv",
-  "joinForm": {
-    "title": "ESports Tryouts – Register now!",
-    "action": "https://docs.google.com/forms/d/e/FORM_ID/formResponse",
-    "fields": [
-      { "label": "Name",  "type": "text",   "name": "entry.111", "required": true },
-      { "label": "Email", "type": "email",  "name": "entry.222", "required": true },
-      { "label": "Game",  "type": "select", "name": "entry.333", "options": ["Valorant","League of Legends","Smash Bros","Pokemon Champions"] }
-    ]
-  }
-}
-```
-How it generalizes:
-- **Different clubs, different structures:** a section whose flag is `false` is removed from the page by `main.js` (`section.remove()`) and its nav link is removed too. That means the nav is built from `sections` as well. A book club turns off `leaderboard`; a foundation turns off `join` or points it at a volunteer form.
-- **Generic names:** "games" becomes `tags` in `members.json`, with the heading taken from `memberTagsLabel` ("Main Games", "Favorite Books", "Major"…). CSS classes become neutral: `.ebsgames` → `.member-tags`, `#ESports` → `#join`, `#Players` → `#leaderboard`, `#Outreach` → `#countdown` (the label comes from `countdownType`).
-- **The join form is built from JSON** (`fields` array → `label` + `input`/`select` via `el()`), so each club plugs in its own Google Form IDs without touching HTML.
-- **Look:** `theme.css` holds only the color/font tokens you already have in `:root`. Swapping that file re-brands the whole site, which is the payoff of the token architecture the rubric grades. Don't set colors from JSON with JS. Keeping them in CSS respects the "no inline styles" rule.
-- **Page `<title>` and meta description** are set from `club.json` with `document.title = …`.
-- **Keep the gaming-flavored visuals** (neon gradient, controller) inside `theme.css`/optional images, so the base template stays neutral.
-- **Safety for editors:** `main.js` validates each JSON before rendering (required keys present, URLs start with `https:`, image paths start with `images/`). If something's wrong, it shows a clear message on the page, e.g. "club.json: member 3 is missing 'name'", instead of a blank site. This is beginner-friendly and is also part of your security story.
-- **Distribution:** in GitHub repo Settings, tick **"Template repository"**. Another club clicks **Use this template** → edits `club/` and `images/` → imports into Vercel (section 3). The README walks them through it, including how to make their own Google Form/Sheet and get the `entry.` IDs.
-- Use of the Keiser name/logo: check the university's student-organization branding rules before shipping the template with Keiser marks.
-
-Everything below (sections 1–4) still applies. Read "members.json/activities.json" as `club/…`, and the Gaming-specific sections as examples of the generic ones.
+Decisions confirmed by Fernando:
+- **Payments data:** Google Sheet. The treasurer edits a private tab; the site reads a published "payers only" tab as CSV.
+- **Rank:** order of payment. Earliest payment this month = #1, calculated by JS from the date.
+- **Forms to connect:** ESports registration only.
+- **Activities:** JSON file in the repo.
 
 ---
 
-## 1. Answers to your questions
+## 1. Audit: what exists today (verified by reading every file)
 
-### What is the CSP meta tag?
-A **Content Security Policy** is a list of rules telling the browser which sources may load scripts, styles, images, frames, etc. If an attacker injects `<script>` or an `onclick=` into your page, the browser refuses to run it. That's why the spec grades it under XSS defense. It goes in `<head>` of every HTML page, before any `<script>`:
-
-```html
-<meta http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self';
-               img-src 'self'; connect-src 'self' https://docs.google.com;
-               form-action https://docs.google.com; base-uri 'self'; object-src 'none'">
+**Folder structure** (`OneDrive\Documentos\…\GamingWeb`)
 ```
-- `'self'` = only files from your own site. So: **no inline `<script>` blocks, no `style="..."`, no `onclick=`**. Everything lives in `.js`/`.css` files (the spec requires this anyway).
-- `connect-src 'self'` is what lets `fetch('data/members.json')` work.
-- The `docs.google.com` entries allow exactly two outside things: downloading the published payments CSV (`connect-src`) and sending the ESports form to Google Forms (`form-action`). Everything else from outside is blocked.
-- `frame-ancestors` (anti-clickjacking) is **ignored in a meta tag**. Send it as a real header from Vercel (section 3).
-
-### What does `fetch` mean here?
-`fetch()` is the browser's built-in way to download a file from JavaScript. Right now your data is a JSON string pasted inside `data.js`. Instead:
-1. Move the data into real files: `data/members.json`, `data/activities.json`.
-2. JS downloads and parses them:
-```js
-async function loadJSON(path) {
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`Could not load ${path}: ${res.status}`);
-  return res.json();            // parses the JSON for you
-}
+index.html          the whole site (one page)
+css/themes.css      :root design tokens (colors, gradients, glows)   ✅
+css/styles.css      all layout/component styles                     ✅
+js/data.js          ❌ JSON pasted inside JS strings, invalid
+js/functions.js     ❌ crashes on load
+JSON/activities.JSON  ⚠ new, empty (0 bytes), uppercase extension
+images/             19 photos + logo + controller                   ✅
+CLAUDE.md, GUIDE.md ⚠ still describe the dropped template idea
+README.md           UTF-16, one line
+.vscode/settings.json  Live Server port 5501
 ```
-Editing a semester = edit the `.json` file, push, and Vercel redeploys. No HTML changes.
-⚠ `fetch` **does not work when opening `index.html` by double-click (`file://`)**. Use VS Code Live Server (already set to port 5501 in `.vscode/settings.json`) or `python -m http.server`.
 
-### How do we do the server/client storage?
-Three different things:
-| Need | Where it lives | How |
-|---|---|---|
-| Club content (members, activities, payments list) | **Your repo** as JSON files | `fetch`. The EB edits the file. Read-only for visitors. |
-| ESports applications | **Google Form → its linked Sheet tab** | A Google Form writes every submission as a new row into a Sheet automatically ("Form Responses" tab). You don't need to create a CSV or JSON yourself; the Sheet *is* the table of applicants. Point it at the same spreadsheet as Payments (Form → Responses → Link to Sheets → existing spreadsheet) and it becomes another tab. A static website can't write into a Sheet by itself: that would need a secret key, and any key in front-end JS is public. Google Forms is the "server" that does the writing for you. `form.php` gets deleted. See the decision in section 1b. |
-| Small per-visitor things (e.g. "last calendar month viewed", form draft) | **Browser `localStorage`** | `localStorage.setItem('calMonth', '2026-12')`. **Never** store personal data (emails, names) there. It's unencrypted and readable by any script on the page. Spec item "secure client-side storage" = store only non-sensitive data, validate whatever you read back (`JSON.parse` in `try/catch`), and render it with `textContent`. |
+**Complete and working (explain, don't rebuild)**
+- Page layout: header/nav/hero, EB cards with hover reveal, Rules list, CSS-only carousel, footer.
+- Design tokens split into `themes.css`, loaded before `styles.css` (`index.html:8-9`).
+- CSP meta tag (`index.html:5`). It already allows `fetch` to `docs.google.com` (`connect-src`) and posting forms there (`form-action`).
+- **Calendar CSS is fully ready** (`styles.css` "CALENDAR" section): `.cal-day`, `.empty`, `.today`, `.activity`, `.closed`, `.clickable`, `.selected`, plus a `<button>` inside clickable days and the `#cal-info` panel styles. Only the JS is missing.
+- Calendar HTML shell (`index.html:149-180`): prev/next buttons, `#cal-title`, weekday row (Sun-first), empty `<ol id="cal-grid">`, legend, and `<aside id="cal-info" aria-live="polite">`.
+- Payments table shell (`index.html:214-230`): `<table class="Payments">` with Rank/Name/Date headers and an empty `<tbody>`.
+- ESports form (`index.html:241-257`): labelled Name/Email/Game fields, `required`, with styles in `styles.css`.
 
-### Payments / "Top Gamers" table: one Google Sheet, two audiences
-Goal: the EB sees everyone (paid and unpaid). The website shows a live leaderboard of payers, who are also the giveaway pool. Members can tell who's missing because their name isn't on the list.
-- **Tab `Payments` (private):** full name, student email, month, paid yes/no, date paid. Only the EB has access. Nothing here is ever published.
-- **Tab `Public` (published):** a formula pulls **only** `gamertag, rank, date paid` for rows where paid = yes, e.g. `=QUERY(Payments!A:F,"select C, F, E where D = 'Yes' order by E",1)`.
-- Google Sheets → File → Share → **Publish to web → only the `Public` tab → CSV**. You get a URL like `https://docs.google.com/spreadsheets/d/e/…/pub?gid=…&output=csv`.
-- The site `fetch`es that CSV, splits it into rows, and builds the `<tbody>` with `el('tr')`/`el('td', {text})`. That's "real time": the site updates when the EB edits the Sheet (Google caches for about 5 minutes). Re-fetch every few minutes with `setInterval` if you want it to refresh without a page reload.
-- CSP: add `https://docs.google.com` to `connect-src`.
-- Why not publish the unpaid list: anything on the site is readable by **anyone on the internet** and gets indexed. Listing "who owes money" by full name publicly can break school/club rules (check the student-organization handbook). Showing **only payers, by gamertag**, gets you the same peer pressure and doesn't expose anyone. Add one line to the membership contract saying payers' gamertags appear on the leaderboard (consent).
+**Broken or missing**
+| # | Problem | Where | Why it matters | Proposed fix (lesson) |
+|---|---|---|---|---|
+| 1 | `cards.innerHTML()`: `.cards` doesn't exist → TypeError, and `innerHTML` is banned | `js/functions.js:5` | Stops all JS on the page | Replace with a startup function (L1) |
+| 2 | `for (card of cards)` has an undeclared variable | `js/functions.js:9` | Error in strict mode | Removed in L1 |
+| 3 | Data stored as strings; trailing commas; missing comma line 54; unquoted dates | `js/data.js` | `JSON.parse` fails | Move to `.json` files (L1, L2) |
+| 4 | Scripts in `<head>` without `defer` | `index.html:10-11` | They run before the HTML exists | Add `defer` (L1) |
+| 5 | `<script src="web1.js">` file doesn't exist | `index.html:270` | 404 error | Remove (L1) |
+| 6 | `activities.JSON` empty; uppercase extension | `JSON/` | Linux (Vercel) is case-sensitive | Rename to `activities.json`, fill it (L1) |
+| 7 | Form `action=""`, `form.php` gone, option values `1-4` | `index.html:241-254` | Submissions go nowhere; Google matches option text | Point to Google Form (L5) |
+| 8 | Calendar grid never rendered | `#cal-grid` | Feature missing | L3 |
+| 9 | Payments `<tbody>` empty; `<h2>` inside `<caption>`; CSS targets `#Payments` (doesn't match `class="Payments"`) | `index.html:215-217`, `styles.css` | Feature missing, invalid heading spot | L6 |
+| 10 | Outreach section empty (countdown idea) | `index.html:234-237` | Feature missing | L4 (optional) |
+| 11 | Data mismatches: "Hawkins" vs "Hawkings", every Instagram link is the same placeholder, RDR2 and Pokémon links wrong | `js/data.js`, `index.html` | Wrong content | L2 |
+| 12 | Template-era docs | `CLAUDE.md` "Template architecture", `GUIDE.md` §0 | Contradicts the new scope | Update both before L1 |
 
-### 1b. ESports form: keep your styled form, send it to Google Forms (decided)
-**Concept:** a Google Form has a hidden "receive" address (`…/formResponse`). Every question has a field ID like `entry.123456789`. If your own HTML form sends fields with those names to that address, Google stores them as if someone had used its form, so they land in the Sheet tab.
-
-Setup (no code):
-1. Create the Google Form with the same questions: Name (short answer), Email (short answer, with **response validation → email**), Game (dropdown with the same 4 options *spelled exactly the same*). Set all to required.
-2. Responses → Link to Sheets → your existing club spreadsheet → new tab.
-3. ⋮ → **Get pre-filled link** → fill dummy answers → copy link. It shows each `entry.XXXX` ID. Form ID = the part between `/d/e/` and `/viewform`.
-
-HTML changes: `action="https://docs.google.com/forms/d/e/FORM_ID/formResponse" method="post"`. Inputs get `name="entry.111"` etc. Option `value`s become the game names (`"Valorant"`), not `1-4`, because Google matches the text. Add `<p id="form-status" role="status"></p>` for messages.
-
-JS (`js/form.js`) pattern:
-```js
-form.addEventListener('submit', async e => {
-  e.preventDefault();                       // stay on our page
-  const data = new FormData(form);
-  const name = data.get('entry.111').trim();
-  if (name.length < 2 || name.length > 60) return showStatus('Please enter your name.');
-  // email: input type=email already checks format; also check length
-  // game: must be one of the allowed list
-  btn.disabled = true;
-  try {
-    await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
-    showStatus('Registered! See you at tryouts.'); form.reset();
-  } catch { showStatus('Could not send. Check your connection and try again.'); }
-  finally { btn.disabled = false; }
-});
-function showStatus(msg) { status.textContent = msg; }   // textContent, never innerHTML
-```
-Things you must be able to explain in the defense:
-- **`mode: 'no-cors'`:** Google won't let other sites read its reply, so the response is "opaque". The browser sends the data, but your JS can't tell if Google accepted it. A network error still lands in `catch`. Check the Sheet once after deploying to confirm entries arrive.
-- **Form bypass (spec section 4):** the JS checks are for user experience only. Anyone can skip them and post straight to Google. The *real* validation is the Google Form's own required fields, email validation and fixed dropdown options. Say this in your red-team report.
-- **No JS?** Because `action` points to Google, the form still submits (the user just lands on Google's "response recorded" page). That's progressive enhancement.
-- **CSP:** `connect-src 'self' https://docs.google.com; form-action https://docs.google.com`.
-- If someone changes or deletes a question in the Google Form, its `entry.` ID changes and the site breaks. Write the IDs in a comment in `form.js`.
+Accessibility/CSS items from the first audit (carousel `<div>`s, focus styles, reduced motion, nav overflow on phones, duplicated CSS blocks) are scheduled for L7.
 
 ---
 
-## 2. Building DOM without `innerHTML` (the core pattern)
-Use `document.createElement` + `textContent` + `append`. `textContent` treats everything as plain text, so a name like `<img onerror=...>` shows up as text and never runs. That's the XSS defense the spec grades.
+## 2. Which storage for which data
+| Kind | What it is | Who edits / how often | Used for |
+|---|---|---|---|
+| **Static data in a JS file** | `const x = [...]` inside code | Developers; any change is a code change | Nothing new. Only true constants (e.g. weekday names). |
+| **JSON file** (`JSON/*.json`) | Pure data file loaded with `fetch` | Fernando/Alexis, a few times a semester; push → Vercel redeploys | **EB members**, **activities** (calendar + countdown) |
+| **Google Sheet** | Spreadsheet; published tab read as CSV, Form writes rows | EB/treasurer from any device, anytime; no code push | **Payments** (read), **ESports registrations** (written by Google Form) |
 
-Small helper the whole project can reuse (put it in `js/dom.js`):
-```js
-'use strict';
-function el(tag, { className, text, attrs = {} } = {}, children = []) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;          // safe
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  node.append(...children);
-  return node;
-}
-```
-To clear a container: `container.replaceChildren();` (no `innerHTML = ''`).
-
-### 2a. Executive Board cards from `members.json`
-Keep **the exact same markup/classes** your CSS already styles (`article.card > figure > img.ebsimg + figcaption > h3.ebsname, p.ebsrole, ul.ebsgames, a.insta`) so no CSS changes are needed.
-```js
-function memberCard(m) {
-  const games = el('ul', { className: 'ebsgames' },
-    m.games.map(g => el('li', {}, [
-      el('a', { text: g.name, attrs: { href: g.url, target: '_blank', rel: 'noopener noreferrer' } })
-    ])));
-  return el('article', { className: 'card' }, [
-    el('figure', {}, [
-      el('img', { className: 'ebsimg', attrs: { src: m.photo, alt: `${m.name}, ${m.position}` } }),
-      el('figcaption', {}, [
-        el('h3', { className: 'ebsname', text: m.name }),
-        el('p',  { className: 'ebsrole', text: m.position }),
-        games,
-        el('a', { className: 'insta', text: 'Instagram',
-                  attrs: { href: m.instagram, target: '_blank', rel: 'noopener noreferrer' } })
-      ])
-    ])
-  ]);
-}
-// usage: ebSection.replaceChildren(...members.map(memberCard));
-```
-Only allow `https:` URLs from JSON (check `new URL(url).protocol === 'https:'`). Otherwise a `javascript:` link is a stored-XSS hole. Then delete the 6 hard-coded `<article>`s in `index.html:41-141`, leaving an empty `<section id="EB">`.
-
-### 2b. JSON shape (valid JSON: **no trailing commas, no comments, every string/date quoted**)
-For "missing info", use `""` or `null`, not a dangling comma.
-```json
-// data/members.json
-[
-  { "name": "Alexa Hawkings", "position": "President", "photo": "images/Alexa.jpeg",
-    "instagram": "https://www.instagram.com/lex.hawkmar/",
-    "games": [ { "name": "Celeste", "url": "https://store.steampowered.com/app/504230/Celeste/" } ] }
-]
-// data/activities.json
-[
-  { "title": "24 Hour Challenge", "type": "activity", "place": "Gaming Room",
-    "start": "2026-12-04T19:00:00", "description": "" },
-  { "title": "Toy Drive", "type": "outreach", "place": "Campus Plaza",
-    "start": "2026-12-12T10:00:00", "description": "" },
-  { "title": "Room closed – Holidays", "type": "closed", "place": "", "start": "2026-12-24T00:00:00", "description": "" }
-]
-```
-Use ISO dates (`YYYY-MM-DDTHH:MM:SS`). `04-12-2026` is ambiguous (April or December?), and `new Date()` parses ISO reliably. `type` matches your legend: `activity` / `closed` / `outreach`.
-
-### 2c. Outreach countdown (filter → find next → tick)
-```js
-function nextOutreach(activities, now = new Date()) {
-  return activities
-    .filter(a => a.type === 'outreach' && new Date(a.start) > now)
-    .sort((a, b) => new Date(a.start) - new Date(b.start))[0] ?? null;
-}
-function startCountdown(event, outputEl) {
-  const target = new Date(event.start).getTime();
-  const tick = () => {
-    const ms = target - Date.now();
-    if (ms <= 0) { outputEl.textContent = 'Happening now!'; clearInterval(id); return; }
-    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24,
-          m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-    outputEl.textContent = `${d}d ${h}h ${m}m ${s}s`;
-  };
-  tick(); const id = setInterval(tick, 1000);
-}
-```
-HTML in `#Outreach`: `<h3 id="outreach-title"></h3> <p id="outreach-place"></p> <time id="outreach-countdown"></time>`. Set `datetime` with `setAttribute('datetime', event.start)`. Accessibility: **don't** put `aria-live` on the per-second counter (screen readers would read it every second). Use a visually hidden summary updated once a minute if you want it announced. If `nextOutreach` returns `null`, show "Next outreach coming soon".
-
-### 2d. Calendar (same data, `type` drives the colour)
-Your CSS already expects: `li.cal-day` (+ `.empty`, `.today`, `.activity`, `.closed`, `.clickable`, `.selected`) with a `<button>` inside clickable days.
-```js
-const state = { year: 2026, month: 11 /* 0-based */, selected: null };
-
-function renderCalendar(activities) {
-  const first = new Date(state.year, state.month, 1);
-  const daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
-  calTitle.textContent = first.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-
-  const cells = [];
-  for (let i = 0; i < first.getDay(); i++) cells.push(el('li', { className: 'cal-day empty', attrs: { 'aria-hidden': 'true' } }));
-  for (let day = 1; day <= daysInMonth; day++) {
-    const iso = `${state.year}-${String(state.month + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-    const events = activities.filter(a => a.start.startsWith(iso));
-    const li = el('li', { className: 'cal-day' });
-    if (isToday(iso)) li.classList.add('today');
-    if (events.length) {
-      li.classList.add('clickable', events.some(e => e.type === 'closed') ? 'closed' : 'activity');
-      li.append(el('button', { text: String(day), attrs: { type: 'button', 'data-date': iso,
-               'aria-label': `${day}: ${events.map(e => e.title).join(', ')}` } }));
-    } else li.textContent = day;
-    cells.push(li);
-  }
-  calGrid.replaceChildren(...cells);
-}
-```
-**Event delegation** (spec requirement): one listener on the parent instead of one per day:
-```js
-calGrid.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-date]');
-  if (!btn) return;
-  state.selected = btn.dataset.date;
-  showDayInfo(state.selected);        // builds <p>s inside #cal-info with el()/textContent
-});
-document.querySelector('.cal-header').addEventListener('click', e => {
-  const btn = e.target.closest('.cal-nav'); if (!btn) return;
-  state.month += btn.id === 'cal-next' ? 1 : -1;
-  if (state.month > 11) { state.month = 0; state.year++; }
-  if (state.month < 0)  { state.month = 11; state.year--; }
-  renderCalendar(activities);
-});
-```
-This is the "DOM state engine" the rubric means: **state object → render function → event updates state → re-render**. Being able to explain this loop is what the Live Defense part (10%) tests.
-
-### 2e. Startup file `js/main.js`
-```js
-'use strict';
-document.addEventListener('DOMContentLoaded', async () => {
-  try {
-    const [members, activities] = await Promise.all([
-      loadJSON('data/members.json'), loadJSON('data/activities.json')]);
-    renderMembers(members); renderCalendar(activities);
-    const next = nextOutreach(activities); /* fill #Outreach, startCountdown */
-  } catch (err) {
-    // show a friendly message in the page with textContent; console.error(err)
-  }
-});
-```
-Load with `<script src="js/dom.js" defer></script>` etc. at the end of `<head>` (or `type="module"` and `import`/`export`, which are strict mode automatically). Remove `<script src="web1.js">`. `cards.html` can stay as your test page, but fix its paths (`js/...`).
+Rule of thumb: rarely changes and edited by devs → JSON. Changes often or edited by non-devs → Sheet. Never put private data anywhere the site can read: anything published or in the repo is public.
 
 ---
 
-## 3. Deploying on Vercel (static site, no build step)
+## 3. Roadmap (in dependency order)
+```
+L1 Data layer ──► L2 Safe DOM + EB members ──► L3 Calendar ──► L4 Countdown (optional)
+                              │
+                              └──► L5 Google Forms (ESports) ──► L6 Payments from Sheet ──► L7 Review + deploy
+```
+Why this order:
+- **L1 first:** every dynamic feature needs valid data and `fetch`.
+- **L2 before L3/L5/L6:** `createElement`/`textContent`, `append`, `dataset` and events are the toolkit every later feature uses. EB members is the simplest real use.
+- **L3 needs L1 + L2:** the calendar reads `activities.json` and builds DOM.
+- **L5 before L6:** L5 creates the club spreadsheet and teaches how Forms and Sheets connect. L6 publishes a tab of that same spreadsheet.
+- **L7 last:** review, accessibility and CSS cleanup, `vercel.json`, deploy, red-team audit.
+
+### L1: Data layer (Section 3B + cleanup)
+- **Concepts:** JSON rules; static JS vs JSON vs Sheets; `fetch`, Promises, `async/await`, `response.ok`, `try/catch`; why `file://` blocks fetch; `defer`; strict mode.
+- **Files:** rename `JSON/activities.JSON` → `JSON/activities.json` and fill it. Rewrite `js/data.js` as `loadJSON(path)`. Replace `js/functions.js` with a `DOMContentLoaded` startup. In `index.html`, add `defer` and remove `web1.js`.
+- **Activity fields:** `title`, `category` (`activity` | `outreach` | `closed`, matching the legend), `start` (ISO `YYYY-MM-DDTHH:MM:SS`, which includes the time), `location`, `description`. Sorted by JS (`sort` by `new Date(start)`), so file order doesn't matter.
+- **Exercise:** add an activity; write `countByCategory(activities, category)` with `.filter().length`.
+- **Test:** Console shows the array; Network shows 200; old errors gone.
+
+### L2: Safe DOM fundamentals + EB members (Section 2 core + 3A)
+- **Concepts:** the DOM tree; `createElement`, `append` vs `appendChild`, `textContent` vs `innerHTML`, a **live XSS demo** (a name like `<img src=x onerror=alert(1)>` run both ways); `setAttribute`; `replaceChildren()` to clear; `addEventListener`; `dataset`; event delegation. **When `innerHTML` is acceptable:** only for fixed strings the developer wrote, with no data in them. In this project we don't use it at all (spec plus CLAUDE.md), and none of our features need it.
+- **Files:** new `JSON/members.json`. A small `createElement` helper (`el(tag, options, children)`) in `js/data.js` or a new `js/dom.js`. A `renderMembers()` that produces **the same markup and classes** as today's cards, so CSS is unchanged. Replace the 6 hard-coded `<article>`s with an empty `<section id="EB">`. Member names become `<h3>`.
+- **Member fields:** `name`, `role`, `photo`, `instagram`, `games: [{ name, url }]`. Alt text is built from name + role. Only `https:` URLs are accepted (blocks `javascript:` links).
+- **Exercise:** add a 7th test member; make a card show "No games listed" when `games` is empty.
+- **Test:** the cards look identical; hover still works; the XSS name renders as text.
+
+### L3: Graphical calendar (Section 2B)
+- **Concepts:** the `Date` object (months are 0-based); first weekday = `new Date(y, m, 1).getDay()`; days in month = `new Date(y, m + 1, 0).getDate()` (handles 28/29/30/31 and leap years); grouping activities by date key `YYYY-MM-DD`; the **state → render → event** loop; delegation on `#cal-grid`; `data-date` + `dataset`; filling `#cal-info` with `textContent`.
+- **Files:** new `js/calendar.js` (state object, `renderCalendar()`, `showDayInfo()`, listeners); `index.html` script tag; fix the comment at `index.html:168`.
+- **Behavior:** opens on the current month; blank cells before day 1; today gets `.today`; days with events get a `<button>` plus `.activity` or `.closed`; clicking shows title, time, location and description; prev/next change month and year (Dec↔Jan).
+- **Responsive:** the existing Grid CSS already scales. Check at 375/768/1440.
+- **Exercise:** show the number of events in the month under the title, or start the week on Monday.
+
+### L4: Outreach countdown (optional, small)
+- Filter `category === 'outreach'`, find the next future one, update with `setInterval` every second using `textContent`, clear it when it reaches zero, and show an empty state ("Next outreach coming soon"). No `aria-live` on the ticking number.
+
+### L5: ESports form → Google Forms → Sheet (Section 1)
+- **Data flow:**
+```
+User fills our styled form → JS validates (UX only) → fetch POST (no-cors) to
+docs.google.com/forms/d/e/<ID>/formResponse with entry.<id> fields →
+Google Form stores the response → linked Google Sheet tab gets a new row → EB reads it
+```
+- **Setup (no code):** create a Google Form with Name, Email (response validation: email) and Game (dropdown with the same 4 names). Link it to a new "Gaming Club" spreadsheet. Use "Get pre-filled link" to read the `entry.` IDs.
+- **Files:** `index.html` form `action` = formResponse URL; inputs get `name="entry.…"`; option `value`s = game names; add `<p id="form-status" role="status">`. New `js/form.js` with a `submit` listener, `preventDefault`, `FormData`, validation, button disabled while sending, and a success/error message via `textContent`.
+- **Limitations to explain:** with `no-cors` the site **can't confirm** Google saved the entry; client checks can be bypassed (the real rules live in the Google Form); changing a question breaks its `entry.` ID; no duplicate prevention without forcing Google sign-in; Google's own rate limits apply.
+- **No credentials anywhere:** there's no API key at all. That's the reason to use a Form instead of the Sheets API.
+- **Exercise:** add a "Gamertag" field end-to-end (Google Form question → `entry.` ID → HTML → validation).
+
+### L6: Monthly payments from the Sheet (Section 2A)
+- **Spreadsheet:** a private tab `Payments` (full name, email, gamertag, month, paid?, date paid) that only the EB can open. A `Public` tab uses a `=QUERY(...)` that copies only `Gamertag, DatePaid` for paid rows of the current month. File → Share → Publish to web → `Public` tab only → CSV.
+- **Concepts:** CSV text → array of objects (split lines, split by commas, handle a header row); sort by date → rank = index + 1; building `<tr>`/`<td>` with `textContent`; empty state ("No payments yet this month") and missing values ("—"); a loading state; refresh with `setInterval` (every 5 min) and re-render with `replaceChildren`.
+- **Files:** new `js/payments.js`. In `index.html`, move the `<h2>` out of `<caption>` and add `<tbody id="payments-body">`. In `styles.css`, change `#Payments` to `.Payments` and add table styles using existing tokens.
+- **Privacy:** the published CSV is public, so it holds gamertags only, payers only. Emails and unpaid names never leave the private tab.
+- **Exercise:** highlight the #1 payer with a class, or add a "Last updated" timestamp.
+
+### L7: Review and deploy
+- Accessibility/CSS fixes from the first audit; final security review (no unsafe sinks, https-only URLs, CSP has no violations); `vercel.json` with security headers; deploy on Vercel; red-team audit report (`SECURITY_AUDIT.md`).
+
+---
+
+## 4. Before L1 (done)
+Update `CLAUDE.md` (replace "Template architecture" with "Gaming Club only, keep it simple") and `GUIDE.md` (remove §0, `club.json` and the generic-template parts; keep the concept sections), so future AI sessions follow the new scope.
+
+## 5. Review checklist (applied at the end of every lesson)
+Functionality · Security (no `innerHTML`, `textContent` for all data, https-only links, no secrets) · Readability (descriptive names, short functions, comments only where the logic isn't obvious) · Maintainability (data in data files, no club content hard-coded in JS) · Compatibility (same visuals, no new console errors, CSP clean).
+
+## Verification (per lesson, in the browser via Live Server)
+- Console: no red errors and no CSP violations. Network: data files return 200.
+- L1: activities array logged. L2: cards look identical, XSS test name shows as text. L3: correct day counts for Feb 2027 (28), a 31-day month and Dec→Jan navigation; clicking a day fills `#cal-info`; keyboard Tab+Enter works. L5: a test submission appears as a row in the Sheet. L6: editing the private tab updates the site within ~5 min; empty-state text shows when no one has paid.
+- Responsive check at 375 / 768 / 1440 px after L2, L3 and L6.
+
+---
+
+## Appendix: Deploying on Vercel (reference for L7)
 1. **Clean the repo first:** delete `form.php` (Vercel has no built-in PHP; it would need the community `vercel-php` runtime, which isn't worth it). Make sure there are no secrets in the repo.
 2. **Push to GitHub** (private or public repo).
 3. **vercel.com → Add New → Project → Import** the repo. Framework preset: **Other**. Build command: *none*. Output directory: **`.`** (root, where `index.html` is). Deploy.
@@ -326,30 +165,3 @@ Load with `<script src="js/dom.js" defer></script>` etc. at the end of `<head>` 
    Keep the `<meta>` CSP too: the rubric explicitly asks for the meta tag, and it also protects local testing.
 6. **Controls to check after deploy:** HTTPS is automatic. Open DevTools → Console on the live URL and confirm **zero CSP violations** and no 404s. Check the Network tab: the JSON files return 200. Run Lighthouse (Accessibility + Best Practices) at mobile and desktop. Run securityheaders.com on the URL. In Vercel project Settings: enable **Deployment Protection** for previews if you don't want drafts public. Only invite team members who need access.
 7. Case sensitivity: Vercel runs on Linux, so `images/Alexa.jpeg` ≠ `images/alexa.jpeg`. Windows hides this. Check that every path matches the filename exactly.
-
----
-
-## 4. Remaining fixes from the audit (team checklist)
-- Add root `CLAUDE.md` with the 4 constitution rules from the spec (section 3).
-- Replace the carousel `<div>`s (`index.html:202-203`) with e.g. `<figure class="carousel"><ul class="carousel-track">…`, and put `alt=""` on the `aria-hidden` duplicate set.
-- `@media (prefers-reduced-motion: reduce)` → stop the carousel animation and hover scaling. Add a pause on hover/focus (`animation-play-state: paused`).
-- Visible `:focus-visible` outlines (inputs, calendar buttons, links). Don't use `outline: none` without a visible replacement.
-- Member names → `h3`. Move "Executive Board" `<h2>` inside `#EB`'s section. Remove the `<h2>` from the table `<caption>`.
-- Footer link: add `rel="noopener noreferrer"`.
-- CSS: delete the duplicated blocks (~lines 1086-1134), the stray `.section-title { margin:0 }` (line 985), `#Payments` → `.Payments`, `white` → token.
-- Weekday label colour fails AA contrast (3.39:1). Use a lighter purple token.
-- Phone: let `.nav-links` wrap (`flex-wrap: wrap`) at ≤600px.
-- Fix typos and the wrong game links (RDR2, Pokémon Champions).
-- Red-team audit (spec section 4): before submitting, ask an AI agent to attack the DOM code (XSS via JSON fields, `javascript:` URLs, localStorage contents, form bypass), and save the report in the repo (e.g. `SECURITY_AUDIT.md`).
-
-## Verification
-- **Template test (the most important one):** copy the repo, change only `club/*.json`, `theme.css` and `images/` into a fake "Book Club" with `leaderboard` and `countdown` set to `false`. The site must render correctly, with those sections and their nav links gone, without touching any HTML/JS. Break a JSON on purpose and confirm the friendly error message appears.
-- `python -m http.server` (or Live Server) → open the site; Console shows no errors and no CSP violations.
-- Paste each JSON file into a JSON validator (or `JSON.parse` in the console). It must parse.
-- XSS test: temporarily set a member name to `<img src=x onerror=alert(1)>`. It must appear as plain text, with no alert.
-- Calendar: next/previous across Dec→Jan changes the year. Clicking a highlighted day fills `#cal-info`. Works with keyboard (Tab + Enter).
-- Countdown: set an outreach 2 minutes ahead, watch it reach "Happening now!". With no future outreach, the fallback text shows.
-- DevTools device toolbar at 375 / 768 / 1440 px: no horizontal scroll.
-- ESports form: submit a test entry → a row appears in the Sheet's responses tab; the empty/invalid name shows the status message; works with JS disabled (lands on Google's page).
-- Payments: edit the private tab → within ~5 min the leaderboard on the site updates; unpaid rows and emails never appear in the CSV URL.
-- After the Vercel deploy: repeat the checks on the live URL, plus securityheaders.com and Lighthouse.

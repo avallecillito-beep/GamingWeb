@@ -1,12 +1,25 @@
+'use strict';
 
-const body = document.querySelector('body');
-const cards = document.querySelector('.cards');
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const activities = sortByDate(await loadJSON('data/activities.json'));
+        console.log('Activities loaded:', activities);
 
-cards.innerHTML();
+        const members = await loadJSON('data/members.json');
+        console.log('Members loaded:', members);
+
+        const outreachCount = countByCategory(activities, 'outreach');
+        console.log('Outreach activities:', outreachCount);
+
+        renderMembers(members);
+
+        initCalendar(activities);
+    } catch (error) {
+        console.error(error);
+    }
 
 
-function outputCard(cards){
-    for (card of cards){
-        
-    };
-};
+});
+
+
+

@@ -1,8 +1,9 @@
 /* =========================================
-   CLUB THEME 
+   CLUB THEME (design tokens only)
    ========================================= */
 
 :root {
+    /* BASE PALETTE */
     --egyptian-blue: #03203D;
     --stone-blue: #639CC5;
     --scarlet-red: #EB2F33;
@@ -55,7 +56,6 @@
     --color-closed-stripe-strong: rgba(255, 77, 109, 0.5);
 
     /* GRADIENTS AND EFFECTS */
-
     --gradient-neon: linear-gradient(
         90deg,
         var(--color-neon-cyan),
@@ -82,4 +82,16 @@
     --glow-closed: 0 0 12px var(--color-closed-glow);
 
     --border-neon: 2px solid var(--color-neon-purple);
+
+    /* CALENDAR */
+    --cal-cell-bg: var(--color-backg-alt);
+    --cal-border: var(--color-border-purple);
+    --cal-text: var(--color-text-light);
+    --cal-muted: var(--color-text-muted);
+    --cal-on-accent: var(--color-black);
+    --cal-activity: var(--color-neon-cyan);
+    --cal-outreach: #c084fc;
+    --cal-closed: var(--color-closed);
+    --cal-today: #ffd166;
+    --cal-focus: #ffffff;
 }

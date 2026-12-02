@@ -5,10 +5,13 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com; form-action https://docs.google.com; base-uri 'self'; object-src 'none'">
     <title>Gaming Club's Hub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/Logo.png">
     <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/data.js"></script>
-    <script src="js/functions.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/calendar.js" defer></script>
+    <script src="js/functions.js" defer></script> 
+
 </head>
 <body>
     <header id="Home">
@@ -40,144 +43,33 @@
     <main>
         <h2 class="section-title">Executive <span>Board</span></h2>
         <section id="EB">
-            <article class="card">
-                <figure id="Alexa">
-                    <img  class="ebsimg" src="./images/Alexa.jpeg" alt="Alexa, President">
-                <figcaption>
-                    <h2 class="ebsname">Alexa Hawkings</h2>
-                    <p class="ebsrole">President</p>
-                    <ul class="ebsgames">
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/504230/Celeste/">Celeste</a></li>
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/413150/Stardew_Valley/">Stardew Valley</a></li>
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/1809540/Nine_Sols/">Nine Souls</a></li>
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/4435490/?snr=1_7_15__13_1">COD</a></li>
-                    </ul>
-                    <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/lex.hawkmar/">Instagram</a>
-                </figcaption>
-                </figure>
-            </article>
-
-            <article class="card">
-                    <figure id="Nicolas">
-                        <img class="ebsimg" src="./images/Nicolas.jpeg" alt="Nicolas, Vicepresident">
-                        <figcaption>
-                            <h2 class="ebsname">Nicolas Vargas</h2>
-                            <p class="ebsrole">Vice-president</p>
-                            <ul class="ebsgames">
-                                <li><a target="_blank" rel="noopener" href="https://www.leagueoflegends.com/en-us/download/">League of Legends</a></li>
-                                <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/1222140/">Detroit Become Human</a></li>
-                                <li><a target="_blank" rel="noopener" href="https://www.minecraft.net/en-us/download">Minecraft</a></li>
-                                <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/1671200/Honkai_Impact_3rd/">Honkai Impact 3</a></li>
-                            </ul>
-                            <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/nicolasv__p/">Instagram</a>
-                        </figcaption>
-                    </figure>
-            </article>
-
-            <article class="card">
-                <figure id="Alexis">
-                    <img class="ebsimg" src="./images/Alexis.jpeg" alt="Alexis, Treasurer">
-                <figcaption>
-                    <h2 class="ebsname">Alexis Vallecillo</h2>
-                    <p class="ebsrole">Treasurer</p>
-                    <ul class="ebsgames">
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/1174180/?snr=1_7_15__13_1">Valorant</a></li>
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/367520/Hollow_Knight/">Hollow Knight</a></li>
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/730/CounterStrike_2/">CSGO</a></li>
-                        <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/1174180/?snr=1_7_15__13_1">RDR2</a></li>
-                    </ul>
-                    <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/alexis_bvh/">Instagram</a>
-                </figcaption>
-                </figure>
-                </article>
-
-            <article class="card">
-            <figure id="Fernando">
-                <img class="ebsimg" src="./images/Fernando.jpeg" alt="Fernando, ICC">
-            <figcaption>
-                <h2 class="ebsname">Fernando Arguello</h2>
-                <p class="ebsrole">ICC</p>
-                <ul class="ebsgames">
-                    <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/1174180/?snr=1_7_15__13_1">Valorant</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://www.minecraft.net/en-us/download">Minecraft</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/3187010/Dinocop/">DinoCop</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/3187010/Dinocop/">Pokemon Champions</a></li>
-                </ul>
-                <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/fer_al14/">Instagram</a>
-            </figcaption>
-            </figure>
-            </article>
-            
-            <article class="card"> 
-            <figure id="Miguel">
-                <img class="ebsimg" src="./images/Miguel.jpeg" alt="Migui, The PR">
-            <figcaption>
-                <h2 class="ebsname">Miguel Guido</h2>
-                <p class="ebsrole">PR</p>
-                <ul class="ebsgames">
-                    <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/218620/?snr=1_7_15__13_2">PayDay2</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/agecheck/app/1174180/?snr=1_7_15__13_1">Valorant</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://www.roblox.com/download">Roblox</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://www.leagueoflegends.com/en-us/download/">League of Legends</a></li>
-
-                </ul>
-                <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/usulysiumig/">Instagram</a>
-            </figcaption>
-            </figure>
-            </article>
-
-            <article class="card">
-            <figure id="Enrique">
-                <img class="ebsimg" src="./images/Enrique.jpeg" alt="Enrique, ESports">
-            <figcaption>
-                <h2 class="ebsname">Enrique Garcia</h2>
-                <p class="ebsrole">ESports C.</p>
-                <ul class="ebsgames">
-                    <li><a target="_blank" rel="noopener" href="https://store.steampowered.com/app/3187010/Dinocop/">Pokemon Champions</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://www.smashbros.com">Smash Bros</a></li>
-                    <li><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.nintendo.zaka&hl=en&pli=1">Mario Kart</a></li>
-                </ul>
-                <a class="insta" target="_blank" rel="noopener" href="https://www.instagram.com/enriquemartin05/">Instagram</a>
-            </figcaption>
-            </figure>
-            </article>
-
         </section>
         <hr> 
 
         <section class="info-row" aria-label="Calendar and club rules">
-        <section id="Calendar" class="info-panel">
-            <h2 class="section-title"><span>Calendar</span></h2>
-
-            <header class="cal-header">
-                <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&#8249;</button>
-                <h3 id="cal-title">Month</h3>
-                <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&#8250;</button>
-            </header>
-
-            <ul class="cal-weekdays">
-                <li><abbr title="Sunday">Sun</abbr></li>
-                <li><abbr title="Monday">Mon</abbr></li>
-                <li><abbr title="Tuesday">Tue</abbr></li>
-                <li><abbr title="Wednesday">Wed</abbr></li>
-                <li><abbr title="Thursday">Thu</abbr></li>
-                <li><abbr title="Friday">Fri</abbr></li>
-                <li><abbr title="Saturday">Sat</abbr></li>
-            </ul>
-
-            <!-- The days (<li>) are generated with JavaScript (web1.js) -->
-            <ol class="cal-grid" id="cal-grid"></ol>
-
-            <ul class="cal-legend">
-                <li><span class="dot dot-today" aria-hidden="true"></span>Today</li>
-                <li><span class="dot dot-activity" aria-hidden="true"></span>Club activity</li>
-                <li><span class="dot dot-closed" aria-hidden="true"></span>Room closed</li>
-            </ul>
-
-            <aside class="cal-info" id="cal-info" aria-live="polite">
-                <p>Click a highlighted day to see the details.</p>
-            </aside>
-        </section>
+            <section id="Calendar" class="info-panel" aria-labelledby="cal-heading">
+                <h2 id="cal-heading" class="section-title"><span>Activities</span></h2>
+            
+                <div class="cal-nav">
+                    <button id="cal-prev" type="button" aria-label="Previous month">&lt;</button>
+                    <h3 id="cal-title">Month Year</h3>
+                    <button id="cal-next" type="button" aria-label="Next month">&gt;</button>
+                </div>
+            
+                <ol id="cal-weekdays">
+                    <li>Sun</li><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li>
+                </ol>
+            
+                <ol id="cal-grid"></ol>
+            
+                <ul class="cal-legend">
+                    <li class="legend-activity">Activity</li>
+                    <li class="legend-outreach">Outreach</li>
+                    <li class="legend-closed">Closed</li>
+                </ul>
+            
+                <aside id="cal-info" aria-live="polite">Select a day to see details.</aside>
+            </section>
         <section id="Rules" class="info-panel">
             <h2 class="section-title"><span>Rules</span></h2>
             <ul>
@@ -267,6 +159,5 @@
             <a href="https://www.instagram.com/gamingclub_lac/" target="_blank">Follow us on Instagram!</a>
         </section>
     </footer>
-    <script src="web1.js"></script>
 </body>
 </html>
