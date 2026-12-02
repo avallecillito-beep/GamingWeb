@@ -561,9 +561,6 @@ body > header::after {
 
 /* ---------- Calendar ---------- */
 #Calendar {
-    max-width: 60rem;
-    margin: 2rem auto;
-    padding: 0 1rem;
     color: var(--cal-text);
 }
 
@@ -571,7 +568,7 @@ body > header::after {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    margin: 25px 0 1rem;
 }
 
 .cal-nav button {
@@ -676,9 +673,9 @@ body > header::after {
 /* Details panel */
 #cal-info {
     padding: 1rem;
-    background: var(--cal-cell-bg);
-    border: 1px solid var(--cal-border);
-    border-radius: 0.5rem;
+    background: var(--color-overlay-panel);
+    border-left: 2px solid var(--color-neon-cyan);
+    border-radius: 8px;
 }
 
 /* 375px phones: tighter cells */

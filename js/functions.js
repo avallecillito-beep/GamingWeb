@@ -8,11 +8,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         const members = await loadJSON('data/members.json');
         console.log('Members loaded:', members);
 
-        const outreachCount = countByCategory(activities, 'Outreach');
+        const outreachCount = countByCategory(activities, 'outreach');
         console.log('Outreach activities:', outreachCount);
+
+        renderMembers(members);
+
+        initCalendar(activities);
     } catch (error) {
         console.error(error);
     }
+
+
 });
 
 
