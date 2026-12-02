@@ -6,8 +6,7 @@
         "games": [
             { "gname": "Celeste", "source": "https://store.steampowered.com/app/504230/Celeste/" },
             { "gname": "Stardew Valley", "source": "https://store.steampowered.com/app/413150/Stardew_Valley/" },
-            { "gname": "Nine Sols", "source": "https://store.steampowered.com/app/1809540/Nine_Sols/" },
-            { "gname": "COD", "source": "https://store.steampowered.com/agecheck/app/4435490/?snr=1_7_15__13_1" }
+            { "gname": "Nine Sols", "source": "https://store.steampowered.com/app/1809540/Nine_Sols/" }          
         ],
         "instagram": "https://www.instagram.com/lex.hawkmar/"
     },
@@ -16,8 +15,9 @@
         "position": "Vice President",
         "photo": "./images/Nicolas.jpeg",
         "games": [
-            { "gname": "League of Legends" },
-            { "gname": "Detroit Become Human" }
+            { "gname": "League of Legends", "source": "https://www.leagueoflegends.com/en-us/download/" },
+            { "gname": "Detroit Become Human", "source": "https://store.steampowered.com/agecheck/app/1222140/" },
+            { "gname": "Minecraft", "source": "https://www.minecraft.net/en-us/download/" }
         ],
         "instagram": "https://www.instagram.com/nicolasv__p/"
     },
@@ -26,8 +26,9 @@
         "position": "Treasurer",
         "photo": "./images/Alexis.jpeg",
         "games": [
-            { "gname": "Valorant" },
-            { "gname": "Hollow Knight" }
+            { "gname": "Valorant", "source": "https://playvalorant.com/en-us/download/" },
+            { "gname": "Hollow Knight", "source": "https://store.steampowered.com/app/367520/Hollow_Knight/"},
+            { "gname": "Minecraft", "source": "https://www.minecraft.net/en-us/download/" }
         ],
         "instagram": "https://www.instagram.com/alexis_bvh/"
     },
@@ -36,8 +37,9 @@
         "position": "ICC",
         "photo": "./images/Fernando.jpeg",
         "games": [
-            { "gname": "Valorant" },
-            { "gname": "Minecraft" }
+            { "gname": "Valorant", "source": "https://playvalorant.com/en-us/download/" },
+            { "gname": "Minecraft", "source": "https://www.minecraft.net/en-us/download/" },
+            { "gname": "Pokemon" }
         ],
         "instagram": "https://www.instagram.com/fer_al14/"
     },
@@ -46,8 +48,9 @@
         "position": "PR",
         "photo": "./images/Miguel.jpeg",
         "games": [
-            { "gname": "League of Legends" },
-            { "gname": "Valorant" }
+            { "gname": "League of Legends", "source": "https://www.leagueoflegends.com/en-us/download/" },
+            { "gname": "Valorant", "source": "https://playvalorant.com/en-us/download/" },
+            { "gname": "Minecraft", "source": "https://www.minecraft.net/en-us/download/" }
         ],
         "instagram": "https://www.instagram.com/usulysiumig/"
     },
@@ -57,7 +60,8 @@
         "photo": "./images/Enrique.jpeg",
         "games": [
             { "gname": "Smash Bros" },
-            { "gname": "Pokemon" }
+            { "gname": "Pokemon" },
+            { "gname": "Minecraft", "source": "https://www.minecraft.net/en-us/download/" }
         ],
         "instagram": "https://www.instagram.com/enriquemartin05/"
     }
