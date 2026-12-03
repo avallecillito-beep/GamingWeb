@@ -922,6 +922,26 @@ body > header::after {
     letter-spacing: 2px;
 }
 
+/* Rounded top corners */
+
+.Payments thead th:first-child {
+    border-top-left-radius: 14px;
+}
+
+.Payments thead th:last-child {
+    border-top-right-radius: 14px;
+}
+
+/* Rounded bottom corners */
+
+.Payments tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 14px;
+}
+
+.Payments tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 14px;
+}
+
 /* RANK column: narrow and centered; DATE column: right side, muted */
 .Payments th:first-child,
 .Payments td:first-child {
@@ -988,6 +1008,7 @@ body > header::after {
     color: var(--color-text-muted);
     font-style: italic;
 }
+
 
 
 /* =========================================
@@ -1336,10 +1357,6 @@ body > header::after {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    .carousel-track {
-        animation: none;
     }
 
     *,
