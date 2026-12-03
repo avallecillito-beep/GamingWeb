@@ -85,4 +85,7 @@ function renderMembers(members)
 }
 
 
-
+function getNextOutreach(activities, now)
+{
+    return activities.filter(activity => new Date(activity.start) > now)[0];
+};

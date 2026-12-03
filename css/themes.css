@@ -33,6 +33,7 @@
 
     /* STATUS */
     --color-closed: #FF4D6D;
+    --color-gold: #FFD166;
 
     /* TRANSPARENT COLORS (overlays, dividers, shadows) */
     --color-overlay-strong: rgba(7, 9, 18, 0.85);
@@ -45,6 +46,7 @@
     --color-shadow-soft: rgba(0, 0, 0, 0.7);
 
     --color-divider: rgba(154, 165, 196, 0.3);
+    --color-cyan-tint: rgba(34, 227, 240, 0.08);
     --color-border-purple: rgba(139, 61, 255, 0.4);
 
     --color-cyan-glow: rgba(34, 227, 240, 0.6);
@@ -92,6 +94,6 @@
     --cal-activity: var(--color-neon-cyan);
     --cal-outreach: #c084fc;
     --cal-closed: var(--color-closed);
-    --cal-today: #ffd166;
+    --cal-today: var(--color-gold);
     --cal-focus: #ffffff;
 }
