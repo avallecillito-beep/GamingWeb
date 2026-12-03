@@ -115,3 +115,6 @@ function showDayDetails(activities, day) {
     info.replaceChildren(...items);
         
 }
+
+
+

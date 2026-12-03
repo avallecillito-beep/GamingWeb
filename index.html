@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com; form-action https://docs.google.com; base-uri 'self'; object-src 'none'">
-    <title>Gaming Club's Hub</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; form-action https://docs.google.com; base-uri 'self'; object-src 'none'">    <title>Gaming Club's Hub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/Logo.png">
     <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/data.js" defer></script>
     <script src="js/calendar.js" defer></script>
+    <script src="js/payments.js" defer></script>
     <script src="js/functions.js" defer></script> 
 
 </head>
@@ -128,12 +128,15 @@
         <hr>
 
         <section class="info-row" aria-label="Outreach and ESports registration">
-        <section id="Outreach" class="info-panel">
-            <h2 class="section-title"><span>Outreach</span></h2>
-            <noscript>
-                <p>This section needs JavaScript. Enable it, or follow us on Instagram for the latest activities.</p>
-            </noscript>
-        </section>
+            <section id="Outreach" class="info-panel">
+                <h2 class="section-title"><span>Outreach</span></h2>
+                <p id="outreach-name">Loading next outreach...</p>
+                <p id="outreach-countdown" role="timer"></p>
+                <noscript>
+                    <p>This section needs JavaScript. Enable it, or follow us on Instagram for the latest activities.</p>
+                </noscript>
+            </section>
+
         <section id="ESports" class="info-panel">
             <h2 class="section-title"><span>ESports</span></h2>
             <h3>Register Now!! Spots Available</h3>
