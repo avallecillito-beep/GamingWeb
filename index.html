@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; form-action https://docs.google.com; base-uri 'self'; object-src 'none'">    <title>Gaming Club's Hub</title>
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self';
+    connect-src 'self' https://docs.google.com https://script.google.com https://*.googleusercontent.com;
+    form-action 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com;
+    base-uri 'self';
+    object-src 'none';">    
+    <title>Gaming Club's Hub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/Logo.png">
     <link rel="stylesheet" href="css/themes.css">
@@ -11,6 +20,7 @@
     <script src="js/calendar.js" defer></script>
     <script src="js/payments.js" defer></script>
     <script src="js/functions.js" defer></script> 
+    <script src="js/registration.js" defer></script>
 
 </head>
 <body>
@@ -140,7 +150,7 @@
         <section id="ESports" class="info-panel">
             <h2 class="section-title"><span>ESports</span></h2>
             <h3>Register Now!! Spots Available</h3>
-            <form action="" method="post">
+            <form id="registrationForm" action="https://script.google.com/macros/s/AKfycbwban4Xktsp5EyusGut5HJ2GfEvuI8to-MbrqY8_7MaNuDtsJm-TqbgTOLz4cDpwDRi/exec" method="POST">
                 <fieldset>
                     <label for="username">Name:</label>
                     <input type="text" id="username" name="username" required>
@@ -149,26 +159,71 @@
                     <label for="game">Game:</label>
                     <select name="game" id="game" required>
                         <option value="" disabled selected>Select a game</option>
-                        <option value="1">Valorant</option>
-                        <option value="2">League of Legends</option>
-                        <option value="3">Smash Bros</option>
-                        <option value="4">Pokemon Champions</option>
+                        <option value="Valorant">Valorant</option>
+                        <option value="League of Legends">League of Legends</option>
+                        <option value="Smash Bros">Smash Bros</option>
+                        <option value="Pokemon Champions">Pokemon Champions</option>
                     </select>
                     <input class="btn" type="submit" value="Register">
                 </fieldset>
             </form>
+            <p id="registrationMessage" role="status"></p>
         </section>
         </section>
         
         <hr>
     </main>
-    <footer>
-        <section id="footer">
-            <p>Gaming Club's Portal &copy; 2026<br>All rights reserved.<br>
-            <i>Designed and developed by:<br>Fernando Arguello & Alexis Vallecillo</i> </p>
-            <img class="logo" src="./images/Logo.png" alt="Gaming Club's Logo">
-            <a href="https://www.instagram.com/gamingclub_lac/" target="_blank">Follow us on Instagram!</a>
+    <footer id="footer">
+
+        <section class="footer-content">
+
+            <section class="footer-brand">
+                <a href="#Home">
+                    <img src="./images/Logo.png"
+                        alt="Gaming Club Logo"
+                        class="footer-logo">
+                </a>
+
+                <h3>Gaming Club</h3>
+                <p>Keiser University - Latin American Campus</p>
+                <p>Play. Compete. Connect.</p>
+            </section>
+
+            <nav class="footer-links">
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#EB">Executive Board</a></li>
+                    <li><a href="#Calendar">Activities</a></li>
+                    <li><a href="#Photos">Club Events</a></li>
+                    <li><a href="#ESports">ESports</a></li>
+                </ul>
+            </nav>
+
+            <section class="footer-social">
+                <h3>Stay Connected</h3>
+
+                <a class="social-link"
+                href="https://www.instagram.com/gamingclub_lac/"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <p>@gamingclub_lac</p>
+            </section>
+
         </section>
+
+        <section class="footer-bottom">
+            <p>&copy; 2026 Gaming Club. All rights reserved.</p>
+
+            <p>
+                Developed by<br>
+                <span>Fernando Arguello &amp; Alexis Vallecillo</span>
+            </p>
+        </section>
+
     </footer>
 </body>
 </html>
