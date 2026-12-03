@@ -90,13 +90,27 @@ function showDayDetails(activities, day) {
 
     const items = [el('h4', null, dateText)];
 
-    if (dayActivities.length === 0) {
+    if (dayActivities.length === 0)
+    {
         items.push(el('p', null, 'No activities this day.'));
     }
-    else {
-        items.push(el('ul', null, ...dayActivities.map(activity => {
-
-        })));
+    else 
+    {
+        const list = el('ul');
+        list.append(...dayActivities.map(activity => {
+            const li = el('li');
+            const start = new Date(activity.start);
+            const time = activity.start.endsWith('T00:00:00')
+                ? 'All day'
+                : start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        
+            li.append(
+                el('strong', null, activity.title),
+                el('p', null, `${time} · ${activity.location}`)
+            );
+            return li;
+        }));
+        items.push(list);  
     }
     info.replaceChildren(...items);
         
