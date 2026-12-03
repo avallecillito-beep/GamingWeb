@@ -915,6 +915,59 @@ body > header::after {
 }
 
 
+/* Registration feedback */
+
+#registrationMessage:empty {
+    display: none;
+}
+
+#registrationMessage {
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 500px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 8px;
+    animation: registrationFadeIn 0.4s ease;
+}
+
+#registrationMessage.success {
+    color: #00ffff;
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+#registrationMessage.error {
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.08);
+    border: 1px solid #ff4d4d;
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+}
+
+#registrationMessage.pending {
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
+}
+
+#registrationForm .btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+@keyframes registrationFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
 /* =========================================
    FOOTER
    ========================================= */

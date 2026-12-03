@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com; form-action https://docs.google.com; base-uri 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; form-action 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; object-src 'none';">
     <title>Gaming Club's Hub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/Logo.png">
@@ -11,6 +11,7 @@
     <script src="js/data.js" defer></script>
     <script src="js/calendar.js" defer></script>
     <script src="js/functions.js" defer></script> 
+    <script src="js/registration.js" defer></script>
 
 </head>
 <body>
@@ -125,12 +126,12 @@
         <section class="info-row" aria-label="Outreach and ESports registration">
         <section id="Outreach" class="info-panel">
             <h2 class="section-title"><span>Outreach</span></h2>
-            <!-- Igual con JavaScript porque es un contador el que haremos -->
-        </section>
+            
+    </section>
         <section id="ESports" class="info-panel">
             <h2 class="section-title"><span>ESports</span></h2>
             <h3>Register Now!! Spots Available</h3>
-            <form action="" method="post">
+            <form id="registrationForm" action="https://script.google.com/macros/s/AKfycbwban4Xktsp5EyusGut5HJ2GfEvuI8to-MbrqY8_7MaNuDtsJm-TqbgTOLz4cDpwDRi/exec" method="POST">
                 <fieldset>
                     <label for="username">Name:</label>
                     <input type="text" id="username" name="username" required>
@@ -139,17 +140,17 @@
                     <label for="game">Game:</label>
                     <select name="game" id="game" required>
                         <option value="" disabled selected>Select a game</option>
-                        <option value="1">Valorant</option>
-                        <option value="2">League of Legends</option>
-                        <option value="3">Smash Bros</option>
-                        <option value="4">Pokemon Champions</option>
+                        <option value="Valorant">Valorant</option>
+                        <option value="League of Legends">League of Legends</option>
+                        <option value="Smash Bros">Smash Bros</option>
+                        <option value="Pokemon Champions">Pokemon Champions</option>
                     </select>
                     <input class="btn" type="submit" value="Register">
                 </fieldset>
             </form>
+            <p id="registrationMessage" role="status"></p>
         </section>
-        </section>
-        <hr>
+    </section>
     </main>
     <footer>
         <section id="footer">
