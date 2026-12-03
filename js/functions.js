@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderMembers(members);
 
         initCalendar(activities);
+
+        loadPayments();
+        setInterval(loadPayments, 5 * 60 * 1000); 
     } catch (error) {
         console.error(error);
     }

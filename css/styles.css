@@ -87,6 +87,25 @@ a {
     border-bottom: none;
 }
 
+/* Keyboard focus is always visible (links, buttons, form button) */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--color-neon-cyan);
+    outline-offset: 3px;
+}
+
+/* Section dividers: thin neon line instead of the default grey bar */
+main > hr {
+    width: 60%;
+    height: 2px;
+    margin: 40px auto;
+    border: 0;
+    border-radius: 1px;
+    background: var(--gradient-neon);
+    opacity: 0.5;
+}
+
 /* =========================================
    HEADER
    ========================================= */
@@ -580,6 +599,23 @@ body > header::after {
     border: 1px solid var(--cal-border);
     border-radius: 0.5rem;
     cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cal-nav button:hover {
+    color: var(--color-neon-cyan);
+    border-color: var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+/* "December 2026" between the arrows */
+#cal-title {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: clamp(18px, 2vw, 24px);
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 /* Both lists are 7-column grids */
@@ -614,6 +650,44 @@ body > header::after {
     border: 2px solid var(--cal-border);
     border-radius: 0.5rem;
     cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease,
+                filter 0.2s ease;
+}
+
+/* HOVER: the day lifts a little and glows like the rest of the site */
+.cal-day:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+/* Coloured days keep their colour, get brighter, and glow in their own colour */
+.cal-day.activity:hover,
+.cal-day.outreach:hover,
+.cal-day.closed:hover {
+    filter: brightness(1.12);
+    border-color: var(--color-text-light);
+}
+
+.cal-day.outreach:hover {
+    box-shadow: var(--glow-purple);
+}
+
+.cal-day.closed:hover {
+    box-shadow: var(--glow-closed);
+}
+
+/* Pressed: small "click" feedback */
+.cal-day:active {
+    transform: translateY(0) scale(0.96);
+}
+
+/* Ready for later: add the class "selected" to the clicked day in JS */
+.cal-day.selected {
+    border-color: var(--color-neon-cyan);
+    box-shadow: var(--glow-cyan), inset 0 0 0 2px var(--color-neon-cyan);
 }
 
 /* Event days: colour AND border style, so colour is not the only cue */
@@ -678,15 +752,43 @@ body > header::after {
     border-radius: 8px;
 }
 
+/* What showDayDetails() builds: <h4> date, then <ul> of <li><strong> + <p> */
+#cal-info h4 {
+    margin: 0 0 8px;
+    color: var(--color-neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#cal-info ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#cal-info li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--color-divider);
+}
+
+#cal-info li:last-child {
+    border-bottom: none;
+}
+
+#cal-info strong {
+    color: var(--color-text-light);
+}
+
+#cal-info p {
+    margin: 4px 0 0;
+    color: var(--color-text-muted);
+}
+
 /* 375px phones: tighter cells */
 @media (max-width: 600px) {
     #cal-grid li,
     .cal-day { min-height: 2.75rem; }
     .cal-day { font-size: 0.9rem; padding: 0.1rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cal-day, .cal-nav button { transition: none; }
 }
 
 
@@ -772,24 +874,179 @@ body > header::after {
    MONTHLY PAYMENTS
    ========================================= */
 
-   #Players
-   {
-    display: flex;
-    justify-content: center;
+#Players {
     width: 90%;
-    margin: 3% 5%;
-   }
+    max-width: 1100px;
+    margin: 40px auto;
+}
 
-   #Payments
-   {
-    border-collapse: collapse;
-   }
+.Payments {
+    width: 100%;
+    /* "separate" (not "collapse") so the rounded corners work */
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
 
-   .section-title
-   {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-purple);
+    border-radius: 15px;
+    box-shadow: var(--glow-purple);
+
+    color: var(--color-text-light);
+    /* every digit has the same width, so ranks and dates line up */
+    font-variant-numeric: tabular-nums;
+}
+
+.Payments caption {
+    padding-bottom: 25px;
+}
+
+.Payments .section-title {
     margin: 0;
+}
 
-   }
+.Payments th,
+.Payments td {
+    padding: 12px 20px;
+    text-align: left;
+}
+
+/* HEADER ROW: solid colour (a gradient per cell leaves visible seams) */
+.Payments thead th {
+    background: var(--color-navy);
+    border-bottom: 2px solid var(--color-neon-cyan);
+
+    color: var(--color-neon-cyan);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* RANK column: narrow and centered; DATE column: right side, muted */
+.Payments th:first-child,
+.Payments td:first-child {
+    width: 5rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.Payments th:last-child,
+.Payments td:last-child {
+    text-align: right;
+}
+
+.Payments td:last-child {
+    color: var(--color-text-muted);
+}
+
+/* BODY ROWS: thin dividers + zebra stripes */
+.Payments tbody td {
+    border-bottom: 1px solid var(--color-divider);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Payments tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.Payments tbody tr:nth-child(even) td {
+    background: var(--color-backg-alt);
+}
+
+.Payments tbody tr:hover td {
+    background: var(--color-cyan-tint);
+}
+
+.Payments tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 var(--color-neon-cyan);
+}
+
+/* TOP 3 GAMERS (not the "no payments" message row) */
+.Payments tbody tr:not(.no-payments):nth-child(-n+3) td:nth-child(2) {
+    font-weight: bold;
+}
+
+.Payments tbody tr:not(.no-payments):nth-child(1) td:first-child {
+    color: var(--color-gold);
+    text-shadow: 0 0 10px var(--color-gold);
+}
+
+.Payments tbody tr:not(.no-payments):nth-child(2) td:first-child {
+    color: var(--color-silver);
+    text-shadow: 0 0 10px var(--color-silver);
+}
+
+.Payments tbody tr:not(.no-payments):nth-child(3) td:first-child {
+    color: var(--color-neon-magenta);
+    text-shadow: 0 0 10px var(--color-neon-magenta);
+}
+
+/* "No payments yet." / "Payments are unavailable right now." */
+.Payments .no-payments td {
+    padding: 25px 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+
+/* =========================================
+   OUTREACH COUNTDOWN
+   JS fills #outreach-name and #outreach-countdown with textContent
+   ========================================= */
+
+#Outreach {
+    text-align: center;
+}
+
+#outreach-name {
+    margin: 25px 0 10px;
+    color: var(--color-text-light);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: bold;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* The "game screen" with the numbers, e.g. "09d 04h 12m 30s" */
+#outreach-countdown {
+    max-width: 480px;
+    margin: 20px auto 0;
+    padding: 20px;
+
+    background: var(--color-overlay-panel);
+    border: 2px solid var(--color-neon-cyan);
+    border-radius: 12px;
+    box-shadow: var(--glow-cyan);
+
+    color: var(--color-neon-cyan);
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(20px, 2.6vw, 36px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: var(--glow-cyan);
+}
+
+/* While JS has not written anything yet, hide the empty box */
+#outreach-countdown:empty {
+    display: none;
+}
+
+/* Ready for later: add the class "live" when the outreach starts */
+#outreach-countdown.live {
+    border-color: var(--color-neon-magenta);
+    box-shadow: var(--glow-purple);
+    color: var(--color-neon-magenta);
+    text-shadow: var(--glow-purple);
+}
+
+#Outreach noscript p {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
 
 /* =========================================
    ESPORTS REGISTRATION FORM
@@ -798,7 +1055,7 @@ body > header::after {
 #ESports h3 {
     margin: 25px 0 15px;
     text-align: center;
-    color: white;
+    color: var(--color-text-light);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -834,58 +1091,7 @@ body > header::after {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-#ESports input:focus,
-#ESports select:focus {
-    outline: none;
-    border-color: var(--color-neon-cyan);
-    box-shadow: var(--glow-cyan);
-}
-
-#ESports select option {
-    background: var(--color-surface);
-}
-
-#ESports .btn {
-    margin-top: 15px;
-
-    background: var(--gradient-neon);
-    border: none;
-
-    color: var(--color-black);
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    cursor: pointer;
-}
-
-#ESports .btn:hover {
-    box-shadow: var(--glow-purple);
-}
-
-
-/* =========================================
-   FOOTER
-   ========================================= */
-
-#footer {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 1%;
-    background: var(--gradient-overlay);
-    border-top: 2px solid var(--color-cyan);
-}
-
-#footer a {
-    color: var(--color-cyan);
-
-    color: var(--color-text-light);
-    font: inherit;
-
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
+/* The outline is replaced by a visible cyan border + glow */
 #ESports input:focus,
 #ESports select:focus {
     outline: none;
@@ -1104,5 +1310,41 @@ body > header::after {
         text-align: center;
     }
 
+    /* Payments: tighter cells so 3 columns fit at 375px */
+    .Payments th,
+    .Payments td {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .Payments th:first-child,
+    .Payments td:first-child {
+        width: 3.5rem;
+    }
+
+    #outreach-countdown {
+        padding: 15px 10px;
+        letter-spacing: 1px;
+    }
 }
 
+
+/* =========================================
+   REDUCED MOTION (user setting in the OS)
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .carousel-track {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

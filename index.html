@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; form-action 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; object-src 'none';">
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self';
+    connect-src 'self' https://docs.google.com https://script.google.com https://*.googleusercontent.com;
+    form-action 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com;
+    base-uri 'self';
+    object-src 'none';">    
     <title>Gaming Club's Hub</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/Logo.png">
@@ -10,6 +18,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/data.js" defer></script>
     <script src="js/calendar.js" defer></script>
+    <script src="js/payments.js" defer></script>
     <script src="js/functions.js" defer></script> 
     <script src="js/registration.js" defer></script>
 
@@ -44,7 +53,11 @@
     <main>
         <h2 class="section-title">Executive <span>Board</span></h2>
         <section id="EB">
+            <noscript>
+                <p>This section needs JavaScript. Enable it, or follow us on Instagram for the latest activities.</p>
+            </noscript>
         </section>
+
         <hr> 
 
         <section class="info-row" aria-label="Calendar and club rules">
@@ -88,10 +101,10 @@
             </ul>
         </section>
         </section>
+
         <hr>
 
         <section id="Photos">
-
             <h2 class="section-title">Our <span>Events</span></h2>
 
             <div class="carousel">
@@ -102,6 +115,7 @@
             </div>
 
         </section>
+        
         <hr>
 
         <section id="Players">
@@ -124,10 +138,15 @@
         <hr>
 
         <section class="info-row" aria-label="Outreach and ESports registration">
-        <section id="Outreach" class="info-panel">
-            <h2 class="section-title"><span>Outreach</span></h2>
-            
-    </section>
+            <section id="Outreach" class="info-panel">
+                <h2 class="section-title"><span>Outreach</span></h2>
+                <p id="outreach-name">Loading next outreach...</p>
+                <p id="outreach-countdown" role="timer"></p>
+                <noscript>
+                    <p>This section needs JavaScript. Enable it, or follow us on Instagram for the latest activities.</p>
+                </noscript>
+            </section>
+
         <section id="ESports" class="info-panel">
             <h2 class="section-title"><span>ESports</span></h2>
             <h3>Register Now!! Spots Available</h3>
@@ -150,7 +169,9 @@
             </form>
             <p id="registrationMessage" role="status"></p>
         </section>
-    </section>
+        </section>
+        
+        <hr>
     </main>
     <footer>
         <section id="footer">
