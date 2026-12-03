@@ -922,8 +922,6 @@ body > header::after {
     letter-spacing: 2px;
 }
 
-/* Rounded top corners */
-
 .Payments thead th:first-child {
     border-top-left-radius: 14px;
 }
@@ -931,8 +929,6 @@ body > header::after {
 .Payments thead th:last-child {
     border-top-right-radius: 14px;
 }
-
-/* Rounded bottom corners */
 
 .Payments tbody tr:last-child td:first-child {
     border-bottom-left-radius: 14px;
