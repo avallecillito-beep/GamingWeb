@@ -1430,6 +1430,9 @@ body > header::after {
 
     #EB {
         padding: 25px 15px;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
     }
 
     #Photos {
