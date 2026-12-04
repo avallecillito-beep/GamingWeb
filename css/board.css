@@ -1,0 +1,296 @@
+/* ---------- Executive Board: character select ---------- */
+
+.board-select {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* The roster: six portraits that work as tabs */
+.board-roster {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 48rem) {
+    .board-roster {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.board-tab {
+    display: grid;
+    gap: .5rem;
+    width: 100%;
+    padding: .4rem .4rem .6rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Unselected portraits are dimmed, like fighters not picked yet */
+.board-tab img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 2px;
+    filter: grayscale(.8) brightness(.7);
+}
+
+.board-tab:hover {
+    border-color: var(--color-strong-line);
+    color: var(--color-text);
+}
+
+.board-tab:hover img,
+.board-tab[aria-selected="true"] img {
+    filter: none;
+}
+
+.board-tab[aria-selected="true"] {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+    box-shadow: var(--shadow-glow-cyan);
+    translate: 0 -4px;
+}
+
+/* The menu cursor: "▶" marks the selected member (hidden from screen readers) */
+.board-tab[aria-selected="true"] .board-tab-name::before {
+    content: "▶ " / "";
+    font-size: .8em;
+}
+
+/* The selected member's panel keeps the decorative name below the details. */
+.board-panel {
+    position: relative;
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    padding-bottom: clamp(4.25rem, 11vw, 5.75rem);
+    border: 1px solid var(--color-line);
+    background: var(--gradient-card);
+    isolation: isolate;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+
+/* display: grid above would beat the hidden attribute without this */
+.board-panel[hidden] {
+    display: none;
+}
+
+.board-panel::before {
+    content: attr(data-name) / "";
+    position: absolute;
+    right: -.04em;
+    bottom: -.2em;
+    z-index: -1;
+    color: transparent;
+    font-size: clamp(5.25rem, 14.5vw, 12.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.06em;
+    -webkit-text-stroke: 1px var(--color-line);
+    pointer-events: none;
+}
+
+.board-portrait {
+    margin: 0;
+}
+
+.board-portrait img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3; /* landscape on phones, so the name stays close */
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+.board-profile {
+    display: grid;
+    align-self: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+    .board-panel {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        padding-bottom: clamp(1rem, 3vw, 2rem);
+    }
+
+    .board-portrait {
+        align-self: center;
+    }
+
+    .board-portrait img {
+        aspect-ratio: 4 / 5;
+    }
+
+    /* Reserve room for the decorative name even when the game chips wrap. */
+    .board-profile {
+        padding-bottom: clamp(4.25rem, 7vw, 6rem);
+    }
+}
+
+/* Center the neon role and its HUD line above the member's details. */
+.ebsrole {
+    justify-self: center;
+    margin-bottom: clamp(1.5rem, 3.5vw, 3rem);
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(1.75rem, 3.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+    text-align: center;
+}
+
+.ebsrole::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 2px;
+    margin: .6rem auto 0;
+    background: var(--color-cyan);
+}
+
+.ebsname {
+    font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -.045em;
+    text-shadow:
+        -.03em 0 var(--color-cyan),
+        .03em 0 var(--color-magenta);
+}
+
+.ebsgames-label {
+    margin: .85rem 0 .35rem;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+}
+
+/* Favorite games as chips */
+.ebsgames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ebsgames li {
+    display: flex;
+}
+
+.ebsgames li > *,
+.ebsgames li:not(:has(a)) {
+    padding: .35rem .75rem;
+    border: 1px solid var(--color-strong-line);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    font-size: .95rem;
+    text-decoration: none;
+}
+
+.ebsgames a:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+}
+
+.board-profile > .ig-button {
+    justify-self: start;
+    margin-top: 1.25rem;
+}
+
+/* Instagram: camera icon and @handle inside a neon gradient border.
+   The border trick: two backgrounds, a solid one clipped to the
+   padding box over the gradient on the border box. */
+.ig-button {
+    gap: .6rem;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+        var(--gradient-neon) border-box;
+    color: var(--color-text);
+}
+
+.ig-button:hover {
+    background:
+        linear-gradient(var(--color-raised), var(--color-raised)) padding-box,
+        var(--gradient-neon) border-box;
+    box-shadow: 0 4px 0 var(--color-purple-press), var(--shadow-glow);
+}
+
+.ig-button svg {
+    flex: none;
+    width: 1.2em;
+    height: 1.2em;
+    color: var(--color-magenta);
+}
+
+/* A new member slides in each time the panel changes */
+@media (prefers-reduced-motion: no-preference) {
+    .board-tab {
+        transition: translate .2s var(--ease-out), border-color .2s, color .2s;
+    }
+
+    .board-tab img {
+        transition: filter .2s;
+    }
+
+    .board-panel:not([hidden]) .board-portrait img {
+        animation: portrait-in .45s var(--ease-out) both;
+    }
+
+    /* The HUD brackets lock onto each new member */
+    .board-panel:not([hidden]) .holo-card::before {
+        animation: lock-on .5s .15s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .board-panel:not([hidden])::before {
+        animation: ghost-in .6s var(--ease-out) both;
+    }
+
+    /* The title types in first, then the name */
+    .board-panel:not([hidden]) .ebsrole,
+    .board-panel:not([hidden]) .ebsname {
+        animation: type-in .4s .1s steps(12, end) both;
+    }
+
+    .board-panel:not([hidden]) .ebsname {
+        animation-delay: .25s;
+    }
+
+    .board-panel:not([hidden]) .ebsgames-label,
+    .board-panel:not([hidden]) .ebsgames,
+    .board-panel:not([hidden]) .ig-button {
+        animation: blink-in .25s .35s steps(2, end) both;
+    }
+}
+
+@keyframes portrait-in {
+    from { translate: -1.5rem 0; opacity: 0; }
+}
+
+@keyframes ghost-in {
+    from { translate: 3rem 0; opacity: 0; }
+}
+
+#board-status {
+    color: var(--color-muted);
+}

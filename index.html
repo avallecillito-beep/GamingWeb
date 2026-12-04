@@ -10,220 +10,395 @@
     connect-src 'self' https://docs.google.com https://script.google.com https://*.googleusercontent.com;
     form-action 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com;
     base-uri 'self';
-    object-src 'none';">    
-    <title>Gaming Club's Hub</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="images/Logo.png">
-    <link rel="stylesheet" href="css/themes.css">
-    <link rel="stylesheet" href="css/styles.css?v=2">
-    <script src="js/data.js" defer></script>
-    <script src="js/calendar.js" defer></script>
-    <script src="js/payments.js" defer></script>
-    <script src="js/functions.js" defer></script> 
-    <script src="js/registration.js" defer></script>
-
+    object-src 'none';">
+    <title>Gaming Club | Keiser University Latin American Campus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Keiser University Latin American Campus Gaming Club: activities, events, executive board and ESports registration.">
+    <meta name="theme-color" content="#070912">
+    <link rel="icon" href="images/logo-web.png">
+    <link rel="preconnect" href="https://docs.google.com">
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Tokens first, then one stylesheet per section in page order -->
+    <link rel="stylesheet" href="css/themes.css?v=37">
+    <link rel="stylesheet" href="css/base.css?v=1">
+    <link rel="stylesheet" href="css/header.css?v=1">
+    <link rel="stylesheet" href="css/hero.css?v=1">
+    <link rel="stylesheet" href="css/board.css?v=1">
+    <link rel="stylesheet" href="css/calendar.css?v=1">
+    <link rel="stylesheet" href="css/rules.css?v=1">
+    <link rel="stylesheet" href="css/events.css?v=1">
+    <link rel="stylesheet" href="css/payments.css?v=1">
+    <link rel="stylesheet" href="css/outreach-esports.css?v=1">
+    <link rel="stylesheet" href="css/footer.css?v=1">
+    <!-- One ES module; it imports the rest (modules are deferred and strict by default) -->
+    <script type="module" src="js/main.js?v=2"></script>
 </head>
 <body>
-    <header id="Home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <nav class="header-content">
-
-        <img src="./images/Logo.png" alt="Gaming Club Logo" class="logo">
-
-        <ul class="nav-links">
-            <li><a href="#EB">EB</a></li>
-            <li><a href="#Calendar">Activities</a></li>
-            <li><a href="#Rules">Rules</a></li>
-            <li><a href="#Photos">Events</a></li>
-            <li><a href="#Players">Gamers</a></li>     
-            <li><a href="#Outreach">Outreach</a></li>
-            <li><a href="#ESports">ESports</a></li>
-        </ul>
-
-    </nav>
-
-    <hgroup class="hero-content">
-        <h1> Welcome to the <span>Gaming Club!!</span></h1>
-        <p>Play. Compete. Connect.</p>
-    </hgroup>
-
-    <img src="./images/gamingcontroller.png" alt="gaming controller" class="gaming-controller">
-
-    </header>
-    <main>
-        <h2 class="section-title">Executive <span>Board</span></h2>
-        <section id="EB">
-            <noscript>
-                <p>This section needs JavaScript. Enable it, or follow us on Instagram for the latest activities.</p>
-            </noscript>
-        </section>
-
-        <hr> 
-
-        <section class="info-row" aria-label="Calendar and club rules">
-            <section id="Calendar" class="info-panel" aria-labelledby="cal-heading">
-                <h2 id="cal-heading" class="section-title"><span>Activities</span></h2>
-            
-                <div class="cal-nav">
-                    <button id="cal-prev" type="button" aria-label="Previous month">&lt;</button>
-                    <h3 id="cal-title">Month Year</h3>
-                    <button id="cal-next" type="button" aria-label="Next month">&gt;</button>
-                </div>
-            
-                <ol id="cal-weekdays">
-                    <li>Sun</li><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li>
-                </ol>
-            
-                <ol id="cal-grid"></ol>
-            
-                <ul class="cal-legend">
-                    <li class="legend-activity">Activity</li>
-                    <li class="legend-outreach">Outreach</li>
-                    <li class="legend-closed">Closed</li>
-                </ul>
-            
-                <aside id="cal-info" aria-live="polite">Select a day to see details.</aside>
-            </section>
-        <section id="Rules" class="info-panel">
-            <h2 class="section-title"><span>Rules</span></h2>
-            <ul>
-                <li>You shall pay membership on time to any EB member.</li>
-                <li>Gaming's Room internet shall be for PCs and consoles only, Wi-Fi password will be updated to ensure fee payment.</li>
-                <li>No accessories shall be removed without permission.</li>
-                <li>Take care of the equipment of the club. Turn off a device if you are not using it.</li>
-                <li>Respect Gaming Room Quite Hours (8am - 5pm).</li>
-                <li>Be responsible over the Gaming Room's clealiness.</li>
-                <li>Any kind of downloads/uploads are prohibited during online gaming experience.</li>
-                <li>Personal desktop and game controles are strictly llimited to their respective owners.</li>
-                <li>It is strictly forbidden to put your shoes on the couches, chairs, walls, or desk.</li>
-                <li>A fine will be applied for the violation of these rules.</li>
-                <li><span>The process is written on the contract you signed.</span></li>
+    <header id="Home" class="site-header">
+        <nav class="header-content page-width" aria-label="Main navigation">
+            <a class="brand" href="#Home">
+                <img src="images/logo-web.png" alt="" width="40" height="40">
+                <span translate="no">Gaming Club</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+                <span class="nav-toggle-bars" aria-hidden="true"></span>
+                <span class="visually-hidden">Menu</span>
+            </button>
+            <ul id="nav-links" class="nav-links">
+                <li><a href="#EB">Board</a></li>
+                <li><a href="#Calendar">Activities</a></li>
+                <li><a href="#Rules">Rules</a></li>
+                <li><a href="#Photos">Events</a></li>
+                <li><a href="#Players">Payments</a></li>
+                <li><a href="#Outreach">Outreach</a></li>
+                <li class="nav-cta"><a class="button button-small" href="#ESports">Join ESports</a></li>
             </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Hero: welcome on the left, team photo on the right, retro grid behind -->
+        <section class="hero" aria-labelledby="hero-title">
+            <!-- Decorative retro grid floor, drawn by js/retro-grid.js -->
+            <canvas class="retro-grid" aria-hidden="true"></canvas>
+            <header class="hero-copy">
+                <h1 id="hero-title" class="hero-title">
+                    <span class="hero-welcome">Welcome to the</span>
+                    <span class="hero-name" translate="no">Gaming Club!!</span>
+                </h1>
+                <p class="hero-tagline">Play. Compete. Connect.</p>
+                <!-- Decorative controller from the first version: it spins on hover -->
+                <img class="hero-controller" src="images/gamingcontroller-web.png" alt="" width="720" height="480">
+            </header>
+            <figure class="hero-photo holo-card">
+                <img src="images/esports.jpeg" alt="Six Gaming Club players posing in front of the club banner" width="1280" height="960" fetchpriority="high">
+            </figure>
         </section>
+
+        <!-- Games we play -->
+        <aside class="ticker-band" aria-label="Games we play">
+            <section class="ticker">
+                <ul class="ticker-track" role="list" translate="no">
+                    <li>Valorant</li>
+                    <li>League of Legends</li>
+                    <li>Smash Bros</li>
+                    <li>Pokémon Champions</li>
+                    <li>Minecraft</li>
+                    <li>Hollow Knight</li>
+                    <li>Stardew Valley</li>
+                </ul>
+                <ul class="ticker-track" role="list" aria-hidden="true" translate="no">
+                    <li>Valorant</li>
+                    <li>League of Legends</li>
+                    <li>Smash Bros</li>
+                    <li>Pokémon Champions</li>
+                    <li>Minecraft</li>
+                    <li>Hollow Knight</li>
+                    <li>Stardew Valley</li>
+                </ul>
+            </section>
+            <button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button>
+        </aside>
+
+        <!-- Executive Board -->
+        <section id="EB" class="section-block page-width" aria-labelledby="board-title">
+            <header class="section-heading">
+                <h2 id="board-title" class="section-title">Executive Board</h2>
+                <p>The students who run the club, plan the events and keep the Gaming Room open.</p>
+            </header>
+            <section id="board-members" class="board-select" aria-label="Board profiles">
+                <p id="board-status">Enable JavaScript to view board profiles.</p>
+            </section>
         </section>
 
-        <hr>
-
-        <section id="Photos">
-            <h2 class="section-title">Our <span>Events</span></h2>
-
-            <div class="carousel">
-                <div class="carousel-track">
-                    <span><img src="./images/escaperoom.jpeg" alt="escape-room"><img src="./images/esports.jpeg" alt="esports"><img src="./images/signup.jpeg" alt="signup"><img src="./images/vr.jpeg" alt="vr"><img src="./images/valentines.jpeg" alt="valentines"><img src="./images/premiacion.jpeg" alt="premiacion"><img src="./images/outreach2.jpeg" alt="outreach"><img src="./images/outreach.jpeg" alt="outreach"></span>
-                    <span aria-hidden="true"><img src="./images/escaperoom.jpeg" alt="escape-room"><img src="./images/esports.jpeg" alt="esports"><img src="./images/signup.jpeg" alt="signup"><img src="./images/vr.jpeg" alt="vr"><img src="./images/valentines.jpeg" alt="valentines"><img src="./images/premiacion.jpeg" alt="premiacion"><img src="./images/outreach2.jpeg" alt="outreach"><img src="./images/outreach.jpeg" alt="outreach"></span>
-                </div> 
-            </div>
-
+        <!-- Activities -->
+        <section id="Calendar" class="section-block page-width" aria-labelledby="cal-heading">
+            <header class="section-heading">
+                <h2 id="cal-heading" class="section-title">Activities</h2>
+                <p>Browse game nights, tournaments, and outreach. Select a date to see what is on that day.</p>
+            </header>
+            <!-- Next event: filled and counted down by js/calendar.js -->
+            <article id="next-event" class="next-event" aria-labelledby="next-event-title" hidden>
+                <header class="next-event-copy">
+                    <p id="next-event-status" class="next-event-status">Next event</p>
+                    <h3 id="next-event-title" class="next-event-title"></h3>
+                    <p class="next-event-meta">
+                        <time id="next-event-date"></time>
+                        <span id="next-event-place"></span>
+                    </p>
+                </header>
+                <dl id="next-event-countdown" class="countdown" aria-label="Time until it starts">
+                    <dt>Days</dt><dd>00</dd>
+                    <dt>Hours</dt><dd>00</dd>
+                    <dt>Minutes</dt><dd>00</dd>
+                    <dt>Seconds</dt><dd>00</dd>
+                </dl>
+            </article>
+            <section class="calendar-layout" aria-label="Calendar and activity list">
+                <section class="calendar-panel" aria-labelledby="cal-title">
+                    <header class="cal-nav">
+                        <h3 id="cal-title">Calendar</h3>
+                        <button id="cal-prev" class="icon-button" type="button" aria-label="Previous month" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 12H4m7-7-7 7 7 7"/>
+                            </svg>
+                        </button>
+                        <button id="cal-next" class="icon-button" type="button" aria-label="Next month" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 12h16m-7-7 7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </header>
+                    <section class="cal-screen" aria-label="Calendar dates">
+                        <ol id="cal-weekdays" aria-hidden="true">
+                            <li>Sun</li><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li>
+                        </ol>
+                        <p id="cal-keys" class="visually-hidden">Use the arrow keys to move between dates. Press Enter or Space to show the schedule for a date.</p>
+                        <ol id="cal-grid" role="list" aria-label="Days of the month" aria-describedby="cal-keys"></ol>
+                    </section>
+                    <ul class="cal-legend" role="list" aria-label="Calendar legend">
+                        <li class="legend-activity">Activity</li>
+                        <li class="legend-outreach">Outreach</li>
+                        <li class="legend-closed">Room closed</li>
+                        <li class="legend-today">Today</li>
+                        <li class="legend-next">Next event</li>
+                    </ul>
+                </section>
+                <section class="agenda-panel" aria-labelledby="agenda-heading">
+                    <header class="agenda-header">
+                        <h3 id="agenda-heading">Schedule</h3>
+                        <button id="cal-reset" class="text-button" type="button" disabled>Show whole month</button>
+                    </header>
+                    <section id="cal-info" aria-label="Activity details" aria-live="polite">
+                        <p>Enable JavaScript to use the calendar.</p>
+                    </section>
+                </section>
+            </section>
+            <dialog id="activity-dialog" class="activity-dialog" aria-labelledby="activity-title">
+                <form method="dialog" class="activity-dialog-actions">
+                    <button class="text-button" type="submit" autofocus>Close</button>
+                </form>
+                <article id="activity-detail"></article>
+            </dialog>
         </section>
-        
-        <hr>
 
-        <section id="Players">
-            <table class="Payments">
-                <caption>
-                    <h2 class="section-title">Monthly Payment</h2>
-                </caption>
+        <!-- Rules -->
+        <section id="Rules" class="section-block page-width rules-block" aria-labelledby="rules-title">
+            <article class="rule-scroll">
+                <header class="rule-scroll-heading">
+                    <h2 id="rules-title" class="section-title">Room rules</h2>
+                    <p>Every member agreed to these in the contract. Breaking one means a fine.</p>
+                </header>
+                <ol class="rule-list" role="list">
+                    <li><h3>Pay on time</h3><p>Pay your membership fee on time to any Executive Board member.</p></li>
+                    <li><h3>Wired for play</h3><p>Gaming Room internet is for PCs and consoles only. The Wi-Fi password changes so only paid members connect.</p></li>
+                    <li><h3>Ask before you borrow</h3><p>Do not remove accessories without permission.</p></li>
+                    <li><h3>Look after the gear</h3><p>Take care of club equipment and turn devices off when you finish.</p></li>
+                    <li><h3>Quiet hours</h3><p>Keep it down from 8 am to 5 pm.</p></li>
+                    <li><h3>Leave it clean</h3><p>Keep the Gaming Room clean.</p></li>
+                    <li><h3>No transfers mid-match</h3><p>Do not download or upload files during online games.</p></li>
+                    <li><h3>Personal setups stay personal</h3><p>Personal desktops and controllers are for their owners only.</p></li>
+                    <li><h3>Shoes off the furniture</h3><p>Keep shoes off couches, chairs, walls and desks.</p></li>
+                    <li class="rule-warning"><h3>Fines</h3><p>Violations are fined following the process in the contract you signed.</p></li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- Events (3D carousel) -->
+        <section id="Photos" class="gallery section-block" aria-labelledby="photos-title">
+            <header class="section-heading page-width">
+                <h2 id="photos-title" class="section-title">Our events</h2>
+                <p>Drag, swipe or use the buttons. More photos on <a href="https://www.instagram.com/gamingclub_lac/" target="_blank" rel="noopener noreferrer">our Instagram</a>.</p>
+            </header>
+            <section class="event-viewer" aria-label="Event photos" aria-roledescription="carousel">
+                <img class="event-ambient" src="images/escaperoom.jpeg" alt="" width="1600" height="1201" loading="lazy">
+                <ul class="event-grid" role="list">
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/escaperoom.jpeg" alt="Three people in white masks at the Halloween escape room" width="1600" height="1201" loading="lazy">
+                            <figcaption><strong>Halloween escape room</strong><span>Seasonal event</span></figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/signup.jpeg" alt="Students gathering at the club sign-up event" width="1280" height="857" loading="lazy">
+                            <figcaption><strong>Club sign-up</strong><span>Recruitment day</span></figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/vr.jpeg" alt="Gaming Club members at the virtual reality event" width="1169" height="871" loading="lazy">
+                            <figcaption><strong>VR game night</strong><span>Game night</span></figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/valentines.jpeg" alt="Gaming Club members at the Valentine’s event" width="1280" height="960" loading="lazy">
+                            <figcaption><strong>Valentine’s event</strong><span>Social night</span></figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/premiacion.jpeg" alt="Club members at the awards presentation" width="1280" height="960" loading="lazy">
+                            <figcaption><strong>Awards</strong><span>Awards ceremony</span></figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/outreach2.jpeg" alt="Participants at a Gaming Club outreach event" width="1280" height="960" loading="lazy">
+                            <figcaption><strong>Outreach</strong><span>Community outreach</span></figcaption>
+                        </figure>
+                    </li>
+                    <li>
+                        <figure class="holo-card">
+                            <img src="images/outreach.jpeg" alt="Outreach participants gaming together at a row of computers" width="1280" height="852" loading="lazy">
+                            <figcaption><strong>Outreach gaming session</strong><span>Community outreach</span></figcaption>
+                        </figure>
+                    </li>
+                </ul>
+            </section>
+            <nav class="gallery-controls page-width" aria-label="Gallery controls" hidden>
+                <button class="icon-button gallery-arrow" type="button" data-gallery-step="-1" aria-label="Previous event">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 12H4m7-7-7 7 7 7"/>
+                    </svg>
+                </button>
+                <ol class="gallery-progress" aria-hidden="true"></ol>
+                <p class="gallery-position" aria-hidden="true"></p>
+                <button class="icon-button gallery-arrow" type="button" data-gallery-step="1" aria-label="Next event">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12h16m-7-7 7 7-7 7"/>
+                    </svg>
+                </button>
+                <p class="gallery-announcement visually-hidden" role="status"></p>
+            </nav>
+        </section>
+
+        <!-- Payments leaderboard -->
+        <section id="Players" class="section-block page-width payments-block" aria-labelledby="payments-title">
+            <header class="section-heading">
+                <h2 id="payments-title" class="section-title">Monthly payments</h2>
+                <p>Members who paid this month, first to last. The list refreshes every five minutes.</p>
+            </header>
+            <!-- LED board: js/led-board.js draws the dots, js/payments.js picks the scenes -->
+            <figure class="score-matrix" hidden>
+                <canvas aria-hidden="true"></canvas>
+                <figcaption id="score-caption"></figcaption>
+                <nav class="score-scenes" aria-label="Board scenes"></nav>
+            </figure>
+            <table class="payments-table" aria-labelledby="payments-title">
                 <thead>
                     <tr>
-                        <th>Rank</th>
-                        <th>Name</th>
-                        <th>Date</th>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Gamertag</th>
+                        <th scope="col">Paid on</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Aqui deberia de ir la base de datos igual hay que verlo bien a fondo como poder meterla en la table -->
+                    <tr class="no-payments"><td colspan="3">Enable JavaScript to load payments.</td></tr>
                 </tbody>
             </table>
         </section>
-        <hr>
 
-        <section class="info-row" aria-label="Outreach and ESports registration">
-            <section id="Outreach" class="info-panel">
-                <h2 class="section-title"><span>Outreach</span></h2>
-                <p id="outreach-name">Loading next outreach...</p>
-                <p id="outreach-countdown" role="timer"></p>
-                <noscript>
-                    <p>This section needs JavaScript. Enable it, or follow us on Instagram for the latest activities.</p>
-                </noscript>
+        <!-- Outreach + ESports -->
+        <section class="join-row section-block page-width" aria-label="Outreach and ESports registration">
+            <section id="Outreach" class="outreach-panel" aria-labelledby="outreach-title">
+                <h2 id="outreach-title" class="section-title">Outreach</h2>
+                <!-- Bright banner with the photo as a floating card -->
+                <article class="outreach-banner" aria-labelledby="outreach-name">
+                    <p class="outreach-intro">Next outreach visit</p>
+                    <h3 id="outreach-name">Enable JavaScript to check the next outreach.</h3>
+                    <p id="outreach-details"></p>
+                    <figure class="outreach-card">
+                        <img src="images/outreach.jpeg" alt="Outreach participants gaming together at a row of computers" width="1280" height="852" loading="lazy">
+                        <figcaption>Gaming Club outreach</figcaption>
+                    </figure>
+                </article>
             </section>
 
-        <section id="ESports" class="info-panel">
-            <h2 class="section-title"><span>ESports</span></h2>
-            <h3>Register Now!! Spots Available</h3>
-            <form id="registrationForm" action="https://script.google.com/macros/s/AKfycbwban4Xktsp5EyusGut5HJ2GfEvuI8to-MbrqY8_7MaNuDtsJm-TqbgTOLz4cDpwDRi/exec" method="POST">
-                <fieldset>
-                    <label for="username">Name:</label>
-                    <input type="text" id="username" name="username" required>
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
-                    <label for="game">Game:</label>
-                    <select name="game" id="game" required>
-                        <option value="" disabled selected>Select a game</option>
-                        <option value="Valorant">Valorant</option>
-                        <option value="League of Legends">League of Legends</option>
-                        <option value="Smash Bros">Smash Bros</option>
-                        <option value="Pokemon Champions">Pokemon Champions</option>
-                    </select>
-                    <input class="btn" type="submit" value="Register">
-                </fieldset>
-            </form>
-            <p id="registrationMessage" role="status"></p>
+            <section id="ESports" class="registration" aria-labelledby="esports-title">
+                <header class="registration-copy">
+                    <h2 id="esports-title" class="section-title">ESports registration</h2>
+                    <p>Spots are open. Pick your game to sign up for the roster.</p>
+                </header>
+                <form id="registrationForm" action="https://script.google.com/macros/s/AKfycbwban4Xktsp5EyusGut5HJ2GfEvuI8to-MbrqY8_7MaNuDtsJm-TqbgTOLz4cDpwDRi/exec" method="POST">
+                    <!-- Lights up as each part is filled in (js/registration.js) -->
+                    <ol class="ready-steps" aria-hidden="true">
+                        <li data-step="username">Name</li>
+                        <li data-step="email">Email</li>
+                        <li data-step="game">Game</li>
+                    </ol>
+                    <p class="form-field">
+                        <label for="username">Name</label>
+                        <input type="text" id="username" name="username" autocomplete="name" placeholder="Alex Rivera…" required>
+                    </p>
+                    <p class="form-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" placeholder="name@example.com…" required>
+                    </p>
+                    <fieldset class="game-picker">
+                        <legend>Game</legend>
+                        <ul role="list" translate="no">
+                            <li><input type="radio" id="game-valorant" name="game" value="Valorant" required><label for="game-valorant">Valorant</label></li>
+                            <li><input type="radio" id="game-lol" name="game" value="League of Legends"><label for="game-lol">League of Legends</label></li>
+                            <li><input type="radio" id="game-smash" name="game" value="Smash Bros"><label for="game-smash">Smash Bros</label></li>
+                            <li><input type="radio" id="game-pokemon" name="game" value="Pokemon Champions"><label for="game-pokemon">Pokémon Champions</label></li>
+                        </ul>
+                    </fieldset>
+                    <button class="button button-block" type="submit">Register for ESports</button>
+                    <p id="registrationMessage" role="status"></p>
+                </form>
+            </section>
         </section>
-        </section>
-        
-        <hr>
     </main>
-    <footer id="footer">
 
-        <section class="footer-content">
+    <footer id="footer" class="site-footer">
+        <span class="credits-spider" aria-hidden="true"></span>
+        <!-- "Game over" credits screen: big title, the club as the studio,
+             the menu, the credits and a "Continue?" button back to the top -->
+        <section class="credits page-width" aria-labelledby="footer-title">
+            <header class="credits-title">
+                <p class="game-over">Game over</p>
+                <p class="credits-subtitle">Thanks for playing</p>
+            </header>
 
-            <section class="footer-brand">
-                <a href="#Home">
-                    <img src="./images/Logo.png"
-                        alt="Gaming Club Logo"
-                        class="footer-logo">
-                </a>
-
-                <h3>Gaming Club</h3>
-                <p>Keiser University - Latin American Campus</p>
-                <p>Play. Compete. Connect.</p>
+            <section class="credits-studio">
+                <h2 id="footer-title"><a href="#Home"><img src="images/logo-web.png" alt="" width="48" height="48"> <span translate="no">Gaming Club</span></a></h2>
+                <p>Keiser University, Latin American Campus.</p>
+                <p class="credits-tagline">Play. Compete. Connect.</p>
             </section>
 
-            <nav class="footer-links">
-                <h3>Quick Links</h3>
-
+            <nav class="footer-links" aria-labelledby="footer-links-title">
+                <h2 id="footer-links-title">Level select</h2>
                 <ul>
                     <li><a href="#EB">Executive Board</a></li>
                     <li><a href="#Calendar">Activities</a></li>
-                    <li><a href="#Photos">Club Events</a></li>
-                    <li><a href="#ESports">ESports</a></li>
+                    <li><a href="#Rules">Room rules</a></li>
+                    <li><a href="#Photos">Events</a></li>
+                    <li><a href="#ESports">ESports registration</a></li>
                 </ul>
             </nav>
 
-            <section class="footer-social">
-                <h3>Stay Connected</h3>
-
-                <a class="social-link"
-                href="https://www.instagram.com/gamingclub_lac/"
-                target="_blank"
-                rel="noopener noreferrer">
-                    Instagram
-                </a>
-
-                <p>@gamingclub_lac</p>
+            <section class="credits-roll" aria-labelledby="footer-credits-title">
+                <h2 id="footer-credits-title">Developed by</h2>
+                <ul>
+                    <li>Fernando Arguello</li>
+                    <li>Alexis Vallecillo</li>
+                    <li>Ing. Omar Quintanilla</li>
+                </ul>
             </section>
 
+            <section class="footer-social" aria-labelledby="footer-social-title">
+                <h2 id="footer-social-title">Follow us</h2>
+                <a href="https://www.instagram.com/gamingclub_lac/" target="_blank" rel="noopener noreferrer">Instagram: @gamingclub_lac</a>
+            </section>
+
+            <a class="continue-link" href="#Home"><span class="continue-prompt">Continue?</span> Back to top</a>
+            <p class="credits-copyright">&copy; 2026 Gaming Club. All rights reserved.</p>
         </section>
-
-        <section class="footer-bottom">
-            <p>&copy; 2026 Gaming Club. All rights reserved.</p>
-
-            <p>
-                Developed by<br>
-                <span>Fernando Arguello &amp; Alexis Vallecillo</span>
-            </p>
-        </section>
-
     </footer>
 </body>
 </html>

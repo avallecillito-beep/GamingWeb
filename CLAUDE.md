@@ -16,7 +16,7 @@ These rules bind any AI coding assistant working in this repository. They overri
 - If a utility library seems necessary, stop and issue a **[DEPENDENCY RFC]** describing the purpose, bundle weight and accessible fallback. Do not add it until the team approves.
 
 ## Security
-- Keep the Content Security Policy `<meta>` tag in every HTML page, and keep it in sync with `vercel.json`. No inline `<script>`, no inline event handlers (`onclick=` etc.).
+- Keep the Content Security Policy `<meta>` tag in every HTML page. The site is hosted on GitHub Pages, which cannot send custom HTTP headers, so the `<meta>` tag is the only CSP. No inline `<script>`, no inline event handlers (`onclick=` etc.).
 - Never store personal data (names, emails) in `localStorage`. Never commit secrets or API keys.
 - External links: `target="_blank"` always pairs with `rel="noopener noreferrer"`.
 
@@ -29,13 +29,21 @@ These rules bind any AI coding assistant working in this repository. They overri
 
 ## Architecture (Gaming Club only, keep it simple)
 - Scope is the Gaming Club website only. Don't add generic or multi-club abstractions (`club.json`, section toggles, generic class renames).
-- `css/themes.css` = `:root` design tokens; `css/styles.css` = everything else.
-- Data that changes lives outside the code: `JSON/members.json` and `JSON/activities.json` (loaded with `fetch`); payments come from a published Google Sheet CSV; the ESports form posts to a Google Form.
-- JSON must be valid: no trailing commas, no comments, ISO dates (`YYYY-MM-DDTHH:MM:SS`). File names are lowercase (Vercel is case-sensitive).
+- **CSS:** `css/themes.css` = `:root` design tokens only. `css/base.css` = fonts, page defaults, buttons, shared section headings and the reduced-motion rules. Then one file per page section, linked in page order (the order is the cascade): `header.css`, `hero.css`, `board.css`, `calendar.css`, `rules.css`, `events.css`, `payments.css`, `outreach-esports.css`, `footer.css`. New styles go in the file of their section.
+- **JS:** ES modules. `index.html` loads only `js/main.js` (`type="module"`), which imports the rest and starts them. Shared helpers (`motionAllowed`, `whenVisible`, `el`, `safeHttpsUrl`, `safeImagePath`, `isAllDay`, `localDate`, `loadJSON`) live in `js/helpers.js`: import them, never copy them. One module per feature: `header`, `board`, `calendar`, `rules`, `gallery`, `retro-grid`, `holo-cards`, `payments` (+ `csv`, `led-board`), `outreach`, `registration`, `credits`, `motion-toggle`. No globals between files: use `export`/`import`.
+- Data that changes lives outside the code: `data/members.json` and `data/activities.json` (loaded with `fetch`); payments come from a published Google Sheet CSV (read with `js/csv.js`); the ESports form posts to a Google Apps Script that saves to Google Sheets.
+- JSON must be valid: no trailing commas, no comments, ISO dates (`YYYY-MM-DDTHH:MM:SS`). File names must match their references exactly, including upper/lower case (GitHub Pages is case-sensitive).
+- Hosting: GitHub Pages, branch `main`, root folder, at `https://avallecillito-beep.github.io/GamingWeb/`. The site lives in the `/GamingWeb/` subfolder, so every path must be relative (`images/x.png`, never `/images/x.png`). ES modules need a server: test with a local server, not by opening the file.
 - Prefer readable, simple code over clever abstractions. Preserve existing markup, classes and visuals.
 
 ## Working agreement (mentor mode)
 - Claude acts as a senior developer and mentor. For each feature: explain the concept, break it into small steps, give a hands-on exercise, explain testing/debugging, and summarize progress.
 - Explain problems in existing code before changing it. One feature at a time.
 - The team must be able to defend the code live without AI.
-- See `GUIDE.md` for the audit, the roadmap and lesson plan.
+- See `AUDIT.md` for the latest code audit and the open technical debt.
+
+## Design skills (installed in `.claude/skills/`)
+- `frontend-design`: visual direction, typography and layout choices for new or reshaped UI.
+- `web-design-guidelines`: audit UI files against the Web Interface Guidelines (`file:line` findings).
+- `ui-ux-pro-max`: local search of styles, palettes, UX rules. Run `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain>`.
+- The rules in this file win over any skill: no Google Fonts or CDN imports (CSP is `'self'`), no Tailwind/shadcn/GSAP/Three.js, colors only as `:root` tokens.

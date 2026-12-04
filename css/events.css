@@ -1,0 +1,285 @@
+/* ---------- Events: 3D coverflow carousel ---------- */
+
+.event-viewer {
+    position: relative;
+    isolation: isolate;
+}
+
+.event-ambient {
+    display: none;
+}
+
+/* Fallback (no JavaScript): horizontal scroll-snap row */
+.event-viewer:not(.event-carousel) .event-grid {
+    display: flex;
+    gap: 1rem;
+    padding: 0 var(--gutter) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.event-viewer:not(.event-carousel) .event-grid li {
+    flex: 0 0 min(80vw, 28rem);
+    scroll-snap-align: center;
+}
+
+/* Each photo is a card: the photo on top and its caption in a bar
+   underneath, like a game's level-select card. The .holo-card class
+   still gives the glow, the scanlines and the HUD brackets. */
+.event-grid figure {
+    display: grid;
+}
+
+.event-grid img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: .9rem .9rem 0 0;
+    clip-path: none;
+    pointer-events: none;
+    user-select: none;
+    transition: filter .5s ease-out;
+}
+
+.event-grid .holo-card::after {
+    clip-path: inset(0 round .9rem);
+}
+
+.event-grid figcaption {
+    display: grid;
+    justify-items: start;
+    gap: .4rem;
+    padding: clamp(.75rem, 2vw, 1.1rem) clamp(.9rem, 2.5vw, 1.4rem);
+    border: 1px solid var(--color-line);
+    border-top: 0;
+    border-radius: 0 0 .9rem .9rem;
+    background: var(--gradient-card);
+    transition: opacity .4s ease-out;
+}
+
+.event-grid figcaption strong {
+    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+.event-grid figcaption span {
+    padding: .1rem .5rem;
+    border: 1px solid var(--color-cyan-30);
+    border-radius: .3rem;
+    color: var(--color-cyan);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+/* ---------- Carousel (added by initEventGallery) ----------
+   A 3D ring. Every card is placed once around a cylinder:
+       rotateY(i * step) translateZ(radius)
+   and the whole ring (.event-grid) turns with the `rotate` property,
+   which initEventGallery animates with the Web Animations API.
+   The ring is pushed back by its radius so the front card sits at its
+   normal size, and the camera looks from a little above
+   (perspective-origin), so the cards behind peek out over the front. */
+
+.event-carousel {
+    --n: 7;
+    --card-w: clamp(15rem, 34vw, 28rem);
+    --carousel-room: clamp(1rem, 2vw, 1.75rem);
+    --step: calc(360deg / var(--n));
+    /* Distance from the center where neighbours would just touch,
+       times 1.3 so there is air between the cards */
+    --radius: calc(var(--card-w) / 2 / tan(180deg / var(--n)) * 1.3);
+    height: calc(var(--card-w) * .625 + 10rem + var(--carousel-room));
+    perspective: calc(var(--radius) * 2.6);
+    perspective-origin: 50% 0%;
+    overflow: clip;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+}
+
+.event-carousel.is-dragging {
+    cursor: grabbing;
+}
+
+/* The soft colored glow behind the ring takes the front photo's colors */
+.event-carousel .event-ambient {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    width: 70%;
+    height: 80%;
+    z-index: -1;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: blur(70px) saturate(1.5);
+    opacity: .3;
+    transform: translateX(-50%);
+    transition: opacity .5s;
+    pointer-events: none;
+}
+
+.event-carousel .event-ambient.is-swapping {
+    opacity: 0;
+}
+
+/* A lit floor under the ring */
+.event-carousel::after {
+    content: "";
+    position: absolute;
+    inset: auto 10% 0;
+    height: 5rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, var(--color-purple-30), transparent);
+    pointer-events: none;
+}
+
+.event-carousel .event-grid {
+    position: absolute;
+    top: 4.5rem;
+    left: 50%;
+    width: var(--card-w);
+    margin-left: calc(var(--card-w) / -2);
+    transform-style: preserve-3d;
+    translate: 0 0 calc(var(--radius) * -1);
+}
+
+.event-carousel .event-grid li {
+    position: absolute;
+    inset: 0 0 auto;
+    transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius));
+}
+
+/* Card position on the ring and the number of cards (up to 12) */
+.event-carousel .event-grid li:nth-child(1) { --i: 0; }
+.event-carousel .event-grid li:nth-child(2) { --i: 1; }
+.event-carousel .event-grid li:nth-child(3) { --i: 2; }
+.event-carousel .event-grid li:nth-child(4) { --i: 3; }
+.event-carousel .event-grid li:nth-child(5) { --i: 4; }
+.event-carousel .event-grid li:nth-child(6) { --i: 5; }
+.event-carousel .event-grid li:nth-child(7) { --i: 6; }
+.event-carousel .event-grid li:nth-child(8) { --i: 7; }
+.event-carousel .event-grid li:nth-child(9) { --i: 8; }
+.event-carousel .event-grid li:nth-child(10) { --i: 9; }
+.event-carousel .event-grid li:nth-child(11) { --i: 10; }
+.event-carousel .event-grid li:nth-child(12) { --i: 11; }
+.event-carousel .event-grid:has(> li:nth-child(3):last-child) { --n: 3; }
+.event-carousel .event-grid:has(> li:nth-child(4):last-child) { --n: 4; }
+.event-carousel .event-grid:has(> li:nth-child(5):last-child) { --n: 5; }
+.event-carousel .event-grid:has(> li:nth-child(6):last-child) { --n: 6; }
+.event-carousel .event-grid:has(> li:nth-child(7):last-child) { --n: 7; }
+.event-carousel .event-grid:has(> li:nth-child(8):last-child) { --n: 8; }
+.event-carousel .event-grid:has(> li:nth-child(9):last-child) { --n: 9; }
+.event-carousel .event-grid:has(> li:nth-child(10):last-child) { --n: 10; }
+.event-carousel .event-grid:has(> li:nth-child(11):last-child) { --n: 11; }
+.event-carousel .event-grid:has(> li:nth-child(12):last-child) { --n: 12; }
+
+/* Front card: full color, glow and HUD brackets */
+.event-carousel .event-grid li[data-offset="0"] {
+    z-index: 5;
+}
+
+/* Neighbours: darker, clickable to bring them to the front */
+.event-carousel .event-grid li:not([data-offset="0"]) .holo-card {
+    filter: none;
+}
+
+.event-carousel .event-grid li:not([data-offset="0"]) .holo-card::before {
+    opacity: 0;
+}
+
+.event-carousel .event-grid li[data-offset="-1"],
+.event-carousel .event-grid li[data-offset="1"] {
+    cursor: pointer;
+}
+
+.event-carousel .event-grid li[data-offset="-1"] img,
+.event-carousel .event-grid li[data-offset="1"] img {
+    filter: brightness(.5) grayscale(.5);
+}
+
+.event-carousel .event-grid li[data-offset="-1"]:hover img,
+.event-carousel .event-grid li[data-offset="1"]:hover img {
+    filter: brightness(.7) grayscale(.25);
+}
+
+.event-carousel .event-grid li[data-offset="-1"] figcaption,
+.event-carousel .event-grid li[data-offset="1"] figcaption {
+    opacity: .55;
+}
+
+/* The cards behind: very dark, no caption */
+.event-carousel .event-grid li:not([data-offset="0"], [data-offset="-1"], [data-offset="1"]) img {
+    filter: brightness(.22) grayscale(.8);
+}
+
+.event-carousel .event-grid li:not([data-offset="0"], [data-offset="-1"], [data-offset="1"]) figcaption {
+    opacity: 0;
+}
+
+/* Each time a photo reaches the front, the brackets lock on */
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .event-carousel li[data-offset="0"] .holo-card::before {
+        animation: lock-on .5s .45s var(--ease-out) both;
+    }
+}
+
+@media (max-width: 40rem) {
+    .event-carousel {
+        --card-w: min(72vw, 18rem);
+        height: calc(var(--card-w) * .625 + 8rem + var(--carousel-room));
+    }
+
+    .event-carousel .event-grid {
+        top: 3rem;
+    }
+}
+
+/* Controls: arcade arrows around a segmented progress bar */
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.75rem, 3vw, 1.5rem);
+    margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.gallery-controls[hidden] {
+    display: none;
+}
+
+.gallery-progress {
+    display: flex;
+    gap: 4px;
+}
+
+.gallery-progress li {
+    width: clamp(1.25rem, 4vw, 2.25rem);
+    height: 4px;
+    background: var(--color-strong-line);
+    transition: background-color .3s, box-shadow .3s;
+}
+
+.gallery-progress li.is-current {
+    background: var(--color-cyan);
+    box-shadow: 0 0 .6rem var(--color-cyan);
+}
+
+.gallery-position {
+    min-width: 4rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.gallery-position strong {
+    color: var(--color-text);
+}
+
+@media (max-width: 30rem) {
+    .gallery-progress {
+        display: none;
+    }
+}

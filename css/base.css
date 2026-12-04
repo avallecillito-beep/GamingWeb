@@ -1,0 +1,299 @@
+/* =========================================
+   GAMING CLUB — base: fonts, page defaults, buttons,
+   shared section headings and the reduced-motion safety net.
+   The other files in css/ style one section each, in page order.
+   Concept: the page is a game's title screen and main menu.
+   - "▶" always means "selected" (menu, nav, calendar, game picker).
+   - Buttons press down like arcade buttons.
+   - The only motion that plays on its own is the hero's CRT boot.
+   Every color comes from css/themes.css.
+   ========================================= */
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+/* Pixelify Sans (SIL OFL 1.1, see fonts/pixelify-sans-license.txt) */
+@font-face {
+    font-family: "Pixelify Sans";
+    src: url("../fonts/pixelify-sans-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+/* Lets the hero animate the RGB split distance */
+@property --split {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--masthead-height) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3, h4, h5 {
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--color-cyan);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a,
+button,
+label,
+input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--color-purple);
+    color: var(--color-white);
+}
+
+.page-width {
+    width: min(100% - 2 * var(--gutter), var(--page-width));
+    margin-inline: auto;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    z-index: 100;
+    padding: .75rem 1rem;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 700;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+main:focus {
+    outline: none;
+}
+
+/* ---------- Buttons: arcade press ---------- */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: .75rem 1.5rem;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-purple);
+    color: var(--color-white);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 0 var(--color-purple-press);
+    transition: transform .08s ease-out, box-shadow .08s ease-out, background-color .15s;
+}
+
+.button:hover {
+    background: var(--color-purple-hover);
+}
+
+.button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--color-purple-press);
+}
+
+.button-small {
+    min-height: 2.5rem;
+    padding: .45rem 1rem;
+    font-size: var(--step--1);
+    box-shadow: 0 3px 0 var(--color-purple-press);
+}
+
+.button-small:active {
+    transform: translateY(3px);
+}
+
+.button-block {
+    width: 100%;
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-strong-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: border-color .15s, color .15s, transform .08s;
+}
+
+.icon-button:not(:disabled):hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+}
+
+.icon-button:not(:disabled):active {
+    transform: translateY(2px);
+}
+
+.text-button {
+    padding: .25rem 0;
+    border: 0;
+    background: none;
+    color: var(--color-cyan);
+    font-size: var(--step--1);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+}
+
+.text-button:not(:disabled):hover {
+    text-decoration-thickness: 2px;
+}
+
+/* The menu cursor used everywhere something is "selected" */
+.nav-links a:not(.button)::before,
+.game-picker label::before {
+    content: "▶";
+    color: var(--color-cyan);
+    font-size: .7em;
+}
+
+/* ---------- Sections ---------- */
+
+.section-block {
+    padding-top: var(--section-space);
+}
+
+.section-heading {
+    display: grid;
+    gap: .75rem 3rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 48rem) {
+    .section-heading {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: end;
+    }
+}
+
+.section-heading > p {
+    max-width: 36rem;
+    color: var(--color-muted);
+}
+
+.section-title {
+    font-size: var(--step-4);
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

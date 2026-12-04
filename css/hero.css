@@ -1,0 +1,385 @@
+/* ---------- Hero: title screen ---------- */
+
+/* Mobile first: the welcome, then the team photo, stacked.
+   From 56rem up they sit side by side over the retro grid floor. */
+.hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(4rem, 8vw, 6rem);
+    padding-inline: max(var(--gutter), (100% - var(--page-width)) / 2);
+    isolation: isolate;
+    overflow: clip;
+}
+
+@media (min-width: 56rem) {
+    .hero {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        min-height: calc(100svh - var(--masthead-height));
+    }
+}
+
+/* A purple haze where the grid floor meets the horizon */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(70% 45% at 50% 55%, var(--color-purple-30), transparent 70%);
+}
+
+/* .holo-card: a photo framed like a game HUD, shared by the hero
+   photo and the board portraits. Chamfered corners, corner brackets,
+   a cyan glow that follows the cut corners and CRT scanlines on top.
+   initHoloCards in js/holo-cards.js adds the tilt and the glare. */
+.holo-card {
+    position: relative;
+    margin: 0;
+    filter:
+        drop-shadow(0 0 1.75rem var(--color-cyan-30))
+        drop-shadow(0 1.5rem 3rem var(--color-shadow));
+}
+
+.holo-card img {
+    display: block;
+}
+
+.holo-card img,
+.holo-card::after {
+    clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+}
+
+.hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    /* A slightly punchier grade so the photo matches the neon page */
+    filter: contrast(1.08) saturate(1.15);
+}
+
+/* HUD corner brackets: eight thin bars, two per corner, drawn as
+   backgrounds just outside the photo. Cyan on top, magenta below. */
+.holo-card::before {
+    --bracket: clamp(1.5rem, 4vw, 2.5rem);
+    --stroke: 2px;
+    content: "";
+    position: absolute;
+    inset: -.75rem;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--color-cyan) 0 0) left top / var(--bracket) var(--stroke),
+        linear-gradient(var(--color-cyan) 0 0) left top / var(--stroke) var(--bracket),
+        linear-gradient(var(--color-cyan) 0 0) right top / var(--bracket) var(--stroke),
+        linear-gradient(var(--color-cyan) 0 0) right top / var(--stroke) var(--bracket),
+        linear-gradient(var(--color-magenta) 0 0) left bottom / var(--bracket) var(--stroke),
+        linear-gradient(var(--color-magenta) 0 0) left bottom / var(--stroke) var(--bracket),
+        linear-gradient(var(--color-magenta) 0 0) right bottom / var(--bracket) var(--stroke),
+        linear-gradient(var(--color-magenta) 0 0) right bottom / var(--stroke) var(--bracket);
+    background-repeat: no-repeat;
+}
+
+/* Three layers over the photo: scanlines, a glare spot and a
+   cyan-magenta holo shine. The glare and the shine wait off the card;
+   initHoloCards in js/holo-cards.js slides them under the mouse.
+   (With a layer twice the card's size, position 50% puts its center
+   on the card's center and -100% pushes it past the right edge.) */
+.holo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(180deg, transparent 0 2px, var(--color-bg-20) 2px 4px),
+        radial-gradient(circle closest-side, var(--color-glare), transparent 45%),
+        linear-gradient(115deg, transparent 44%, var(--color-cyan-30) 48%, var(--color-magenta-20) 52%, transparent 56%);
+    background-size: auto, 200% 200%, 300% 300%;
+    background-position: 0 0, -100% -100%, -100% -100%;
+    background-repeat: repeat, no-repeat, no-repeat;
+    pointer-events: none;
+}
+
+/* Resting pose on desktop: turned slightly toward the title */
+@media (min-width: 56rem) {
+    .hero-photo {
+        transform: perspective(1400px) rotateY(-10deg);
+    }
+}
+
+/* Retro grid, inspired by Magic UI's RetroGrid. js/retro-grid.js
+   draws it on this canvas (see initRetroGrid). It covers the bottom
+   of the hero; the mask fades it in at the horizon and out at the
+   bottom edge, where it meets the ticker. */
+.retro-grid {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 60%;
+    opacity: .7;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent, var(--color-mask) 45%, var(--color-mask) 70%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-mask) 45%, var(--color-mask) 70%, transparent);
+}
+
+.hero-copy {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    text-align: center;
+}
+
+@media (min-width: 56rem) {
+    .hero-copy {
+        justify-items: start;
+        text-align: start;
+    }
+}
+
+.hero-title {
+    display: grid;
+    gap: .35em;
+    font-weight: 700;
+}
+
+.hero-welcome {
+    color: var(--color-muted);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: -.01em;
+}
+
+/* The club name split into RGB, like a CRT slightly out of convergence.
+   Hover pushes the colors further apart. */
+.hero-name {
+    --split: .035em;
+    display: block;
+    font-size: clamp(3.25rem, 8.5vw, 8.5rem);
+    line-height: .9;
+    letter-spacing: -.055em;
+    text-shadow:
+        calc(var(--split) * -1) 0 var(--color-cyan),
+        var(--split) 0 var(--color-magenta);
+    transition: --split .3s ease-out;
+}
+
+@media (min-width: 56rem) {
+    .hero-name {
+        margin-inline-start: -.04em;
+    }
+}
+
+.hero-title:hover .hero-name {
+    --split: .07em;
+}
+
+.hero-tagline {
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -.01em;
+}
+
+/* The game controller from the first version of the site, under the
+   tagline. It rests turned 25deg and, like the original, spins to
+   -15deg and grows when the mouse is over it. It also floats gently
+   (translate), which does not clash with the spin (rotate, scale). */
+.hero-controller {
+    width: clamp(11rem, 22vw, 17rem);
+    height: auto;
+    margin-top: .75rem;
+    rotate: 25deg;
+    filter: drop-shadow(0 0 1.25rem var(--color-cyan-30));
+    transition: rotate .3s ease, scale .3s ease, filter .3s ease;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.hero-controller:hover {
+    rotate: -15deg;
+    scale: 1.1;
+    filter: drop-shadow(0 0 1.9rem var(--color-cyan)) drop-shadow(0 0 2.5rem var(--color-purple-50));
+}
+
+@keyframes controller-float {
+    50% { translate: 0 -.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .hero-controller {
+        animation: controller-float 4.5s ease-in-out infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-controller {
+        transition: none;
+    }
+}
+
+/* Boot sequence: the screen powers on, the name types in and converges.
+   Then only the grid floor and the ticker keep moving (both can be paused). */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-photo img {
+        animation: crt-on .8s .3s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    /* Scanlines and glare wait for the photo to switch on */
+    .hero-photo::after {
+        animation: blink-in .2s .6s steps(1, end) both;
+    }
+
+    /* The brackets close in on the team once the photo is on */
+    .hero-photo::before {
+        animation: lock-on .5s .9s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .hero-welcome {
+        animation: blink-in .3s .25s steps(2, end) both;
+    }
+
+    .hero-name {
+        animation:
+            type-in .55s .4s steps(13, end) both,
+            converge 1s .6s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .hero-tagline {
+        animation: blink-in .3s 1s steps(2, end) both;
+    }
+}
+
+@keyframes crt-on {
+    0% { clip-path: inset(49.5% 0 49.5% 0); opacity: 0; }
+    35% { clip-path: inset(49.5% 0 49.5% 0); opacity: 1; }
+    100% { clip-path: inset(0); }
+}
+
+@keyframes type-in {
+    from { clip-path: inset(-25% 100% -25% 0); }
+    to { clip-path: inset(-25% -10% -25% 0); }
+}
+
+@keyframes converge {
+    from { --split: .25em; }
+    to { --split: .035em; }
+}
+
+@keyframes lock-on {
+    from { scale: 1.12; opacity: 0; }
+    40% { opacity: 1; }
+    to { scale: 1; opacity: 1; }
+}
+
+@keyframes blink-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------- Game ticker ---------- */
+
+.ticker-band {
+    display: flex;
+    align-items: center;
+    border-block: 1px solid var(--color-line);
+    background: var(--color-bg-deep);
+}
+
+.ticker {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    padding-block: 1.1rem;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, var(--color-mask) 8%, var(--color-mask) 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-mask) 8%, var(--color-mask) 92%, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+.ticker-track li {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    color: var(--color-muted);
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+}
+
+.ticker-track li::after {
+    content: "▶";
+    color: var(--color-cyan);
+    font-size: .55em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ticker-track {
+        animation: marquee 40s linear infinite;
+    }
+
+    .ticker:hover .ticker-track {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker {
+        flex-wrap: wrap;
+        justify-content: center;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    .ticker-track[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+@keyframes marquee {
+    to { transform: translateX(-100%); }
+}
+
+.motion-toggle {
+    flex-shrink: 0;
+    align-self: stretch;
+    padding-inline: 1.25rem;
+    border: 0;
+    border-left: 1px solid var(--color-line);
+    background: none;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    white-space: nowrap;
+    transition: color .12s;
+}
+
+.motion-toggle:hover {
+    color: var(--color-text);
+}
+
+.motion-toggle[aria-pressed="true"] {
+    color: var(--color-cyan);
+}
+
+.motion-toggle[hidden] {
+    display: none;
+}
+
+@media (width < 56rem) {
+    .motion-toggle {
+        display: none;
+    }
+}
+
+/* "Pause animations" freezes the ticker here; the canvas grid
+   checks the same class in js/retro-grid.js */
+.motion-paused .ticker-track {
+    animation-play-state: paused;
+}

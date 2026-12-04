@@ -1,0 +1,215 @@
+/* ---------- Payments leaderboard ---------- */
+
+/* Payments: the LED board sits beside the score table on wide screens
+   and above it on phones */
+.payments-block {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    align-items: start;
+}
+
+.payments-block > .section-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+@media (min-width: 56rem) {
+    .payments-block {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: stretch;
+    }
+}
+
+/* LED board: same CRT screen as the table, the dots are drawn by
+   js/led-board.js (see showScoreScenes) */
+.score-matrix {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    gap: .75rem;
+    margin: 0;
+    padding: clamp(.75rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--color-cyan-30);
+    background:
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 50% 45%, var(--color-purple-12), transparent 70%),
+        var(--color-bg-deep);
+    box-shadow:
+        inset 0 2px 0 var(--color-magenta),
+        inset 0 0 4rem var(--color-shadow),
+        0 0 2.5rem -.75rem var(--color-purple-30);
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+
+.score-matrix[hidden] {
+    display: none;
+}
+
+.score-matrix canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(10rem, 20vw, 15rem);
+    filter: drop-shadow(0 0 4px var(--color-cyan-30));
+    touch-action: pan-y;
+}
+
+.score-matrix figcaption {
+    min-height: 1.5em;
+    color: var(--color-text);
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Scene buttons: each is a 24px-tall target with a thin bar inside */
+.score-scenes {
+    display: flex;
+    justify-content: center;
+    gap: .25rem;
+}
+
+.score-scenes button {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.score-scenes button::before {
+    content: "";
+    width: .9rem;
+    height: 4px;
+    background: var(--color-strong-line);
+    transition: width .3s var(--ease-out), background-color .3s, box-shadow .3s;
+}
+
+.score-scenes button:hover::before {
+    background: var(--color-muted);
+}
+
+.score-scenes button[aria-pressed="true"]::before {
+    width: 1.75rem;
+    background: var(--color-cyan);
+    box-shadow: 0 0 .6rem var(--color-cyan);
+}
+
+/* Arcade high-score screen: the table itself is the CRT, with
+   scanlines, a soft glow in the middle and a dark vignette at the edges.
+   border-collapse: separate lets the table take padding. */
+.payments-table {
+    width: 100%;
+    padding: clamp(.75rem, 3vw, 2rem) clamp(.75rem, 3.5vw, 2.5rem);
+    border: 1px solid var(--color-cyan-30);
+    border-collapse: separate;
+    border-spacing: 0;
+    background:
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 50% 40%, var(--color-cyan-12), transparent 70%),
+        var(--color-bg-deep);
+    box-shadow:
+        inset 0 2px 0 var(--color-cyan),
+        inset 0 0 4rem var(--color-shadow),
+        0 0 2.5rem -.75rem var(--color-cyan-30);
+    clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+    font-variant-numeric: tabular-nums;
+}
+
+.payments-table th {
+    padding: 0 1rem .75rem 0;
+    border-bottom: 1px solid var(--color-cyan-30);
+    color: var(--color-cyan);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-align: left;
+}
+
+.payments-table td {
+    padding: .8rem 1rem .8rem 0;
+    border-bottom: 1px dashed var(--color-line);
+}
+
+.payments-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.payments-table th:last-child,
+.payments-table td:last-child {
+    padding-right: 0;
+    text-align: right;
+}
+
+.payments-table td:first-child {
+    width: 4.5rem;
+}
+
+/* Rank: a small glowing screen; the colour is set per place with --rank */
+.rank-badge {
+    --rank: var(--color-muted);
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.1rem;
+    border: 1px solid var(--color-strong-line);
+    background: var(--color-bg);
+    clip-path: polygon(0 0, calc(100% - .45rem) 0, 100% .45rem, 100% 100%, .45rem 100%, 0 calc(100% - .45rem));
+    color: var(--rank);
+    font-weight: 700;
+    text-shadow: 0 0 .6rem var(--rank);
+}
+
+.payments-table tbody tr:nth-child(1) { --rank: var(--color-gold); }
+.payments-table tbody tr:nth-child(2) { --rank: var(--color-cyan); }
+.payments-table tbody tr:nth-child(3) { --rank: var(--color-purple-soft); }
+
+.payments-table tbody tr:nth-child(-n + 3) .rank-badge {
+    --rank: inherit;
+    border-color: var(--rank);
+}
+
+.payments-table td:nth-child(2) {
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+}
+
+/* The top three names glow in their place colour */
+.payments-table tbody tr:nth-child(-n + 3) td:nth-child(2) {
+    color: var(--rank);
+    text-shadow: 0 0 .9rem var(--rank);
+}
+
+.payments-table td:last-child {
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+
+.payments-table tbody tr:not(.no-payments):hover td {
+    background: var(--color-cyan-12);
+}
+
+/* Rows type in one after another, the first time the screen is seen */
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .payments-table:not(.is-on) tbody tr:not(.no-payments) {
+        opacity: 0;
+    }
+
+    :root:not(.motion-paused) .payments-table.is-on tbody tr:not(.no-payments) td {
+        animation: type-in .45s steps(10) both;
+    }
+
+    :root:not(.motion-paused) .payments-table.is-on tbody tr:nth-child(2) td { animation-delay: .15s; }
+    :root:not(.motion-paused) .payments-table.is-on tbody tr:nth-child(3) td { animation-delay: .3s; }
+    :root:not(.motion-paused) .payments-table.is-on tbody tr:nth-child(4) td { animation-delay: .45s; }
+    :root:not(.motion-paused) .payments-table.is-on tbody tr:nth-child(n + 5) td { animation-delay: .6s; }
+}
+
+.payments-table .no-payments td {
+    padding: 1.5rem 0;
+    color: var(--color-muted);
+    text-align: left;
+}
