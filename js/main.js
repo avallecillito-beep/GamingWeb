@@ -19,6 +19,14 @@ import { initMotionToggle } from './motion-toggle.js';
 
 const PAYMENTS_REFRESH_MS = 5 * 60 * 1000;
 
+// activities.json is edited by hand, so check each event before using it:
+// `start` must be text and a real date, or the event is skipped (one typo
+// should not break the whole calendar and outreach section)
+function hasValidStart(activity) {
+    return typeof activity.start === 'string'
+        && !Number.isNaN(new Date(activity.start).getTime());
+}
+
 // Tells the CSS that JavaScript is running (styles for enhanced widgets)
 document.documentElement.classList.add('js');
 
@@ -38,7 +46,11 @@ function loadContent() {
     });
 
     loadJSON('data/activities.json').then(items => {
-        const activities = sortByDate(items);
+        const valid = items.filter(hasValidStart);
+        if (valid.length < items.length) {
+            console.warn(`Skipped ${items.length - valid.length} activity(ies) with an invalid "start" date.`);
+        }
+        const activities = sortByDate(valid);
         initCalendar(activities);
         renderOutreach(activities);
     }).catch(error => {

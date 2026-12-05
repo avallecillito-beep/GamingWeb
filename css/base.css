@@ -158,6 +158,9 @@ button:disabled {
     transform: none;
 }
 
+/* <main> gets focus only from the skip link (tabindex="-1"), never from Tab.
+   An outline around the whole page would look broken, and the skip link
+   itself already shows a visible focus style, so no outline is needed here. */
 main:focus {
     outline: none;
 }

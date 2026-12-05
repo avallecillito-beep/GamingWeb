@@ -1,193 +1,212 @@
 # Security Audit: Red-Team Pass (Gaming Club's Hub)
 
 **Course requirement:** COP2830 Final Project Specification, section 4.0 (Adversarial AI Red-Team Security Audit)
-**Date:** December 3, 2026
 **Auditor:** Claude (AI red-team agent), at the request of Fernando Arguello
-**Target:** `index.html`, `js/*.js`, `css/*.css`, `data/*.json` as they were in the project folder on Dec 3, 2026
-**Method:** static code scan, plus live attacks in headless Google Chrome against a **local copy** of the site. Google endpoints (Sheet CSV and Apps Script) were simulated, so no request reached the real Sheet or script.
+**First pass:** December 3, 2026 · **Rerun (this report):** December 4, 2026 · **Fixes verified:** December 4, 2026 · **Apps Script review:** December 4, 2026
+**Target:** the project folder as of Dec 4, 2026: `index.html`, `css/` (11 files), `js/` (16 ES modules), `data/*.json`, `images/flyers/`
+**Method:** static scan of every file; a code review of the Google Apps Script (`doPost`), run against 16 attack cases with a simulated Sheet; then 26 live tests (all passing after the fixes) in headless Google Chrome (time zone America/Managua) against a **local copy** of the site. The Google endpoints (Sheet CSV and Apps Script) were simulated, so no request reached the real Sheet or script.
 
 ---
 
 ## 1. Summary
 
-| Area (spec 4.0) | Result |
-|---|---|
-| Client-side script injection (DOM XSS) | **Passed.** 0 of 14 payloads executed. |
-| Unsafe sink methods | **Passed.** No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, inline handlers, `javascript:` or inline styles anywhere. |
-| Content Security Policy | **Passed.** The policy blocked every injected inline script, inline handler, external script and external image. A normal page load produces 0 violations. |
-| Form bypass | **Partly open.** Client-side checks can be skipped (as expected). Server-side validation in the Apps Script was **not tested**: see section 5. |
-| Unencrypted local data leakage | **Passed.** Nothing is written to `localStorage`, `sessionStorage` or cookies. |
-
-**Findings:** 0 critical, 0 high, 1 medium, 4 low, 3 informational.
-
----
-
-## 2. Static scan
-
-Searched every file in `js/` and `index.html`.
-
-| Check | Result |
-|---|---|
-| `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `createContextualFragment`, `srcdoc`, `setAttribute(` | None found |
-| `eval(`, `new Function`, `setTimeout("string")`, `setInterval("string")` | None found |
-| Inline handlers (`on*=`), `javascript:` URLs, `style=""`, `<style>` | None found |
-| `element.style` set from JS | None found |
-| `localStorage`, `sessionStorage`, `document.cookie`, `indexedDB` | None found |
-| `'use strict'` in every script | 4 of 5. **Missing in `js/registration.js`** (finding F3) |
-| External hosts | Only Google (`docs.google.com`, `script.google.com`, `*.googleusercontent.com`) and the Instagram link. No CDNs, fonts or third-party scripts. |
-| `target="_blank"` links | All have `rel="noopener noreferrer"` (HTML and JS-built) |
-| CSP placement | The `<meta>` tag is the first element after `charset`, before any script or stylesheet, so it applies to everything. |
-
----
-
-## 3. Live attack tests
-
-Each test loaded the site in headless Chrome with a trap: any payload that ran would set `window.__xss`. A CSP violation listener recorded everything the browser blocked.
-
-### 3.1 Poisoned JSON (`members.json`, `activities.json`)
-
-| Payload | Where | Result |
+| Area (spec 4.0) | Dec 3 | Dec 4 rerun |
 |---|---|---|
-| `<img src=x onerror="...">` | member `name` | Shown as text, did not run |
-| `"><script>...</script>` | member `position` | Shown as text, did not run |
-| `<svg onload="...">` | game `gname` | Shown as text, did not run |
-| `javascript:...` | game `source` | Link dropped by `safeHttpsUrl()`, shown as plain text |
-| `data:text/html,<script>...` | game `source` | Link dropped |
-| `http://insecure.example/` | game `source` | Link dropped (only `https:` allowed) |
-| `javascript:...` | `instagram` | Link dropped, no `href` set |
-| `https://evil.example/track.png` | `photo` | Blocked by CSP `img-src 'self'` |
-| `javascript:...` | `photo` | Blocked by CSP `img-src 'self'` |
-| `<img src=x onerror="...">` | activity `title` (calendar panel) | Shown as text, did not run |
-| `<script>...</script>` | activity `location` (calendar panel) | Shown as text, did not run |
-| `"activity today"` | activity `category` | **Calendar crashed and the payments table never loaded** (finding F2) |
+| Client-side script injection (DOM XSS) | Passed | **Passed.** 0 of 20 payloads ran (JSON, CSV, flyer fields, server replies). |
+| Unsafe sink methods | Passed | **Passed.** None in any of the 16 modules or the HTML. |
+| Content Security Policy | Passed | **Passed.** Blocks inline and external scripts, inline handlers, and now also confirmed for inline and external styles. 0 violations on a normal load. |
+| Form bypass | Partly open | **Mostly closed.** Client checks can still be skipped (expected), but the Apps Script now rejects empty names, bad emails and games not on the list, and stores formula-like values as text. Still missing: length limits, a duplicate check and spam throttling (F11, F12). |
+| Unencrypted local data leakage | Passed | **Passed.** Storage empty before and after interaction; no `console.log` output. |
 
-### 3.2 Poisoned payments CSV
+**Findings open now:** 0 critical, 0 high, 0 medium, **2 low** (F11, F12), **2 informational** (F13, F14).
+**Fixed:** F1, F2, F3, F4, F5, F6, F9. **Accepted:** F7, F8, F10.
 
+---
+
+## 2. What changed in the code (security-relevant)
+
+| Change | Effect |
+|---|---|
+| Scripts are now **ES modules** (`<script type="module" src="js/main.js">`, everything else imported) | Modules always run in strict mode and are deferred. This fixes F3 without writing `'use strict'`. No globals are shared between files. |
+| `calendar.js` checks `category` against a `CATEGORY_LABELS` map before using it as a class | Fixes F2 (crash and class injection). |
+| `main.js` loads members, activities and payments in **separate** promise chains, each with its own error message | One broken data source no longer takes down the others (part of F2). |
+| New `safeImagePath()` in `helpers.js` (only `images/<name>.(avif|jpg|jpeg|png|webp)`) | Fixes F4. |
+| New `csv.js` (RFC 4180 reader) | Fixes F5: quoted commas and escaped quotes are read correctly. |
+| `console.log` calls removed | Fixes F6. |
+| New: flyer pop-up reads a `flyer` filename from `activities.json` | Validated by `hasFlyer()`: lowercase filename only, no folders, no URL. Tested, see 3.2. |
+| New: self-hosted fonts in `fonts/` | Allowed by `default-src 'self'`; no outside font host needed. |
+
+---
+
+## 3. Live attack tests (Dec 4)
+
+### 3.1 Poisoned `members.json`
 | Payload | Result |
 |---|---|
-| `<img src=x onerror="...">` as a gamertag | Shown as text, did not run |
-| `<script>...</script>` as a gamertag | Shown as text, did not run |
-| `=HYPERLINK("https://evil.example")` | Shown as text on the site (no effect in the browser) |
-| `"Comma, Name"` (quoted comma) | **Row silently dropped** (finding F5) |
-| Row with no date | Dropped by the date regex, as intended |
+| `<img src=x onerror=...>` in `name`, `"><script>` in `position`, `<svg onload>` in `gname` | Shown as text, nothing ran |
+| `javascript:`, `data:` and `http:` links in `source` and `instagram` | Dropped; only `https:` links rendered |
+| `https://evil.example/track.png`, `images/../../evil.png`, `javascript:...` as `photo` | **Rejected by `safeImagePath()` in code** (no `src` set at all). On Dec 3 only the CSP stopped these. |
+| `https://evil.example/"><img onerror>` as `instagram` | Becomes a harmless encoded `https:` URL; no element created |
 
-### 3.3 CSP enforcement
-
-With the real data loaded, three attacks were injected into the live page:
-
-| Attack | Browser result |
+### 3.2 Poisoned `activities.json`
+| Payload | Result |
 |---|---|
-| New `<script>` element with inline code | Blocked (`script-src-elem`) |
-| `<img onerror="...">` inline handler | Blocked (`script-src-attr`) |
-| `<script src="https://evil.example/x.js">` | Blocked (`script-src-elem`) |
+| `<img onerror>` in `title`, `<script>` in `location` | Text only, in the schedule list and the countdown card |
+| `category: "activity today next-up"` | Ignored. No crash, no injected classes (was F2) |
+| `flyer: "../../evil.svg"` and `flyer: "https://evil.example/f.png"` | No "View flyer" button created |
+| `flyerAlt: "\" onerror=\"..."` | Set as the `alt` value only; no handler created |
+| `start: 20261220` (a number, not a string) | Before the fix: activities and outreach showed "could not load" (F9). **After the fix: the bad event is skipped, the valid events still show, and a `console.warn` says how many were skipped.** |
 
-Baseline load with real data: **0 CSP violations**, so the policy does not break any feature.
+### 3.3 Poisoned payments CSV
+`<img onerror>`, `<script>` and `=HYPERLINK(...)` gamertags render as text in the table and in the LED board captions. `"Comma, Name"` and `"The ""Pro"""` are now read correctly (F5 fixed).
 
-### 3.4 Registration handler
+### 3.4 CSP
+Injected into the live page: inline `<script>`, `onerror=` handler, external script, inline `<style>`, external stylesheet. **All 5 blocked.**
 
+### 3.5 Registration
 | Test | Result |
 |---|---|
-| Server reply contains HTML and an `onerror` payload | Page shows only our fixed text. The reply is never inserted into the page. |
-| Server returns error 500 with an HTML body | Page shows our fixed error message. The button is re-enabled. |
-| `required` removed, email type changed, a fake `<select>` option added in DevTools | Form submitted `username==1+1`, `email=not-an-email`, `game==HYPERLINK(...)`. **Client checks are bypassable** (expected; finding F1) |
+| Server reply containing HTML and `onerror` | Page shows only the fixed success text |
+| Server error 500 | Fixed error message, button re-enabled |
+| DevTools: `required` removed, radio value changed to `=HYPERLINK(...)`, email type changed, name `=1+1` | Sent to the endpoint. **Client checks are bypassable** (expected; F1) |
 
-### 3.5 Local data leakage
+### 3.6 Google Apps Script (`doPost`), code review
+The script was copied into Node.js with a fake `SpreadsheetApp` and run against the same attacks Postman or curl could send. No real Sheet was touched.
 
-After a full load and interaction: `localStorage` 0 keys, `sessionStorage` 0 keys, cookies empty. The page only logs public data (activities, member names, a count) to the console.
+| # | Request | Reply | Saved to the Sheet? |
+|---|---|---|---|
+| 1 | Empty name, email and game | `Error: Username is missing.` | No ✅ |
+| 2 | Name of only spaces / missing parameters | `Error: Username is missing.` | No ✅ |
+| 3 | `email=not-an-email` | `Error: Invalid email address.` | No ✅ |
+| 4 | `game=Fortnite`, or `"Valorant "` with a space | `Error: Invalid game. Received: …` | No ✅ |
+| 5 | `username==1+1` | Success | Yes, as `'=1+1` (stored as text) ✅ |
+| 6 | `username=@SUM(A1)`, `email==x@y.co`, name with a leading tab + `=` | Success | Yes, all with a leading `'` ✅ |
+| 7 | `<img src=x onerror=…>` as name | Success | Yes, as plain text (Sheets never runs HTML) ✅ |
+| 8 | Valid registration | Success | Yes ✅ |
+| 9 | 5,000-character name | Success | **Yes** ⚠️ (F11) |
+| 10 | 4,000-character email | Success | **Yes** ⚠️ (F11) |
+| 11 | Same valid registration again | Success | **Yes, a second row** ⚠️ (F12) |
+| 12 | `game=<script>alert(1)</script>` | `Error: Invalid game. Received: <script>…` | No, but the input is echoed back (F13) |
+
+The success reply starts with `Registration successful!`, which is exactly what `registration.js` checks for, so the website and the script agree.
+
+### 3.7 Extra checks (spec 6.0 rubric)
+| Check | Result |
+|---|---|
+| Horizontal scroll at 375 / 768 / 1440 px | None at any width |
+| `prefers-reduced-motion: reduce` | 0 infinite animations running |
+| `localStorage` / `sessionStorage` / cookies after clicking calendar and board | Empty |
 
 ---
 
 ## 4. Findings
 
-### F1. Medium: server-side form validation is unverified
-**What:** Anyone can POST directly to the Apps Script URL (it is public in `index.html`) with Postman, curl or DevTools and skip all browser checks. That is normal for a static site, so the Apps Script is the only real validation layer. Its code is not in the repository and was not tested.
-**Risk:** spam rows, empty or fake registrations, games that are not offered, and **formula injection**: a value such as `=HYPERLINK(...)` or `=IMPORTXML(...)` written into Google Sheets can run as a formula when an officer opens the sheet.
-**Fix (in the Apps Script):**
-1. Reject the request if `username`, `email` or `game` is missing or empty.
-2. Check the email with a simple pattern and limit each field's length (for example 60 characters for the name, 100 for the email).
-3. Accept only `Valorant`, `League of Legends`, `Smash Bros`, `Pokemon Champions`.
-4. If a value starts with `=`, `+`, `-` or `@`, put a `'` in front before writing it, so Sheets stores it as text.
-5. Optional: reject a duplicate email and game pair.
-6. Reply with "Registration successful!" only after all checks pass.
-**Verify:** run the tests in section 5.
-
-### F2. Low: one malformed `category` value breaks the calendar and the payments
-**What:** `calendar.js` line 45 calls `bcell.classList.add(dayActivities[0].category)`. If a category contains a space (for example `"activity today"`), `classList.add` throws an error. Because `functions.js` runs everything inside one `try` block, the error also stops `loadPayments()`, so the payments table stays empty.
-**Also:** any category value becomes a CSS class, so a value like `today` or `cal-day` would change how the day looks. A `start` value that is not a string would crash the details panel on click (`activity.start.endsWith`).
-**Fix:** before using a category, check it against an allow-list (`activity`, `outreach`, `closed`) and skip it otherwise. Check that `start` is a string. In `functions.js`, give the calendar and the payments their own `try`/`catch`, so one failure cannot take down the other.
-
-### F3. Low: `registration.js` is not in strict mode
-**What:** the other four scripts start with `'use strict';`. This one doesn't. The spec and `CLAUDE.md` require it.
-**Fix:** add `'use strict';` as the first line.
-
-### F4. Low: photo paths are not validated in code
-**What:** `buildMemberCard` assigns `member.photo` to `img.src` without checking it. An external tracking image or a `javascript:` value was stopped **only** by the CSP.
-**Fix:** accept the path only if it starts with `./images/` and otherwise skip the image (or use a default one). This adds defense in depth, so the code is safe even if the CSP is changed later.
-
-### F5. Low: CSV parser drops rows with quoted commas
-**What:** `parsePayments` uses `line.split(',')`. A gamertag such as `"Comma, Name"` is split in two, fails the date check and disappears without any message. This is a data-integrity issue, not an injection risk.
-**Fix:** handle quoted fields, or keep the published tab simple and tell officers that gamertags must not contain commas. At minimum, count skipped rows with `console.warn`.
-
-### F6. Informational: `console.log` in production
-`functions.js` logs the activities, the members and the outreach count. None of it is private, but production code should not log data. Remove the logs or keep them only while developing.
-
-### F7. Informational: no clickjacking protection
-`frame-ancestors` cannot be set in a `<meta>` CSP, and GitHub Pages cannot send custom headers. Another site could load the page inside an `<iframe>`. Impact is low, because the page has no account or payment actions. This is a known limitation of the hosting choice.
-
-### F8. Informational: the Apps Script URL is public
-This is unavoidable on a static site, since the browser needs the URL. It is not a secret, which is why F1 matters.
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F1 | Medium | The Apps Script is the only real validation layer and was unverified. Anyone can POST directly (Postman, curl, DevTools). Risks: spam, invalid games, formula injection in Sheets. | **Fixed** (code review, 3.6): required name, email pattern, game allow-list and formula neutralization are in place. What remains is split into F11 to F13. |
+| F2 | Low | Malformed `category` crashed the calendar and the payments. | **Fixed** (allow-list + separate loading chains) |
+| F3 | Low | `registration.js` not in strict mode. | **Fixed** (ES modules are strict) |
+| F4 | Low | Photo paths not validated in code. | **Fixed** (`safeImagePath`) |
+| F5 | Low | CSV parser dropped quoted commas. | **Fixed** (`csv.js`) |
+| F6 | Info | `console.log` in production. | **Fixed** |
+| F7 | Info | No clickjacking protection (`frame-ancestors` can't be set in a meta CSP; GitHub Pages sends no headers). | Accepted (hosting limitation) |
+| F8 | Info | The Apps Script URL is public. | Accepted (by design) |
+| F9 | Low (new) | `isAllDay()` calls `activity.start.endsWith(...)`. If `start` is not a string, it throws, and because `initCalendar` and `renderOutreach` share one `.then`, both sections show "could not load". No security impact; only the team edits the file. | **Fixed.** `main.js` now filters activities with `hasValidStart()` (text and a real date) before sorting. Retested: passes. |
+| F10 | Info (new) | `main:focus { outline: none; }` in `base.css`. It is the standard pattern for the skip-link target (`tabindex="-1"`), but `CLAUDE.md` says never use `outline: none` without a replacement. | **Accepted and documented.** A comment in `base.css` explains why: `<main>` is focused only by the skip link, which has its own visible focus style. |
+| F11 | Low (new) | The Apps Script has no length limits. A 5,000-character name or a 4,000-character email is saved. Someone could fill the Sheet with huge rows. | **Open.** Reject names over 60 and emails over 100 characters (section 7). |
+| F12 | Low (new) | No duplicate check and no throttling. The same registration can be sent many times, and a script could flood the Sheet with valid-looking rows. Apps Script does not see the sender's IP, so per-person rate limiting is not possible. | **Open.** Reject a repeated email + game pair, using `LockService` so two identical requests can't both pass (section 7). For heavy abuse, redeploy the script with a new URL. |
+| F13 | Info (new) | The invalid-game error echoes the input (`Received: <script>…`). It is returned as `text/plain` and the website never displays the server's reply, so it can't run, but echoing input back is a bad habit. | **Open.** Return `Error: Invalid game.` without the input. |
+| F14 | Info (new) | The Apps Script code is not in the repository, so it has no version history and reviewers can't see it. | **Open.** Add it as `apps-script/Code.gs` (documentation only, not loaded by the site). The Sheet ID isn't a password (the Sheet stays private), but it's cleaner to read it from **Script Properties** than to publish it. |
 
 ---
 
-## 5. Tests to run yourselves (form bypass against the real Apps Script)
+## 5. Confirm the deployed script (optional, writes real rows)
 
-I did not send requests to the live Apps Script, because each one would write a real row into the club's Sheet. Run these yourselves, then delete the test rows.
-
-Use Postman (POST, Body: `x-www-form-urlencoded`) or the curl commands below. Replace `URL` with the `action` URL from `index.html`.
+Section 3.6 tested the code you shared. To confirm the **deployed** version is the same code, run these against the real URL (the `action` in `index.html`), then delete the test rows. Expected results are for the current code.
 
 ```bash
-# 1. Empty fields: should be rejected
-curl -L -X POST "URL" -d "username=&email=&game="
-
-# 2. Bad email: should be rejected
-curl -L -X POST "URL" -d "username=Test&email=not-an-email&game=Valorant"
-
-# 3. Game not in the list: should be rejected
-curl -L -X POST "URL" -d "username=Test&email=t@example.com&game=Fortnite"
-
-# 4. Formula injection: should be rejected, or stored as text with a leading '
-curl -L -X POST "URL" -d "username==1%2B1&email=t@example.com&game=Valorant"
-
-# 5. Oversized value (5,000 characters): should be rejected
-curl -L -X POST "URL" --data-urlencode "username=$(printf 'A%.0s' {1..5000})" -d "email=t@example.com&game=Valorant"
-
-# 6. Valid request: should succeed
-curl -L -X POST "URL" -d "username=Test&email=t@example.com&game=Valorant"
+curl -L -X POST "URL" -d "username=&email=&game="                                   # 1. Error: Username is missing.
+curl -L -X POST "URL" -d "username=Test&email=not-an-email&game=Valorant"           # 2. Error: Invalid email address.
+curl -L -X POST "URL" -d "username=Test&email=t@example.com&game=Fortnite"          # 3. Error: Invalid game.
+curl -L -X POST "URL" -d "username==1%2B1&email=t@example.com&game=Valorant"        # 4. Success, saved as '=1+1
+curl -L -X POST "URL" --data-urlencode "username=$(printf 'A%.0s' {1..5000})" -d "email=t@example.com&game=Valorant"   # 5. Success today (F11); Error after section 7
+curl -L -X POST "URL" -d "username=Test&email=t@example.com&game=Valorant"          # 6. Success; a second run: duplicate today (F12), Error after section 7
 ```
 
-Record what each one returned and what appeared in the Sheet. If tests 1 to 5 succeed, finding F1 is confirmed and the Apps Script fixes are needed.
+Remember that the Apps Script only uses new code after **Deploy → Manage deployments → Edit → New version**. Saving the file is not enough.
 
 ---
 
-## 6. Status and next steps
+## 6. What works well (for the defense)
 
-| ID | Severity | Status |
-|---|---|---|
-| F1 | Medium | Open: needs Apps Script validation and the section 5 tests |
-| F2 | Low | Open |
-| F3 | Low | Open (one-line fix) |
-| F4 | Low | Open |
-| F5 | Low | Open |
-| F6 | Info | Open |
-| F7 | Info | Accepted (hosting limitation) |
-| F8 | Info | Accepted (by design) |
+- All data from JSON, CSV and the server is rendered with `textContent` via `el()`. The SVG icon is built with `createElementNS`, never an HTML string.
+- Three validators guard every data value that becomes a URL: `safeHttpsUrl()` (links), `safeImagePath()` (photos), `hasFlyer()` (flyers).
+- Strict CSP with no `'unsafe-inline'`; even injected `<style>` is blocked.
+- Each data source fails on its own with a clear message.
+- Nothing stored in the browser, nothing logged.
+- Defense in depth on the form: HTML checks for the user, then the Apps Script validates again on the server (required name, email pattern, game allow-list) and neutralizes formula injection before writing to Sheets.
 
-After the fixes, rerun the static scan and section 3 tests, then update the Status column and add the date of the rerun.
+---
 
-## 7. What already works well (for the defense)
+## 7. Recommended Apps Script changes (F11, F12, F13)
 
-- Every dynamic value is rendered with `textContent` through the `el()` helper. No HTML string is ever built from data.
-- `safeHttpsUrl()` blocks `javascript:`, `data:` and `http:` links from data files.
-- The CSP blocks inline and external scripts and images, and the site has no inline code that would need `'unsafe-inline'`.
-- The registration message never shows the server's reply. It always shows our own fixed text.
-- Nothing is stored in the browser.
+A tested version of `doPost` with the three fixes. It was run against the same cases as 3.6: a 5,000-character name, a 4,000-character email, a duplicate (also with different upper/lower case) and `<script>` as the game are all rejected; a valid registration and the same email for a different game are accepted.
+
+```javascript
+const SHEET_ID = "...";  // keep your current ID (or read it from Script Properties)
+const ALLOWED_GAMES = ["Valorant", "League of Legends", "Smash Bros", "Pokemon Champions"];
+const MAX_NAME = 60;
+const MAX_EMAIL = 100;
+
+// Spreadsheet formula injection: a value starting with = + - @ is stored as text
+const safeText = value => /^[=+\-@]/.test(value) ? "'" + value : value;
+
+function reply(text) {
+    return ContentService.createTextOutput(text);
+}
+
+function doPost(e) {
+    const name = (e.parameter.username || "").trim();
+    const email = (e.parameter.email || "").trim().toLowerCase();
+    const game = e.parameter.game || "";
+
+    if (!name || name.length > MAX_NAME) {                      // F11
+        return reply("Error: Name is missing or too long.");
+    }
+    if (email.length > MAX_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {   // F11
+        return reply("Error: Invalid email address.");
+    }
+    if (!ALLOWED_GAMES.includes(game)) {
+        return reply("Error: Invalid game.");                     // F13: no echo
+    }
+
+    // F12: one request at a time, so two identical submissions can't both pass the duplicate check
+    const lock = LockService.getScriptLock();
+    if (!lock.tryLock(10000)) {
+        return reply("Error: Server busy, try again.");
+    }
+    try {
+        const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("Registrations");
+        // Columns: Date, Name, Email, Game. Same email + same game = already registered
+        const duplicate = sheet.getDataRange().getValues()
+            .some(row => String(row[2]).toLowerCase() === safeText(email) && row[3] === game);
+        if (duplicate) {
+            return reply("Error: Already registered for this game.");
+        }
+        sheet.appendRow([new Date(), safeText(name), safeText(email), game]);
+    } finally {
+        lock.releaseLock();
+    }
+    return reply("Registration successful! Thank you for registering.");
+}
+```
+
+What each change does:
+- **Length limits (F11):** `name.length > MAX_NAME` and `email.length > MAX_EMAIL` stop giant rows.
+- **Lowercase email (F12):** `T@Example.com` and `t@example.com` count as the same person.
+- **`LockService` (F12):** makes requests wait their turn. Without it, two identical requests arriving at the same moment could both see "no duplicate" and both be saved.
+- **Duplicate check (F12):** reads the rows and rejects the same email + game pair. Fine for a club-sized Sheet.
+- **No echo (F13):** the error no longer repeats what the attacker sent.
+- **`finally`:** the lock is always released, even if writing to the Sheet fails.
+
+The website needs no change: every error reply still starts with `Error:`, so `registration.js` shows its fixed error message.
