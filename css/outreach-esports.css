@@ -1,0 +1,688 @@
+/* ---------- Outreach and ESports ---------- */
+
+.join-row {
+    display: grid;
+    gap: 3rem;
+}
+
+@media (min-width: 60rem) {
+    .join-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        align-items: start;
+    }
+}
+
+.outreach-panel,
+.registration {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+}
+
+/* Outreach banner: a bright lilac-to-cyan card (dark text keeps the
+   contrast high) with a slowly drifting gradient, a rotating shine,
+   twinkling sparkles and the photo floating as a tilted card. */
+.outreach-banner {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: start;
+    gap: .6rem;
+    margin-top: .5rem;
+    --banner-pad: clamp(1.5rem, 4vw, 2.25rem);
+    padding: var(--banner-pad);
+    overflow: hidden;
+    background: linear-gradient(120deg, var(--color-outreach), var(--color-cyan), var(--color-outreach)) 0 50% / 200% 200%;
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+    color: var(--color-on-accent);
+}
+
+/* Soft white shine that turns slowly behind everything */
+.outreach-banner::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0 60%, var(--color-glare) 75%, transparent 90%);
+    pointer-events: none;
+}
+
+/* Three sparkles: one ✦ and two copies made with text-shadow */
+/* Pixel-art game icons on the right, one beside each line of the
+   title: a gamepad, a heart (a life) and an arcade joystick.
+   One 3px "pixel" draws them all: every box-shadow is another pixel at
+   (x, y), in the text color.
+   To line up with the title, the pseudo-element uses the title's font
+   size, so 1.05em is exactly one title line (its line-height). Its top
+   is the middle of the first title line: banner padding + the
+   "Next outreach visit" line + the gap + half a title line. */
+.outreach-banner::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--banner-pad) + 1.375rem + .6rem + .525em);
+    right: calc(1.5rem + 36px);
+    z-index: 1;
+    width: 3px;
+    height: 3px;
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    box-shadow:
+        6px -10.5px 0 0 currentColor,
+        9px -10.5px 0 0 currentColor,
+        12px -10.5px 0 0 currentColor,
+        15px -10.5px 0 0 currentColor,
+        18px -10.5px 0 0 currentColor,
+        21px -10.5px 0 0 currentColor,
+        24px -10.5px 0 0 currentColor,
+        27px -10.5px 0 0 currentColor,
+        30px -10.5px 0 0 currentColor,
+        3px -7.5px 0 0 currentColor,
+        6px -7.5px 0 0 currentColor,
+        9px -7.5px 0 0 currentColor,
+        15px -7.5px 0 0 currentColor,
+        18px -7.5px 0 0 currentColor,
+        21px -7.5px 0 0 currentColor,
+        24px -7.5px 0 0 currentColor,
+        27px -7.5px 0 0 currentColor,
+        30px -7.5px 0 0 currentColor,
+        33px -7.5px 0 0 currentColor,
+        3px -4.5px 0 0 currentColor,
+        6px -4.5px 0 0 currentColor,
+        18px -4.5px 0 0 currentColor,
+        21px -4.5px 0 0 currentColor,
+        24px -4.5px 0 0 currentColor,
+        30px -4.5px 0 0 currentColor,
+        33px -4.5px 0 0 currentColor,
+        3px -1.5px 0 0 currentColor,
+        6px -1.5px 0 0 currentColor,
+        9px -1.5px 0 0 currentColor,
+        15px -1.5px 0 0 currentColor,
+        18px -1.5px 0 0 currentColor,
+        21px -1.5px 0 0 currentColor,
+        27px -1.5px 0 0 currentColor,
+        30px -1.5px 0 0 currentColor,
+        33px -1.5px 0 0 currentColor,
+        3px 1.5px 0 0 currentColor,
+        6px 1.5px 0 0 currentColor,
+        9px 1.5px 0 0 currentColor,
+        12px 1.5px 0 0 currentColor,
+        15px 1.5px 0 0 currentColor,
+        18px 1.5px 0 0 currentColor,
+        21px 1.5px 0 0 currentColor,
+        24px 1.5px 0 0 currentColor,
+        27px 1.5px 0 0 currentColor,
+        30px 1.5px 0 0 currentColor,
+        33px 1.5px 0 0 currentColor,
+        0px 4.5px 0 0 currentColor,
+        3px 4.5px 0 0 currentColor,
+        6px 4.5px 0 0 currentColor,
+        9px 4.5px 0 0 currentColor,
+        12px 4.5px 0 0 currentColor,
+        24px 4.5px 0 0 currentColor,
+        27px 4.5px 0 0 currentColor,
+        30px 4.5px 0 0 currentColor,
+        33px 4.5px 0 0 currentColor,
+        36px 4.5px 0 0 currentColor,
+        0px 7.5px 0 0 currentColor,
+        3px 7.5px 0 0 currentColor,
+        6px 7.5px 0 0 currentColor,
+        9px 7.5px 0 0 currentColor,
+        27px 7.5px 0 0 currentColor,
+        30px 7.5px 0 0 currentColor,
+        33px 7.5px 0 0 currentColor,
+        36px 7.5px 0 0 currentColor,
+        12px calc(1.05em + -9px) 0 0 currentColor,
+        15px calc(1.05em + -9px) 0 0 currentColor,
+        21px calc(1.05em + -9px) 0 0 currentColor,
+        24px calc(1.05em + -9px) 0 0 currentColor,
+        9px calc(1.05em + -6px) 0 0 currentColor,
+        15px calc(1.05em + -6px) 0 0 currentColor,
+        18px calc(1.05em + -6px) 0 0 currentColor,
+        21px calc(1.05em + -6px) 0 0 currentColor,
+        24px calc(1.05em + -6px) 0 0 currentColor,
+        27px calc(1.05em + -6px) 0 0 currentColor,
+        9px calc(1.05em + -3px) 0 0 currentColor,
+        12px calc(1.05em + -3px) 0 0 currentColor,
+        15px calc(1.05em + -3px) 0 0 currentColor,
+        18px calc(1.05em + -3px) 0 0 currentColor,
+        21px calc(1.05em + -3px) 0 0 currentColor,
+        24px calc(1.05em + -3px) 0 0 currentColor,
+        27px calc(1.05em + -3px) 0 0 currentColor,
+        12px calc(1.05em + 0px) 0 0 currentColor,
+        15px calc(1.05em + 0px) 0 0 currentColor,
+        18px calc(1.05em + 0px) 0 0 currentColor,
+        21px calc(1.05em + 0px) 0 0 currentColor,
+        24px calc(1.05em + 0px) 0 0 currentColor,
+        15px calc(1.05em + 3px) 0 0 currentColor,
+        18px calc(1.05em + 3px) 0 0 currentColor,
+        21px calc(1.05em + 3px) 0 0 currentColor,
+        18px calc(1.05em + 6px) 0 0 currentColor,
+        15px calc(2.10em + -10.5px) 0 0 currentColor,
+        18px calc(2.10em + -10.5px) 0 0 currentColor,
+        21px calc(2.10em + -10.5px) 0 0 currentColor,
+        15px calc(2.10em + -7.5px) 0 0 currentColor,
+        18px calc(2.10em + -7.5px) 0 0 currentColor,
+        21px calc(2.10em + -7.5px) 0 0 currentColor,
+        18px calc(2.10em + -4.5px) 0 0 currentColor,
+        18px calc(2.10em + -1.5px) 0 0 currentColor,
+        12px calc(2.10em + 1.5px) 0 0 currentColor,
+        15px calc(2.10em + 1.5px) 0 0 currentColor,
+        21px calc(2.10em + 1.5px) 0 0 currentColor,
+        24px calc(2.10em + 1.5px) 0 0 currentColor,
+        9px calc(2.10em + 4.5px) 0 0 currentColor,
+        12px calc(2.10em + 4.5px) 0 0 currentColor,
+        15px calc(2.10em + 4.5px) 0 0 currentColor,
+        18px calc(2.10em + 4.5px) 0 0 currentColor,
+        21px calc(2.10em + 4.5px) 0 0 currentColor,
+        24px calc(2.10em + 4.5px) 0 0 currentColor,
+        27px calc(2.10em + 4.5px) 0 0 currentColor,
+        9px calc(2.10em + 7.5px) 0 0 currentColor,
+        12px calc(2.10em + 7.5px) 0 0 currentColor,
+        15px calc(2.10em + 7.5px) 0 0 currentColor,
+        18px calc(2.10em + 7.5px) 0 0 currentColor,
+        21px calc(2.10em + 7.5px) 0 0 currentColor,
+        24px calc(2.10em + 7.5px) 0 0 currentColor,
+        27px calc(2.10em + 7.5px) 0 0 currentColor;
+    pointer-events: none;
+}
+
+/* Tablet: the title is one long line and the photo card sits below it,
+   so the three icons go in a row beside that line */
+@media (min-width: 40.01rem) and (max-width: 59.99rem) {
+    .outreach-banner::after {
+        right: calc(1.5rem + 96px);
+        box-shadow:
+            6px -10.5px 0 0 currentColor,
+            9px -10.5px 0 0 currentColor,
+            12px -10.5px 0 0 currentColor,
+            15px -10.5px 0 0 currentColor,
+            18px -10.5px 0 0 currentColor,
+            21px -10.5px 0 0 currentColor,
+            24px -10.5px 0 0 currentColor,
+            27px -10.5px 0 0 currentColor,
+            30px -10.5px 0 0 currentColor,
+            3px -7.5px 0 0 currentColor,
+            6px -7.5px 0 0 currentColor,
+            9px -7.5px 0 0 currentColor,
+            15px -7.5px 0 0 currentColor,
+            18px -7.5px 0 0 currentColor,
+            21px -7.5px 0 0 currentColor,
+            24px -7.5px 0 0 currentColor,
+            27px -7.5px 0 0 currentColor,
+            30px -7.5px 0 0 currentColor,
+            33px -7.5px 0 0 currentColor,
+            3px -4.5px 0 0 currentColor,
+            6px -4.5px 0 0 currentColor,
+            18px -4.5px 0 0 currentColor,
+            21px -4.5px 0 0 currentColor,
+            24px -4.5px 0 0 currentColor,
+            30px -4.5px 0 0 currentColor,
+            33px -4.5px 0 0 currentColor,
+            3px -1.5px 0 0 currentColor,
+            6px -1.5px 0 0 currentColor,
+            9px -1.5px 0 0 currentColor,
+            15px -1.5px 0 0 currentColor,
+            18px -1.5px 0 0 currentColor,
+            21px -1.5px 0 0 currentColor,
+            27px -1.5px 0 0 currentColor,
+            30px -1.5px 0 0 currentColor,
+            33px -1.5px 0 0 currentColor,
+            3px 1.5px 0 0 currentColor,
+            6px 1.5px 0 0 currentColor,
+            9px 1.5px 0 0 currentColor,
+            12px 1.5px 0 0 currentColor,
+            15px 1.5px 0 0 currentColor,
+            18px 1.5px 0 0 currentColor,
+            21px 1.5px 0 0 currentColor,
+            24px 1.5px 0 0 currentColor,
+            27px 1.5px 0 0 currentColor,
+            30px 1.5px 0 0 currentColor,
+            33px 1.5px 0 0 currentColor,
+            0px 4.5px 0 0 currentColor,
+            3px 4.5px 0 0 currentColor,
+            6px 4.5px 0 0 currentColor,
+            9px 4.5px 0 0 currentColor,
+            12px 4.5px 0 0 currentColor,
+            24px 4.5px 0 0 currentColor,
+            27px 4.5px 0 0 currentColor,
+            30px 4.5px 0 0 currentColor,
+            33px 4.5px 0 0 currentColor,
+            36px 4.5px 0 0 currentColor,
+            0px 7.5px 0 0 currentColor,
+            3px 7.5px 0 0 currentColor,
+            6px 7.5px 0 0 currentColor,
+            9px 7.5px 0 0 currentColor,
+            27px 7.5px 0 0 currentColor,
+            30px 7.5px 0 0 currentColor,
+            33px 7.5px 0 0 currentColor,
+            36px 7.5px 0 0 currentColor,
+            51px -9px 0 0 currentColor,
+            54px -9px 0 0 currentColor,
+            60px -9px 0 0 currentColor,
+            63px -9px 0 0 currentColor,
+            48px -6px 0 0 currentColor,
+            54px -6px 0 0 currentColor,
+            57px -6px 0 0 currentColor,
+            60px -6px 0 0 currentColor,
+            63px -6px 0 0 currentColor,
+            66px -6px 0 0 currentColor,
+            48px -3px 0 0 currentColor,
+            51px -3px 0 0 currentColor,
+            54px -3px 0 0 currentColor,
+            57px -3px 0 0 currentColor,
+            60px -3px 0 0 currentColor,
+            63px -3px 0 0 currentColor,
+            66px -3px 0 0 currentColor,
+            51px 0px 0 0 currentColor,
+            54px 0px 0 0 currentColor,
+            57px 0px 0 0 currentColor,
+            60px 0px 0 0 currentColor,
+            63px 0px 0 0 currentColor,
+            54px 3px 0 0 currentColor,
+            57px 3px 0 0 currentColor,
+            60px 3px 0 0 currentColor,
+            57px 6px 0 0 currentColor,
+            84px -10.5px 0 0 currentColor,
+            87px -10.5px 0 0 currentColor,
+            90px -10.5px 0 0 currentColor,
+            84px -7.5px 0 0 currentColor,
+            87px -7.5px 0 0 currentColor,
+            90px -7.5px 0 0 currentColor,
+            87px -4.5px 0 0 currentColor,
+            87px -1.5px 0 0 currentColor,
+            81px 1.5px 0 0 currentColor,
+            84px 1.5px 0 0 currentColor,
+            90px 1.5px 0 0 currentColor,
+            93px 1.5px 0 0 currentColor,
+            78px 4.5px 0 0 currentColor,
+            81px 4.5px 0 0 currentColor,
+            84px 4.5px 0 0 currentColor,
+            87px 4.5px 0 0 currentColor,
+            90px 4.5px 0 0 currentColor,
+            93px 4.5px 0 0 currentColor,
+            96px 4.5px 0 0 currentColor,
+            78px 7.5px 0 0 currentColor,
+            81px 7.5px 0 0 currentColor,
+            84px 7.5px 0 0 currentColor,
+            87px 7.5px 0 0 currentColor,
+            90px 7.5px 0 0 currentColor,
+            93px 7.5px 0 0 currentColor,
+            96px 7.5px 0 0 currentColor;
+    }
+}
+
+/* Phones: the title fills the width, so only the gamepad stays, up on
+   the "Next outreach visit" line */
+@media (max-width: 40rem) {
+    .outreach-banner::after {
+        top: calc(var(--banner-pad) + .6875rem);
+        box-shadow:
+            6px -10.5px 0 0 currentColor,
+            9px -10.5px 0 0 currentColor,
+            12px -10.5px 0 0 currentColor,
+            15px -10.5px 0 0 currentColor,
+            18px -10.5px 0 0 currentColor,
+            21px -10.5px 0 0 currentColor,
+            24px -10.5px 0 0 currentColor,
+            27px -10.5px 0 0 currentColor,
+            30px -10.5px 0 0 currentColor,
+            3px -7.5px 0 0 currentColor,
+            6px -7.5px 0 0 currentColor,
+            9px -7.5px 0 0 currentColor,
+            15px -7.5px 0 0 currentColor,
+            18px -7.5px 0 0 currentColor,
+            21px -7.5px 0 0 currentColor,
+            24px -7.5px 0 0 currentColor,
+            27px -7.5px 0 0 currentColor,
+            30px -7.5px 0 0 currentColor,
+            33px -7.5px 0 0 currentColor,
+            3px -4.5px 0 0 currentColor,
+            6px -4.5px 0 0 currentColor,
+            18px -4.5px 0 0 currentColor,
+            21px -4.5px 0 0 currentColor,
+            24px -4.5px 0 0 currentColor,
+            30px -4.5px 0 0 currentColor,
+            33px -4.5px 0 0 currentColor,
+            3px -1.5px 0 0 currentColor,
+            6px -1.5px 0 0 currentColor,
+            9px -1.5px 0 0 currentColor,
+            15px -1.5px 0 0 currentColor,
+            18px -1.5px 0 0 currentColor,
+            21px -1.5px 0 0 currentColor,
+            27px -1.5px 0 0 currentColor,
+            30px -1.5px 0 0 currentColor,
+            33px -1.5px 0 0 currentColor,
+            3px 1.5px 0 0 currentColor,
+            6px 1.5px 0 0 currentColor,
+            9px 1.5px 0 0 currentColor,
+            12px 1.5px 0 0 currentColor,
+            15px 1.5px 0 0 currentColor,
+            18px 1.5px 0 0 currentColor,
+            21px 1.5px 0 0 currentColor,
+            24px 1.5px 0 0 currentColor,
+            27px 1.5px 0 0 currentColor,
+            30px 1.5px 0 0 currentColor,
+            33px 1.5px 0 0 currentColor,
+            0px 4.5px 0 0 currentColor,
+            3px 4.5px 0 0 currentColor,
+            6px 4.5px 0 0 currentColor,
+            9px 4.5px 0 0 currentColor,
+            12px 4.5px 0 0 currentColor,
+            24px 4.5px 0 0 currentColor,
+            27px 4.5px 0 0 currentColor,
+            30px 4.5px 0 0 currentColor,
+            33px 4.5px 0 0 currentColor,
+            36px 4.5px 0 0 currentColor,
+            0px 7.5px 0 0 currentColor,
+            3px 7.5px 0 0 currentColor,
+            6px 7.5px 0 0 currentColor,
+            9px 7.5px 0 0 currentColor,
+            27px 7.5px 0 0 currentColor,
+            30px 7.5px 0 0 currentColor,
+            33px 7.5px 0 0 currentColor,
+            36px 7.5px 0 0 currentColor;
+    }
+}
+
+.outreach-intro {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+}
+
+.outreach-intro::before {
+    content: "✦" / "";
+}
+
+#outreach-name {
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+#outreach-details {
+    font-weight: 600;
+}
+
+#outreach-details:empty {
+    display: none;
+}
+
+/* The photo as a dark card, like a gift card, floating straight */
+.outreach-card {
+    position: relative;
+    justify-self: end;
+    width: min(88%, 22rem);
+    margin: 1rem .5rem .5rem 0;
+    padding: .55rem .55rem .7rem;
+    overflow: hidden;
+    border: 1px solid var(--color-white-08);
+    border-radius: .9rem;
+    background: linear-gradient(150deg, var(--color-raised), var(--color-bg));
+    box-shadow: 0 1.5rem 2.5rem -1rem var(--color-shadow);
+    color: var(--color-text);
+}
+
+.outreach-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.outreach-card figcaption {
+    padding: .55rem .2rem 0;
+    color: var(--color-muted);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+/* Glossy band that sweeps across the card */
+.outreach-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, var(--color-reflect) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .outreach-banner {
+        animation: banner-drift 9s ease-in-out infinite alternate;
+    }
+
+    :root:not(.motion-paused) .outreach-banner::before {
+        animation: shine-spin 14s linear infinite;
+    }
+
+    :root:not(.motion-paused) .outreach-banner::after {
+        animation: pixel-hop 1.6s steps(1) infinite;
+    }
+
+    :root:not(.motion-paused) .outreach-card {
+        animation: card-float 6s ease-in-out infinite;
+    }
+
+    :root:not(.motion-paused) .outreach-card::after {
+        animation: card-gloss 5s ease-in-out infinite;
+    }
+}
+
+@keyframes banner-drift {
+    to { background-position: 100% 50%; }
+}
+
+@keyframes shine-spin {
+    to { rotate: 1turn; }
+}
+
+/* A retro two-frame hop, like an idle sprite */
+@keyframes pixel-hop {
+    50% { translate: 0 -3px; }
+}
+
+@keyframes card-float {
+    50% { translate: 0 -10px; }
+}
+
+@keyframes card-gloss {
+    0%, 55% { background-position: -150% 0; }
+    100% { background-position: 250% 0; }
+}
+
+.registration-copy {
+    display: grid;
+    gap: .75rem;
+}
+
+.registration-copy > p {
+    color: var(--color-muted);
+}
+
+#registrationForm {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: .5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--color-surface);
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+
+/* Ready checklist: three bars that fill as Name, Email and Game are
+   completed (js/registration.js toggles .is-done and .is-ready) */
+.ready-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+}
+
+.ready-steps li {
+    display: grid;
+    gap: .4rem;
+    color: var(--color-subtle);
+    font-size: .8rem;
+    font-weight: 600;
+    transition: color .3s;
+}
+
+.ready-steps li::before {
+    content: "";
+    height: 4px;
+    background: var(--color-strong-line);
+    transition: background-color .3s, box-shadow .3s;
+}
+
+.ready-steps li.is-done {
+    color: var(--color-cyan);
+}
+
+.ready-steps li.is-done::before {
+    background: var(--color-cyan);
+    box-shadow: 0 0 .6rem var(--color-cyan);
+}
+
+.is-ready .ready-steps li::before {
+    background: var(--gradient-neon);
+}
+
+.form-field {
+    display: grid;
+    gap: .4rem;
+}
+
+.form-field label,
+.game-picker legend {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    font-weight: 500;
+}
+
+.form-field input {
+    min-height: 3rem;
+    padding: .7rem .9rem;
+    border: 1px solid var(--color-strong-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color .12s;
+}
+
+.form-field input::placeholder {
+    color: var(--color-subtle);
+}
+
+.form-field input:hover {
+    border-color: var(--color-subtle);
+}
+
+.form-field input:focus {
+    border-color: var(--color-cyan);
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 0;
+}
+
+.form-field input:user-invalid {
+    border-color: var(--color-closed);
+}
+
+.game-picker {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.game-picker legend {
+    margin-bottom: .4rem;
+    padding: 0;
+}
+
+.game-picker ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: .5rem;
+}
+
+.game-picker li {
+    position: relative;
+}
+
+.game-picker input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.game-picker label {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 3rem;
+    padding: .6rem .9rem;
+    border: 1px solid var(--color-strong-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .12s, color .12s;
+}
+
+/* Unselected games keep an empty slot where the cursor will land */
+.game-picker label::before {
+    width: .8em;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .12s, transform .12s;
+}
+
+.game-picker input:hover + label {
+    border-color: var(--color-subtle);
+}
+
+.game-picker input:checked + label {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+}
+
+.game-picker input:checked + label::before {
+    opacity: 1;
+    transform: none;
+}
+
+.game-picker input:focus-visible + label {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+}
+
+#registrationMessage:empty {
+    display: none;
+}
+
+#registrationMessage {
+    padding: .75rem 1rem;
+    border-left: 3px solid var(--color-strong-line);
+    background: var(--color-bg);
+    font-size: .95rem;
+}
+
+#registrationMessage.pending {
+    color: var(--color-muted);
+}
+
+#registrationMessage.success {
+    border-left-color: var(--color-cyan);
+    color: var(--color-cyan);
+}
+
+#registrationMessage.error {
+    border-left-color: var(--color-closed);
+    color: var(--color-closed);
+}

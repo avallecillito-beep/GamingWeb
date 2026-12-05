@@ -1,0 +1,683 @@
+/* ---------- Activities ---------- */
+
+/* Next event: a HUD card with a scoreboard countdown */
+.next-event {
+    position: relative;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
+    padding: clamp(1.25rem, 3.5vw, 2.5rem);
+    border: 1px solid var(--color-line-glow);
+    background:
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 100% 0%, var(--color-purple-30), transparent 60%),
+        radial-gradient(ellipse at 0% 100%, var(--color-cyan-12), transparent 55%),
+        var(--gradient-card);
+    clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+}
+
+/* Neon bar along the top edge, same as the calendar header */
+.next-event::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--chamfer) auto;
+    height: 2px;
+    background: var(--gradient-neon);
+}
+
+.next-event[hidden],
+.countdown[hidden] {
+    display: none;
+}
+
+@media (min-width: 56rem) {
+    .next-event {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+    }
+}
+
+.next-event-copy {
+    display: grid;
+    justify-items: start;
+    gap: .75rem;
+}
+
+/* Status with a signal light; it turns magenta and pulses when the event is live */
+.next-event-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--color-cyan);
+    font-weight: 600;
+}
+
+.next-event-status::before {
+    content: "";
+    width: .6rem;
+    height: .6rem;
+    background: currentColor;
+    box-shadow: 0 0 .6rem currentColor;
+}
+
+.is-live .next-event-status {
+    color: var(--color-magenta);
+}
+
+.next-event-title {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+}
+
+.next-event-meta {
+    display: grid;
+    gap: .2rem;
+    color: var(--color-muted);
+}
+
+.next-event-meta time {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* Countdown: each number sits on its own screen, the unit underneath.
+   dd goes to row 1 and dt to row 2, so the list reads "Days 03" to a
+   screen reader but shows the number on top. */
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem clamp(.5rem, 1.5vw, .9rem);
+    text-align: center;
+}
+
+.countdown dd {
+    grid-row: 1;
+    position: relative;
+    min-width: clamp(3.75rem, 8vw, 5.5rem);
+    margin: 0;
+    padding: clamp(.6rem, 1.5vw, 1rem) .25rem;
+    border: 1px solid var(--color-strong-line);
+    background:
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        linear-gradient(var(--color-cyan-12), transparent 55%),
+        var(--color-bg);
+    box-shadow: inset 0 0 1.25rem var(--color-shadow-soft);
+    clip-path: polygon(0 0, calc(100% - .6rem) 0, 100% .6rem, 100% 100%, .6rem 100%, 0 calc(100% - .6rem));
+    color: var(--color-text);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-shadow: 0 0 .9rem var(--color-cyan-30), -.03em 0 var(--color-cyan), .03em 0 var(--color-magenta);
+}
+
+.countdown dt {
+    grid-row: 2;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .next-event-status::before {
+        animation: signal 1.6s steps(2, jump-none) infinite;
+    }
+
+    :root:not(.motion-paused) .is-live .next-event-status::before {
+        animation-duration: .8s;
+    }
+
+    /* The card powers on once, the first time it scrolls into view */
+    :root:not(.motion-paused) .next-event.powered-on {
+        animation: card-on .6s var(--ease-out) both;
+    }
+}
+
+@keyframes card-on {
+    0% { transform: scaleY(.02); opacity: 0; }
+    35% { transform: scaleY(.02); opacity: 1; }
+    100% { transform: none; }
+}
+
+@keyframes signal {
+    from { opacity: 1; }
+    to { opacity: .25; }
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--color-line);
+    background: var(--gradient-card);
+    clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+
+.calendar-panel,
+.agenda-panel {
+    padding: clamp(.875rem, 2.5vw, 2rem);
+}
+
+.calendar-panel {
+    background: linear-gradient(155deg, var(--color-raised) 0%, var(--color-surface) 48%, var(--color-bg) 100%);
+}
+
+.agenda-panel {
+    border-top: 1px solid var(--color-line);
+    background:
+        radial-gradient(ellipse at top right, var(--color-purple-12), transparent 65%),
+        var(--color-bg-20);
+}
+
+@media (min-width: 56rem) {
+    .calendar-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .agenda-panel {
+        border-top: 0;
+        border-inline-start: 1px solid var(--color-line);
+    }
+}
+
+.cal-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    padding: .65rem clamp(.55rem, 1.75vw, 1rem) .85rem;
+    border: 1px solid var(--color-line-glow);
+    border-radius: var(--radius-control);
+    background: linear-gradient(105deg, var(--color-bg), var(--color-surface));
+}
+
+.cal-nav::after {
+    content: "";
+    position: absolute;
+    inset: auto .625rem 0;
+    height: 2px;
+    background: var(--gradient-neon);
+    box-shadow: 0 0 .75rem var(--color-line-glow);
+    pointer-events: none;
+}
+
+#cal-title {
+    margin-right: auto;
+    font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+    text-shadow: -.025em 0 var(--color-cyan), .025em 0 var(--color-magenta);
+    text-wrap: wrap;
+}
+
+.cal-year {
+    color: var(--color-muted);
+    font-size: .6em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-shadow: none;
+}
+
+.cal-nav .icon-button,
+.gallery-arrow {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    border-color: var(--color-purple-soft);
+    background: linear-gradient(var(--color-raised-hover), var(--color-bg));
+    box-shadow: inset 0 2px 0 var(--color-white-08), 0 3px 0 var(--color-purple-press);
+    color: var(--color-text);
+}
+
+.cal-nav .icon-button svg,
+.gallery-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.cal-nav .icon-button:not(:disabled):hover,
+.gallery-arrow:not(:disabled):hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+}
+
+.cal-nav .icon-button:not(:disabled):active,
+.gallery-arrow:not(:disabled):active {
+    box-shadow: inset 0 2px 4px var(--color-shadow-soft), 0 1px 0 var(--color-purple-press);
+}
+
+.cal-screen {
+    padding: clamp(.4rem, 1.4vw, .9rem);
+    border: 1px solid var(--color-strong-line);
+    border-radius: .65rem;
+    background:
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 50% 0%, var(--color-cyan-12), transparent 70%),
+        var(--color-bg);
+    box-shadow: inset 0 0 1.5rem var(--color-shadow-soft);
+}
+
+#cal-weekdays,
+#cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(.2rem, .8vw, .4rem);
+}
+
+#cal-weekdays {
+    margin-bottom: .5rem;
+    color: var(--color-muted);
+    font-size: var(--step--1);
+    text-align: center;
+}
+
+/* Day cells: small dark screens. Each category sets --cat once and
+   every marker on the cell (top bar, dot, glow) reads that one color. */
+.cal-day {
+    --cat: transparent;
+    position: relative;
+    display: grid;
+    place-items: start;
+    width: 100%;
+    height: clamp(2.75rem, 5vw, 4rem);
+    padding: .45rem clamp(.3rem, 1vw, .75rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background:
+        linear-gradient(var(--cat), var(--cat)) top / 100% 2px no-repeat,
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        var(--color-bg-60);
+    color: var(--color-muted);
+    font-size: clamp(.85rem, 1.6vw, 1rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: border-color .12s, color .12s, box-shadow .12s, translate .12s;
+}
+
+.cal-day:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-text);
+    box-shadow: inset 0 0 .9rem var(--color-cyan-12);
+}
+
+.cal-day:focus-visible {
+    z-index: 1;
+    outline-offset: 1px;
+}
+
+.cal-day:is(.activity, .outreach, .closed) {
+    color: var(--color-text);
+    box-shadow: inset 0 -1.5rem 1.5rem -1rem var(--cat-wash);
+}
+
+.cal-day:is(.activity, .outreach, .closed)::after {
+    content: "";
+    position: absolute;
+    inset: auto auto .45rem clamp(.3rem, 1vw, .75rem);
+    width: .55rem;
+    height: .55rem;
+    background: var(--cat);
+    box-shadow: 0 0 .5rem var(--cat);
+}
+
+.cal-day.activity {
+    --cat: var(--color-activity);
+    --cat-wash: var(--color-activity-wash);
+}
+
+.cal-day.activity::after {
+    border-radius: 50%;
+}
+
+.cal-day.outreach {
+    --cat: var(--color-outreach);
+    --cat-wash: var(--color-outreach-wash);
+}
+
+.cal-day.outreach::after {
+    border-radius: 1px;
+    rotate: 45deg;
+}
+
+.cal-day.closed {
+    --cat: var(--color-closed);
+    --cat-wash: var(--color-closed-wash);
+    background:
+        linear-gradient(var(--cat), var(--cat)) top / 100% 2px no-repeat,
+        repeating-linear-gradient(135deg, var(--color-closed-wash) 0 .3rem, var(--color-bg) .3rem .6rem);
+    color: var(--color-closed);
+}
+
+.cal-day.closed::after {
+    border-radius: 1px;
+    box-shadow: none;
+}
+
+.cal-day.today {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+/* The day the countdown is counting to: a target ring around the dot */
+.cal-day.next-up::before {
+    content: "";
+    position: absolute;
+    inset: auto auto calc(.45rem - .3rem) calc(clamp(.3rem, 1vw, .75rem) - .3rem);
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1px solid var(--cat);
+    border-radius: 50%;
+}
+
+/* Selected day: HUD brackets lock onto it, like the photos */
+.cal-day[aria-pressed="true"] {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+    box-shadow: inset 0 0 0 1px var(--color-cyan), inset 0 0 1rem var(--color-cyan-12), var(--shadow-glow-cyan);
+}
+
+.cal-day[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    --b: .55rem;
+    background:
+        linear-gradient(var(--color-cyan), var(--color-cyan)) top left / var(--b) 2px,
+        linear-gradient(var(--color-cyan), var(--color-cyan)) top left / 2px var(--b),
+        linear-gradient(var(--color-cyan), var(--color-cyan)) top right / var(--b) 2px,
+        linear-gradient(var(--color-cyan), var(--color-cyan)) top right / 2px var(--b),
+        linear-gradient(var(--color-magenta), var(--color-magenta)) bottom left / var(--b) 2px,
+        linear-gradient(var(--color-magenta), var(--color-magenta)) bottom left / 2px var(--b),
+        linear-gradient(var(--color-magenta), var(--color-magenta)) bottom right / var(--b) 2px,
+        linear-gradient(var(--color-magenta), var(--color-magenta)) bottom right / 2px var(--b);
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.cal-day.today[aria-pressed="true"] {
+    color: var(--color-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .cal-day[aria-pressed="true"]::before {
+        animation: lock-on .25s var(--ease-out) both;
+    }
+
+    :root:not(.motion-paused) .cal-day.next-up:not([aria-pressed="true"])::before {
+        animation: target-ping 1.8s ease-out infinite;
+    }
+}
+
+@keyframes target-ping {
+    0% { scale: .6; opacity: 1; }
+    70%, 100% { scale: 1.5; opacity: 0; }
+}
+
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin-top: .85rem;
+    padding: .6rem clamp(.4rem, 1.4vw, .9rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-bg-60);
+    color: var(--color-muted);
+    font-size: var(--step--1);
+}
+
+.cal-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.cal-legend li::before {
+    content: "";
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+}
+
+.legend-activity::before { background: var(--color-activity); }
+/* .cal-legend prefix: same specificity as the round dot rule above, so no !important is needed */
+.cal-legend .legend-outreach::before { background: var(--color-outreach); border-radius: 1px; rotate: 45deg; }
+.cal-legend .legend-closed::before { background: var(--color-closed); border-radius: 1px; }
+.legend-today::before { border: 2px solid var(--color-gold); }
+.legend-next::before { border: 1px solid var(--color-activity); box-shadow: inset 0 0 0 2px var(--color-bg), inset 0 0 0 4px var(--color-activity); }
+
+.agenda-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin-bottom: .75rem;
+}
+
+.agenda-header h3 {
+    font-size: var(--step-2);
+}
+
+#cal-info {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    color: var(--color-muted);
+}
+
+#cal-info h4 {
+    color: var(--color-muted);
+    font-size: var(--step-0);
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Each new date heading restarts the sweep without moving the text. */
+    :root:not(.motion-paused) .agenda-ready #cal-info > h4::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent, var(--color-cyan-12) 85%, var(--color-cyan-30))
+            0 0 / 100% 2.5rem no-repeat;
+        pointer-events: none;
+        animation: agenda-sweep .55s var(--ease-out) both;
+    }
+}
+
+@keyframes agenda-sweep {
+    0% { background-position-y: 0%; opacity: 0; }
+    24% { opacity: 1; }
+    100% { background-position-y: 100%; opacity: 0; }
+}
+
+.agenda-empty {
+    padding: 1rem;
+    border: 1px dashed var(--color-strong-line);
+    border-radius: var(--radius-control);
+}
+
+/* Schedule rows: small HUD cards. Like the day cells, each category
+   sets --cat and the side bar, date screen and chip all use it. */
+.agenda-list {
+    display: grid;
+    gap: .6rem;
+}
+
+.agenda-event {
+    --cat: var(--color-activity);
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.75rem, 2vw, 1.25rem);
+    padding: .75rem clamp(.75rem, 2vw, 1rem) .75rem 1rem;
+    border: 1px solid var(--color-line);
+    background:
+        linear-gradient(var(--cat), var(--cat)) left / 3px 100% no-repeat,
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        linear-gradient(100deg, var(--color-raised), var(--color-bg-60));
+    clip-path: polygon(0 0, calc(100% - .75rem) 0, 100% .75rem, 100% 100%, 0 100%);
+    transition: border-color .15s, translate .15s;
+}
+
+.agenda-event.outreach { --cat: var(--color-outreach); }
+.agenda-event.closed { --cat: var(--color-closed); }
+
+.agenda-event:hover {
+    border-color: var(--cat);
+    translate: 4px 0;
+}
+
+/* The countdown's event: a brighter frame and an "Up next" tag */
+.agenda-event.next-up {
+    border-color: var(--color-cyan);
+    background:
+        linear-gradient(var(--cat), var(--cat)) left / 3px 100% no-repeat,
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 100% 0%, var(--color-cyan-12), transparent 70%),
+        linear-gradient(100deg, var(--color-raised), var(--color-bg-60));
+}
+
+.agenda-event.next-up .agenda-details::before {
+    content: "Up next";
+    justify-self: start;
+    padding: .1rem .5rem;
+    background: var(--color-cyan);
+    color: var(--color-on-accent);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+@keyframes list-in {
+    from { opacity: 0; transform: translateX(-8px); }
+}
+
+/* Rows slide in one after another when the date or month changes */
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .agenda-event {
+        animation: list-in .3s var(--ease-out) both;
+    }
+
+    :root:not(.motion-paused) .agenda-event:nth-child(2) { animation-delay: .05s; }
+    :root:not(.motion-paused) .agenda-event:nth-child(3) { animation-delay: .1s; }
+    :root:not(.motion-paused) .agenda-event:nth-child(4) { animation-delay: .15s; }
+    :root:not(.motion-paused) .agenda-event:nth-child(n + 5) { animation-delay: .2s; }
+}
+
+/* Date as a tiny screen, same as the countdown numbers */
+.agenda-date {
+    display: grid;
+    gap: .2rem;
+    justify-items: center;
+    padding: .5rem .25rem;
+    border: 1px solid var(--color-strong-line);
+    background:
+        repeating-linear-gradient(0deg, var(--color-white-04) 0 1px, transparent 1px 4px),
+        var(--color-bg);
+    clip-path: polygon(0 0, calc(100% - .45rem) 0, 100% .45rem, 100% 100%, .45rem 100%, 0 calc(100% - .45rem));
+    color: var(--cat);
+    line-height: 1;
+}
+
+.agenda-month {
+    color: var(--color-muted);
+    font-size: var(--step--1);
+}
+
+.agenda-day {
+    font-size: var(--step-3);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    text-shadow: 0 0 .75rem var(--cat);
+}
+
+.agenda-details {
+    display: grid;
+    gap: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.agenda-details h5 {
+    color: var(--color-text);
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    line-height: 1.25;
+    text-wrap: wrap;
+}
+
+.agenda-details .agenda-flyer {
+    justify-self: start;
+    min-height: 2.25rem;
+}
+
+.activity-dialog {
+    width: min(42rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: clamp(.875rem, 3vw, 1.75rem);
+    overflow: auto;
+    border: 1px solid var(--color-line-glow);
+    border-radius: var(--radius-control);
+    background: var(--gradient-card);
+    color: var(--color-text);
+    color-scheme: dark;
+}
+
+.activity-dialog::backdrop {
+    background: var(--color-bg-60);
+}
+
+.activity-dialog-actions {
+    display: flex;
+    justify-content: end;
+}
+
+.activity-dialog-actions button {
+    min-height: 2.75rem;
+}
+
+#activity-detail h3 {
+    font-size: var(--step-2);
+}
+
+.activity-flyer {
+    margin: 1rem 0 0;
+    text-align: center;
+}
+
+.activity-flyer img {
+    display: block;
+    width: 100%;
+    max-height: min(64dvh, 34rem);
+    object-fit: contain;
+    border-radius: var(--radius-control);
+    background: var(--color-bg);
+}
+
+.agenda-details p {
+    color: var(--color-muted);
+    font-size: .95rem;
+    line-height: 1.45;
+}
+
+.agenda-details .agenda-category {
+    justify-self: start;
+    padding: .1rem .5rem;
+    border: 1px solid var(--cat);
+    color: var(--cat);
+    font-size: .75rem;
+    font-weight: 600;
+}

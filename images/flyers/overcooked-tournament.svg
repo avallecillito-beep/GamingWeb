@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 550" width="840" height="550">
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#191630"/>
+      <stop offset="1" stop-color="#0b111e"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#a491f0" opacity=".18"/>
+    </pattern>
+  </defs>
+  <path fill="url(#panel)" d="M0 0h840v550H0z"/>
+  <path fill="url(#grid)" d="M0 0h840v550H0z"/>
+  <path d="M36 98V36h62m644 0h62v62M36 452v62h62m644 0h62v-62" fill="none" stroke="#61f4e7" stroke-width="4"/>
+  <circle cx="669" cy="217" r="105" fill="#221938" stroke="#ffb15d" stroke-width="4" stroke-dasharray="5 11"/>
+  <g transform="rotate(-17 664 224)" fill="none" stroke="#ffb15d" stroke-linecap="round" stroke-width="12">
+    <path d="M616 214c0-20 16-36 36-36h18c20 0 36 16 36 36v34h-90zM706 224h36"/>
+    <path d="M639 154c-14-15 14-20 0-35m30 31c-14-15 14-20 0-35" stroke="#61f4e7" stroke-width="7"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <text x="72" y="117" fill="#61f4e7" font-size="24" font-weight="700" letter-spacing="3">KEISER GAMING CLUB</text>
+    <text x="66" y="247" fill="#fff6e9" font-size="83" font-weight="900" letter-spacing="-4">Overcooked</text>
+    <text x="70" y="323" fill="#ffb15d" font-size="72" font-weight="900" letter-spacing="-3">Tournament</text>
+    <path d="M72 375h696" stroke="#ffb15d" stroke-width="2"/>
+    <text x="72" y="431" fill="#fff6e9" font-size="30" font-weight="700">Nov 3, 2026 · 7:00 PM</text>
+    <text x="72" y="475" fill="#61f4e7" font-size="28">Gaming Room</text>
+  </g>
+</svg>

@@ -1,99 +1,114 @@
 /* =========================================
-   CLUB THEME (design tokens only)
+   CLUB THEME — design tokens only
+   Palette follows the production site:
+   deep navy base + neon cyan / purple / magenta.
    ========================================= */
 
 :root {
-    /* BASE PALETTE */
-    --egyptian-blue: #03203D;
-    --stone-blue: #639CC5;
-    --scarlet-red: #EB2F33;
+    color-scheme: dark;
 
-    /* BACKGROUNDS */
-    --color-backg: #070912;
-    --color-backg-alt: #0D1330;
-    --color-surface: #111A3F;
-    --color-surface-hover: #1A2557;
+    /* Club brand */
+    --color-club-navy: #03203d;
+    --color-club-stone: #639cc5;
+    --color-club-red: #eb2f33;
 
-    /* BRAND BLUES */
-    --color-navy: #0A1F4D;
-    --color-primary: #1450A3;
-    --color-cyan: #29B6F6;
+    /* Surfaces */
+    --color-bg: #070912;
+    --color-bg-deep: #04050b;
+    --color-surface: #0d1330;
+    --color-raised: #111a3f;
+    --color-raised-hover: #1a2557;
+    --color-bg-fade: #07091200;
+    --color-bg-60: #07091299;
+    --color-bg-20: #07091233;
 
-    /* NEON */
-    --color-neon-cyan: #22E3F0;
-    --color-neon-purple: #8B3DFF;
-    --color-neon-magenta: #D63CF0;
+    /* Lines */
+    --color-line: #232c4d;
+    --color-strong-line: #3d4a75;
+    --color-line-glow: #22e3f033;
 
-    /* TEXT */
-    --color-black: #0A0A0F;
-    --color-silver: #C9CED6;
-    --color-text-light: #F5F7FA;
-    --color-text-muted: #9AA5C4;
-    --color-text-dark: #0A1F4D;
+    /* Text */
+    --color-text: #f5f7fa;
+    --color-muted: #a9b4d0;
+    --color-subtle: #7e89a8;
+    --color-on-accent: #05060d;
+    --color-white: #fff;
 
-    /* STATUS */
-    --color-closed: #FF4D6D;
-    --color-gold: #FFD166;
+    /* Neon */
+    --color-cyan: #22e3f0;
+    --color-purple: #8b3dff;
+    --color-purple-soft: #b78bff;
+    --color-purple-deep: #6a2bd9;
+    --color-purple-hover: #9a55ff;
+    --color-purple-press: #3f1a8a;
+    --color-cyan-press: #0f6f78;
+    --color-magenta: #d63cf0;
+    --color-gold: #ffd166;
 
-    /* TRANSPARENT COLORS (overlays, dividers, shadows) */
-    --color-overlay-strong: rgba(7, 9, 18, 0.85);
-    --color-overlay: rgba(7, 9, 18, 0.75);
-    --color-overlay-panel: rgba(7, 9, 18, 0.6);
-    --color-overlay-light: rgba(7, 9, 18, 0.5);
-    --color-overlay-blue: rgba(13, 19, 48, 0.55);
+    /* Calendar categories */
+    --color-activity: #22e3f0;
+    --color-activity-wash: #0f3a4a;
+    --color-outreach: #d4aafe;
+    --color-outreach-wash: #322349;
+    --color-closed: #ff8fa3;
+    --color-closed-wash: #421d35;
 
-    --color-shadow: rgba(0, 0, 0, 0.8);
-    --color-shadow-soft: rgba(0, 0, 0, 0.7);
+    /* Translucent helpers */
+    --color-cyan-12: #22e3f01f;
+    --color-cyan-30: #22e3f04d;
+    --color-purple-12: #8b3dff1f;
+    --color-purple-30: #8b3dff4d;
+    --color-purple-50: #8b3dff80;
+    --color-magenta-20: #d63cf033;
+    --color-white-04: #ffffff0a;
+    --color-white-08: #ffffff14;
+    --color-shadow: #000000b3;
+    --color-shadow-soft: #00000066;
+    --color-reflect: #ffffff2e;
+    --color-glare: #ffffff4d;
+    --color-mask: #000;
 
-    --color-divider: rgba(154, 165, 196, 0.3);
-    --color-cyan-tint: rgba(34, 227, 240, 0.08);
-    --color-border-purple: rgba(139, 61, 255, 0.4);
+    /* Gradients */
+    --gradient-neon: linear-gradient(100deg, var(--color-cyan), var(--color-purple) 55%, var(--color-magenta));
+    --gradient-card: linear-gradient(180deg, var(--color-raised), var(--color-surface));
 
-    --color-cyan-glow: rgba(34, 227, 240, 0.6);
-    --color-cyan-glow-mid: rgba(34, 227, 240, 0.7);
-    --color-cyan-glow-strong: rgba(34, 227, 240, 0.9);
-    --color-purple-glow: rgba(139, 61, 255, 0.6);
-    --color-closed-glow: rgba(255, 77, 109, 0.6);
-    --color-closed-stripe: rgba(255, 77, 109, 0.25);
-    --color-closed-stripe-strong: rgba(255, 77, 109, 0.5);
+    /* Pixel parchment (Room rules scroll) */
+    --color-parchment: #f7d79a;
+    --color-parchment-light: #fde8b8;
+    --color-parchment-rim: #d99e55;
+    --color-parchment-line: #d99e5566;
+    --color-ink: #2e2013;
+    --color-ink-faded: #5a4330;
+    --color-ink-red: #8a1c1c;
+    --color-pixel-purple: #6b2fa0;
 
-    /* GRADIENTS AND EFFECTS */
-    --gradient-neon: linear-gradient(
-        90deg,
-        var(--color-neon-cyan),
-        var(--color-neon-purple),
-        var(--color-neon-magenta)
-    );
+    /* Effects */
+    --shadow-glow: 0 0 2.5rem -.5rem var(--color-purple-50);
+    --shadow-glow-cyan: 0 0 1.5rem -.25rem var(--color-cyan-30);
 
-    --gradient-brand: linear-gradient(
-        135deg,
-        var(--color-navy),
-        var(--color-primary)
-    );
+    /* Type */
+    /* One family for everything: Space Grotesk, with system fallbacks */
+    --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Pixel font: everything on the Room rules parchment */
+    --font-pixel: "Pixelify Sans", var(--font-sans);
 
-    /* Used by the header overlay and the footer */
-    --gradient-overlay: linear-gradient(
-        90deg,
-        var(--color-overlay-strong),
-        var(--color-overlay-blue),
-        var(--color-overlay)
-    );
+    /* Type scale (major third) */
+    --step--1: .875rem;
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.563rem;
+    --step-3: 1.953rem;
+    --step-4: clamp(2.2rem, 4.5vw, 3.25rem);
 
-    --glow-cyan: 0 0 12px var(--color-cyan-glow);
-    --glow-purple: 0 0 12px var(--color-purple-glow);
-    --glow-closed: 0 0 12px var(--color-closed-glow);
+    /* Layout */
+    --page-width: 76rem;
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --section-space: clamp(4rem, 9vw, 8rem);
+    --radius-control: 4px;
+    --radius-panel: 2px;
+    --chamfer: 18px;
+    --masthead-height: 4.5rem;
 
-    --border-neon: 2px solid var(--color-neon-purple);
-
-    /* CALENDAR */
-    --cal-cell-bg: var(--color-backg-alt);
-    --cal-border: var(--color-border-purple);
-    --cal-text: var(--color-text-light);
-    --cal-muted: var(--color-text-muted);
-    --cal-on-accent: var(--color-black);
-    --cal-activity: var(--color-neon-cyan);
-    --cal-outreach: #c084fc;
-    --cal-closed: var(--color-closed);
-    --cal-today: var(--color-gold);
-    --cal-focus: #ffffff;
+    /* Motion */
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
 }

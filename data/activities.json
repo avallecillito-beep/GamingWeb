@@ -57,7 +57,9 @@
     "title": "Overcooked Tournament",
     "category": "activity",
     "start": "2026-11-03T19:00:00",
-    "location": "Gaming Room"
+    "location": "Gaming Room",
+    "flyer": "overcooked-tournament.svg",
+    "flyerAlt": ""
   },
   {
     "title": "Roblox Night",

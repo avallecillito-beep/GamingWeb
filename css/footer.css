@@ -1,0 +1,348 @@
+/* ---------- Footer ("game over" credits screen) ---------- */
+/* The page ends like a game: a big pixel GAME OVER, the club as the
+   studio, a level-select menu, the credits and a blinking "Continue?"
+   that takes you back to the top. Everything is one centered column. */
+
+.site-footer {
+    position: relative;
+    margin-top: var(--section-space);
+    padding-top: 1.25rem;
+    background:
+        /* 1. neon bar across the top edge */
+        linear-gradient(90deg, var(--color-cyan), var(--color-purple), var(--color-magenta)) 0 0 / 100% 3px no-repeat,
+        /* 2. two rows of 4px checker squares = pixel dither fading the bar */
+        conic-gradient(var(--color-purple-30) 25%, transparent 0 50%, var(--color-purple-30) 0 75%, transparent 0) 0 3px / 8px 8px repeat-x,
+        conic-gradient(var(--color-purple-12) 25%, transparent 0 50%, var(--color-purple-12) 0 75%, transparent 0) 4px 11px / 8px 8px repeat-x,
+        var(--color-bg-deep);
+}
+
+.credits-spider {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 3px;
+    inset-inline-end: max(var(--gutter), 13%);
+    inline-size: 2rem;
+    block-size: 3rem;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.credits-spider::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: 1.8rem;
+    background: var(--color-purple-soft);
+    opacity: .7;
+    transform-origin: top;
+    content: "";
+}
+
+.credits-spider::after {
+    position: absolute;
+    inset: 1.65rem 0 auto;
+    block-size: 1.3rem;
+    background:
+        linear-gradient(var(--color-cyan), var(--color-cyan)) 39% 73% / 3px 3px no-repeat,
+        linear-gradient(var(--color-cyan), var(--color-cyan)) 61% 73% / 3px 3px no-repeat,
+        var(--color-purple-soft);
+    clip-path: polygon(
+        0 0, 12.5% 0, 12.5% 14%, 25% 14%, 25% 36%, 34% 36%, 34% 19%,
+        43.75% 19%, 43.75% 5%, 56.25% 5%, 56.25% 19%, 66% 19%, 66% 36%,
+        75% 36%, 75% 14%, 87.5% 14%, 87.5% 0, 100% 0, 100% 14%, 93.75% 14%,
+        93.75% 28%, 81% 28%, 81% 43%, 100% 43%, 100% 57%, 75% 57%, 75% 67%,
+        87.5% 67%, 87.5% 81%, 100% 81%, 100% 95%, 81% 95%, 81% 81%, 68.75% 81%,
+        68.75% 95%, 31.25% 95%, 31.25% 81%, 19% 81%, 19% 95%, 0 95%, 0 81%,
+        12.5% 81%, 12.5% 67%, 25% 67%, 25% 57%, 0 57%, 0 43%, 19% 43%, 19% 28%,
+        6.25% 28%, 6.25% 14%, 0 14%
+    );
+    content: "";
+}
+
+.credits {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    padding-block: 3rem 2rem;
+    text-align: center;
+}
+
+/* Small pixel-font headings: "Level select", "Developed by", "Follow us" */
+.credits h2 {
+    margin-bottom: .75rem;
+    color: var(--color-cyan);
+    font-family: var(--font-pixel);
+    font-variant-ligatures: none;
+    font-size: var(--step-0);
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+/* GAME OVER: big pixel letters with a hard, offset pixel shadow */
+.game-over {
+    color: var(--color-text);
+    font-family: var(--font-pixel);
+    font-variant-ligatures: none;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+    font-weight: 700;
+    line-height: .95;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-shadow:
+        .06em .06em 0 var(--color-purple-deep),
+        -.03em 0 0 var(--color-cyan-30);
+}
+
+.credits-subtitle {
+    margin-top: .9rem;
+    color: var(--color-purple-soft);
+    font-family: var(--font-pixel);
+    font-size: var(--step-1);
+}
+
+/* The club, shown like the studio logo in a game's credits */
+.credits-studio h2 {
+    margin-bottom: .5rem;
+    color: var(--color-text);
+    font-size: var(--step-2);
+    font-weight: 700;
+}
+
+.credits-studio h2 a {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.credits-studio img {
+    width: 3rem;
+    height: 3rem;
+    filter: drop-shadow(0 0 .7rem var(--color-cyan-30));
+}
+
+.credits-studio p {
+    color: var(--color-muted);
+    font-size: .95rem;
+}
+
+.credits-tagline {
+    margin-top: .25rem;
+    font-family: var(--font-pixel);
+}
+
+/* Level select: links in a wrapped row; a pixel ▶ marks the one you point at */
+.footer-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem 1.25rem;
+}
+
+.footer-links a {
+    position: relative;
+    display: inline-block;
+    padding: .25rem .2rem .25rem 1rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color .15s ease;
+}
+
+/* Pixel ▶ cursor: one 2px pixel plus box-shadow pixels */
+.footer-links a::before {
+    content: "";
+    position: absolute;
+    left: .1rem;
+    top: calc(50% - 5px);
+    width: 2px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0px 2px, 2px 2px, 0px 4px, 2px 4px, 4px 4px, 0px 6px, 2px 6px, 0px 8px;
+    opacity: 0;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--color-cyan);
+}
+
+.footer-links a:hover::before,
+.footer-links a:focus-visible::before {
+    opacity: 1;
+}
+
+/* The credits roll: one name per line, like the end of a game */
+.credits-roll ul {
+    display: grid;
+    gap: .35rem;
+    color: var(--color-text);
+    font-size: var(--step-1);
+    font-weight: 500;
+}
+
+/* Instagram and Continue share one pixel-chip button look */
+.footer-social a,
+.continue-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .6rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: .4rem;
+    background: var(--color-purple-12);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color .15s ease, box-shadow .15s ease, color .15s ease;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible,
+.continue-link:hover,
+.continue-link:focus-visible {
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 1rem var(--color-cyan-30);
+    color: var(--color-cyan);
+}
+
+/* Pixel camera (8 x 8 pixels of 2px) */
+.footer-social a::before {
+    content: "";
+    flex: none;
+    width: 2px;
+    height: 2px;
+    margin: 0 14px 14px 0;
+    color: var(--color-magenta);
+    box-shadow: 2px 0px, 4px 0px, 6px 0px, 8px 0px, 10px 0px, 12px 0px, 0px 2px, 12px 2px, 14px 2px, 0px 4px, 6px 4px, 8px 4px, 14px 4px, 0px 6px, 4px 6px, 10px 6px, 14px 6px, 0px 8px, 4px 8px, 10px 8px, 14px 8px, 0px 10px, 6px 10px, 8px 10px, 14px 10px, 0px 12px, 14px 12px, 2px 14px, 4px 14px, 6px 14px, 8px 14px, 10px 14px, 12px 14px;
+}
+
+/* "Continue?" in the pixel font, bigger than the rest of the button */
+.continue-link {
+    font-size: var(--step--1);
+}
+
+.continue-prompt {
+    color: var(--color-cyan);
+    font-family: var(--font-pixel);
+    font-size: var(--step-1);
+    font-weight: 600;
+}
+
+.credits-copyright {
+    color: var(--color-subtle);
+    font-size: var(--step--1);
+}
+
+/* Desktop: a compact arcade grid.
+   Row 1: GAME OVER across all three columns.
+   Row 2: the club | level select | follow us.
+   Row 3: credits | Continue? | copyright, under a dashed line. */
+@media (min-width: 60rem) {
+    .credits {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas:
+            "title  title    title"
+            "studio links    social"
+            "roll   continue copyright";
+        align-items: start;
+        gap: 2.25rem 2rem;
+        padding-block: 2.5rem 2rem;
+    }
+
+    .credits-title     { grid-area: title; }
+    .credits-studio    { grid-area: studio; }
+    .footer-links      { grid-area: links; }
+    .footer-social     { grid-area: social; }
+    .credits-roll      { grid-area: roll; }
+    .continue-link     { grid-area: continue; }
+    .credits-copyright { grid-area: copyright; }
+
+    .game-over {
+        font-size: clamp(3rem, 7vw, 5.5rem);
+    }
+
+    /* The dashed line over the last row is a grid item of its own,
+       stretched across row 3, so it never breaks at the column gaps */
+    .credits::after {
+        content: "";
+        grid-row: 3;
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        border-top: 1px dashed var(--color-line);
+        translate: 0 -1.1rem;
+    }
+
+    /* Last row reads as one line: names side by side, everything centered vertically */
+    .credits-roll,
+    .continue-link,
+    .credits-copyright {
+        align-self: center;
+    }
+
+    .credits-roll ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .2rem 1rem;
+        font-size: var(--step-0);
+    }
+
+    .credits-roll h2 {
+        margin-bottom: .4rem;
+    }
+}
+
+/* Motion. "Continue?" blinks like an arcade prompt, and when the footer
+   scrolls into view the credits roll up one after another
+   (js/credits.js adds .is-waiting, then .is-rolling). */
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.motion-paused) .site-footer:has(.credits.is-waiting:not(.is-rolling)) .credits-spider {
+        visibility: hidden;
+    }
+
+    :root:not(.motion-paused) .site-footer:has(.credits.is-rolling) .credits-spider::before {
+        animation: spider-thread .95s steps(12, end) both;
+    }
+
+    :root:not(.motion-paused) .site-footer:has(.credits.is-rolling) .credits-spider::after {
+        animation: spider-drop .95s steps(12, end) both;
+    }
+
+    :root:not(.motion-paused) .continue-prompt {
+        animation: continue-blink 1.2s steps(1) infinite;
+    }
+
+    .credits.is-waiting > * {
+        opacity: 0;
+        translate: 0 2rem;
+    }
+
+    .credits.is-rolling > * {
+        opacity: 1;
+        translate: 0 0;
+        transition: opacity .6s ease, translate .9s var(--ease-out);
+        transition-delay: calc(var(--order, 0) * 140ms);
+    }
+
+    .credits > :nth-child(2) { --order: 1; }
+    .credits > :nth-child(3) { --order: 2; }
+    .credits > :nth-child(4) { --order: 3; }
+    .credits > :nth-child(5) { --order: 4; }
+    .credits > :nth-child(6) { --order: 5; }
+    .credits > :nth-child(7) { --order: 6; }
+}
+
+@keyframes spider-thread {
+    0%, 45% { scale: 1 0; }
+    to { scale: 1 1; }
+}
+
+@keyframes spider-drop {
+    from { translate: 0 -3rem; }
+    to { translate: 0 0; }
+}
+
+@keyframes continue-blink {
+    50% { opacity: .25; }
+}

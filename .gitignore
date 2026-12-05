@@ -1,0 +1,9 @@
+# macOS folder metadata
+.DS_Store
+
+# Empty npm lockfile: this project has no npm dependencies
+package-lock.json
+
+# AI assistant tooling (local design skills, not part of the website)
+.claude/
+.opencode/
